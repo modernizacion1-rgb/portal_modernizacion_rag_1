@@ -12,7 +12,7 @@ El sitio utiliza **Tailwind CSS** (vía CDN oficial `https://cdn.tailwindcss.com
 - **Desacoplamiento Estructural:** Evita la colisión de estilos en cascada y facilita la creación de nuevos micro-componentes por parte de desarrolladores o agentes IA sin inflar el tamaño de hojas CSS externas.
 
 > [!IMPORTANT]
-> **Cobertura real de la paleta:** 15 de las 16 páginas definen en su `<head>` la configuración `tailwind.config` con la paleta institucional "Impulsa Agroideas". La excepción es `chatbot.html`, que conserva la configuración legacy (`pcm-red: #dc2626`, `agro-blue: #1e3a8a`) pendiente de migración. Asimismo, el markup inyectado por `js/components.js` (header/footer) emplea temporalmente clases `blue-*` de la línea gráfica anterior.
+> **Cobertura real de la paleta:** 15 de las 16 páginas definen en su `<head>` la configuración `tailwind.config` con la paleta institucional "Impulsa Agroideas". La excepción es `chatbot.html`, que conserva la configuración legacy (`pcm-red: #dc2626`, `agro-blue: #1e3a8a`), por lo que modificadores Tailwind como `from-primary/40` o `hover:bg-primary` no se resuelven allí (clases base como `bg-primary` y `text-primary` funcionan parcialmente gracias a utilidades manuales de `css/modern-styles.css`, y `css/chatbot.css` remapea `--agro-blue` y `--pcm-red` a los verdes institucionales). Asimismo, en `js/components.js` el **header** emplea temporalmente clases `blue-*` de la línea gráfica anterior (el **footer** ya usa `bg-primary`), y `js/content-loader.js` inyecta `text-blue-600`/`text-blue-400` en las grillas de fases y roles.
 
 ---
 
@@ -35,7 +35,7 @@ En la configuración de Tailwind (`tailwind.config` inline en el `<head>` de 15 
 ### Tipografía Institucional
 - **Títulos y Encabezados (H1–H6):** **Montserrat** (Bold / ExtraBold), para peso e impacto institucional moderno.
 - **Cuerpo de Texto y Párrafos:** **Inter** (Regular / Medium), para lectura cómoda en documentos y descripciones.
-- Ambas fuentes se importan vía `@import` de Google Fonts al inicio de `css/modern-styles.css` (los `<head>` de las páginas no las referencian directamente).
+- Ambas fuentes se importan vía `@import` de Google Fonts al inicio de `css/modern-styles.css` (los `<head>` de las páginas no las referencian directamente). **Excepción actual:** `microcurso.html` no enlaza `css/modern-styles.css`, por lo que actualmente renderiza con la fuente sans-serif del sistema pese a declarar `Inter`/`Montserrat` en su `tailwind.config`.
 
 ---
 
@@ -55,17 +55,18 @@ Para la presentación audiovisual en las páginas de ejes (`gestion_*.html`), se
 
 ### D. Pestañas y Tablas Interactivas del Repositorio (`css/repositorio.css`)
 En la página `repositorio.html`, la navegación documental se divide en **4 pestañas corporativas** (`normatividad`, `conocimiento`, `innovacion`, `publicaciones`):
+- **Tokens locales y acordeones:** `css/repositorio.css` vincula las variables `--primary-gob`, `--secondary-gob`, `--accent-gob` y `--bg-light` a `--color-*` de `modern-styles.css`, y estandariza transiciones de despliegue de acordeones (`max-height: 0` → `20000px` con rotación de `.chevron-icon`), tarjetas `.doc-card` y botones `.btn-download`.
 - **Botones de Pestaña:** Emplean tarjetas con iconos vectoriales y cambio de fondo al activarse (`tab-link min-w-[150px] p-4 rounded-xl font-bold flex flex-col items-center gap-2`).
-- **Tablas DataTables:** Cabeceras limpias con tipografía mayúscula de espaciado ancho (`text-[10px] uppercase font-black tracking-widest text-slate-500 bg-slate-50`), filas con resaltado flotante al pasar el mouse (`hover:bg-secondary/10`) y botones de descarga en formato ícono (`w-8 h-8 rounded-lg bg-secondary/10 text-secondary hover:bg-secondary hover:text-white`).
+- **Tablas DataTables y Tablas Estáticas:** En producción actual, **solo `#tablaDirectivas` (Pestaña 1)** utiliza DataTables activo (cabeceras oscuras `#0f172a` desde `css/repositorio.css`, buscador pill de 300px, paginación redondeada y botones de exportación `.dt-button-export`). Las pestañas 2, 3 y 4 muestran tablas HTML estándar con cabeceras claras (`text-[10px]` / `text-[11px] uppercase font-black text-slate-500 bg-slate-50`) y botones de acción con íconos Lucide. *(Los visores ETMC y FAR-MC también cargan `css/repositorio.css` junto a `css/modern-styles.css`).*
 
 ### E. Interfaz del Asistente IA (`chatbot.html` / `css/chatbot.css`)
 El módulo conversacional utiliza un diseño tipo consola ejecutiva de doble panel:
-- Panel lateral izquierdo para historial de consultas frecuentes, filtros temáticos (**9 categorías normativas** más la vista "Todos los Temas"), configuración del conector Gemini y sugerencias rápidas.
-- Panel central derecho para la burbuja de chat con avatares institucionales (logo AGROIDEAS para la IA y avatar ciudadano para las consultas), indicadores de tipeo (*typing indicator*), botón de reconocimiento de voz (`#btn-voice`, basado en `window.SpeechRecognition || window.webkitSpeechRecognition`) y resaltado de enlaces normativos en formato *pill*.
+- Panel lateral izquierdo para filtros temáticos (**9 categorías normativas** `0.` a `8.` más la vista `"Todos los Temas"`; nota: el badge `#modules-count` y el modal muestran actualmente `"8 Módulos"` en texto fijo) y sugerencias rápidas; barra superior con acceso a configuración del conector Gemini, exportación y limpieza de historial.
+- Panel central derecho para la burbuja de chat con avatares institucionales, burbujas de usuario con gradiente `#1A5336 → #53A548` (en `css/chatbot.css` las variables heredadas `--agro-blue` y `--pcm-red` están remapeadas a los verdes institucionales), indicadores de tipeo (*typing indicator*), botón de reconocimiento de voz (`#btn-voice`, basado en `window.SpeechRecognition || window.webkitSpeechRecognition`) y resaltado de citas normativas (`.citation-badge`).
 - **Widget Flotante Global (FAB) — [DISEÑO RESERVADO / NO INSTANCIADO]:** La hoja `css/chatbot.css` define los estilos de un botón circular flotante con resplandor (`#global-chatbot-fab`, `.fab-pulse-ring`, `.fab-tooltip`) pensado para la esquina inferior derecha de todas las páginas. **Actualmente ningún script ni página lo instancia en el DOM**; es código CSS reservado para una futura versión del portal. Si se decide activarlo, debe inyectarse desde `js/components.js` para propagarse a las 15 páginas que consumen el inyector global.
 
 ### F. Aula Virtual de Micro-Cursos (`microcurso.html`)
-El entorno de aprendizaje SPA presenta un **contenedor de video** (actualmente implementado como placeholder visual; el bloque `<iframe>` real se encuentra reservado/comentado en la plantilla), una **sección de descarga de ficha PDF** que deriva al visor `ficha_microcurso.html`, un **panel lateral de Check de Aprendizaje (quiz interactivo)** con opciones de radio y una **barra de progreso** superior (#progressBar) que avanza conforme el usuario responde las preguntas. El **Modal "Índice de Módulo"** en el repositorio lista los subtemas con numeración secuencial y botones duales **"Ficha"** / **"Aula"**. Esta página es la única que no consume el inyector global (`js/components.js`), ya que emplea un mini-header sticky propio de navegación curricular con botón de retorno (`#backButton`).
+El entorno de aprendizaje SPA presenta un **contenedor de video** (actualmente implementado como placeholder visual; el bloque `<iframe id="courseVideo">` real se encuentra comentado en la plantilla), una **sección de descarga de ficha PDF** (`#btnDescargarFicha`) que deriva al visor `ficha_microcurso.html`, un **panel lateral de Check de Aprendizaje (quiz interactivo)** con opciones de radio y una **barra de progreso** superior (`#progressBar`, que inicia en `w-1/4` y avanza proporcionalmente a las preguntas marcadas). El **Modal "Índice de Módulo"** en el repositorio lista los subtemas con numeración secuencial y botones duales **"Ficha"** / **"Aula"**. Esta página es la única que no consume `js/components.js`, `css/modern-styles.css` ni AOS, ya que emplea un mini-header sticky propio de navegación curricular con botón de retorno (`#backButton`).
 
 ### G. Patrones de Componentes de Fichas Técnicas y Pedagógicas (`ficha_*.html`, `guia_*.html`, `transferencia_*.html`)
 Para garantizar rigurosidad técnica y uniformidad visual con los formularios impresos oficiales (Anexos 01 al 04 de la SGP-PCM y el formato pedagógico FAR-MC V2.0), los **5 visores de conocimiento** incorporan los siguientes componentes de diseño:
@@ -88,29 +89,28 @@ Para garantizar rigurosidad técnica y uniformidad visual con los formularios im
    - Tabla de Criterios SGP-PCM con badges de estado: `px-3 py-1 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold`.
    - Grilla de Firmas y Validación: Tarjetas con simulación de sello institucional y firma del Equipo Técnico de Mejora Continua.
 
-5. **Botón Oficial de Impresión / PDF (`#btn-imprimir-pdf`):**
+5. **Botón Oficial de Impresión / PDF (`#btn-imprimir-pdf`) y Acción Secundaria FAR-MC:**
    - Estilo institucional: `inline-flex items-center gap-2 px-6 py-3 bg-primary text-white font-bold text-sm rounded-xl hover:bg-secondary hover:shadow-lg transition-all duration-300 shadow-sm`.
    - Acción dinámica por tipo de visor:
      - **Visores ETMC (FLA, FBP, GT-SH, TCO):** invocan el enlace de Google Drive del documento oficial vía `window.open(linkPdf, '_blank', 'noopener,noreferrer')`, con fallback a `window.print()`.
-     - **Visor pedagógico FAR-MC (`ficha_microcurso.html`):** ejecuta únicamente `window.print()` con estilos `@media print` propios, pues está diseñado para generación/impresión directa de la ficha y no consume la propiedad `"Link"` de Google Drive.
+     - **Visor pedagógico FAR-MC (`ficha_microcurso.html`):** ejecuta únicamente `window.print()` con estilos `@media print` inline (que ocultan `header, footer, .no-print`), pues está diseñado para generación/impresión directa de la ficha y no consume la propiedad `"Link"` de Google Drive. Incorpora además el botón complementario `#btn-ir-aula` ("Ir al Aula Virtual (Video / Test)") que enlaza directamente a `microcurso.html`.
 
 ### H. Tabla de Normatividad Institucional (`directivas-table.js`)
 - Renderiza las **43 directivas y resoluciones institucionales** contenidas en `data/normativas_agroideas.json` sobre la tabla `#tablaDirectivas` (pestaña *1. Normatividad* del repositorio).
-- Columnas: `titulo` (24%), `resolucion_aprobatoria` (18%), `fecha` convertida a ISO para ordenamiento (13%), `descripcion` (35%) y `enlace` (10%, botón "Ver norma" no ordenable).
-- Badges por tipo de norma y botón de enlace directo al documento oficial (portales gob.pe) con icono vectorial `external-link` y hover interactivo.
-- Ordenamiento cronológico **descendente** predeterminado por fecha de aprobación (`order: [[2, 'desc']]`), paginación de 10 registros (lengthMenu 10/15/20/30/50), comportamiento responsivo y **4 botones de exportación**: copiar, Excel (.xlsx), PDF (horizontal A4) e imprimir, excluyendo la columna de enlace.
+- Columnas: `titulo` (24%), `resolucion_aprobatoria` (18%, renderizada como píldora monoespaciada `bg-slate-100 font-mono`), `fecha` convertida a ISO para ordenamiento (13%), `descripcion` (35%) y `enlace` (10%, botón `"Ver norma"` en estilo `bg-emerald-50 text-emerald-800 hover:bg-primary hover:text-white` con ícono `external-link`, no ordenable ni buscable).
+- Ordenamiento cronológico **descendente** predeterminado por fecha de aprobación (`order: [[2, 'desc']]`), paginación de 10 registros (`lengthMenu` 10/15/20/30/50), layout flex personalizado en `dom`, comportamiento responsivo y **4 botones de exportación**: copiar, Excel (`.xlsx`), PDF (horizontal A4) e imprimir, excluyendo la columna de enlace (`columns: [0, 1, 2, 3]`).
 
 ---
 
 ## 4. Sistema de Iconografía y Animaciones
 
 ### A. Lucide Icons
-Migrado en un 100% al estándar vectorial minimalista **Lucide Icons** (`https://unpkg.com/lucide@latest`). Los íconos se inyectan como atributos semánticos `<i data-lucide="nombre-icono" class="w-5 h-5"></i>` y son procesados dinámicamente tras cada carga o conmutación de pestaña.
+Migrado en un 100% al estándar vectorial minimalista **Lucide Icons** (`https://unpkg.com/lucide@latest`) en las 16 páginas. Los íconos se inyectan como atributos semánticos `<i data-lucide="nombre-icono" class="w-5 h-5"></i>` y son procesados dinámicamente tras cada carga, render de DataTables o conmutación de pestaña.
 
 ### B. Animaciones al hacer Scroll (AOS)
 La biblioteca **AOS** gestiona la aparición progresiva de elementos en pantalla:
-- **Cobertura real:** El CSS de AOS está presente en 15 de las 16 páginas (todas menos `microcurso.html`), pero el **script AOS JS solo se carga en 13 páginas**; `chatbot.html` incluye únicamente el CSS. El inyector global protege la inicialización con `typeof AOS !== 'undefined'` para evitar errores.
-- **Configuración global:** `duration: 800`, `easing: 'ease-out-cubic'`-por defecto de la librería, `once: true`, `offset: 100`.
+- **Cobertura real:** El CSS de AOS está presente en **15 de las 16 páginas** (todas excepto `microcurso.html`), y el **script AOS JS se carga en 14 páginas** (`chatbot.html` incluye únicamente el CSS; `microcurso.html` no incluye ni CSS ni JS). El inyector global (`js/components.js`) protege la inicialización con `typeof AOS !== 'undefined'` para evitar errores.
+- **Configuración global (`js/components.js`):** `{ duration: 800, once: true, offset: 100 }` (sin propiedad `easing` sobreescrita; utiliza el valor por defecto de AOS). *Nota:* `repositorio.html` incluye además una segunda llamada inline `AOS.init({ duration: 800, once: true, offset: 50 })`.
 - Efectos recomendados según contexto:
   - `data-aos="fade-up"`: Para tarjetas, tablas y bloques de sección principal.
   - `data-aos="fade-right"`: Para títulos de cabecera y banners laterales.

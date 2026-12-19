@@ -1,0 +1,540 @@
+{
+  "metadata": {
+    "title": "Enrutador Progresivo de Skills Normativas SAMGP 2026",
+    "version": "2026.8",
+    "last_updated": "2026-12-19",
+    "total_modules": 10,
+    "pdfs_on_disk": 91,
+    "unique_pdfs": 90,
+    "deduplicated_pdfs": 1,
+    "scanned_metadata_pdfs": 9,
+    "total_nodes": 701
+  },
+  "categories": [
+    {
+      "id": "all",
+      "name": "Todos los Temas",
+      "icon": "layers"
+    },
+    {
+      "id": "marco_modernizacion",
+      "name": "0. Marco General y Ley 27658",
+      "icon": "scale"
+    },
+    {
+      "id": "politica_2030",
+      "name": "1. Política Nacional (PNMGP 2030)",
+      "icon": "compass"
+    },
+    {
+      "id": "reglamento_samgp",
+      "name": "2. Reglamento del SAMGP",
+      "icon": "book-open"
+    },
+    {
+      "id": "gestion_procesos",
+      "name": "3. Gestión por Procesos (GxP)",
+      "icon": "settings-2"
+    },
+    {
+      "id": "gestion_calidad",
+      "name": "4. Calidad de Servicios (GCS)",
+      "icon": "award"
+    },
+    {
+      "id": "gestion_conocimiento",
+      "name": "5. Gestión del Conocimiento",
+      "icon": "brain"
+    },
+    {
+      "id": "innovacion_publica",
+      "name": "6. Innovación Pública",
+      "icon": "lightbulb"
+    },
+    {
+      "id": "organizacion_estado",
+      "name": "7. Organización del Estado",
+      "icon": "building-2"
+    },
+    {
+      "id": "instructivos_agroideas",
+      "name": "8. Instructivos Operativos",
+      "icon": "file-text"
+    },
+    {
+      "id": "inteligencia_artificial",
+      "name": "9. Inteligencia Artificial",
+      "icon": "cpu"
+    }
+  ],
+  "skills_directory": [
+    {
+      "skill_id": "skill_00_marco_modernizacion",
+      "order": 0,
+      "category": "marco_modernizacion",
+      "name": "0. Marco General y Ley 27658",
+      "short_name": "0. Marco y Ley 27658",
+      "icon": "scale",
+      "file": "data/skills/skill_00_marco_modernizacion.json",
+      "summary": "Ley Marco de Modernización de la Gestión del Estado (Ley N° 27658), su Reglamento (DS N° 030-2002-PCM) y el principio de generación de Valor Público.",
+      "norm_codes": [
+        "d s 030-2002-pcm",
+        "decreto legislativo 1446",
+        "decreto legislativo 1554",
+        "decreto legislativo 560",
+        "decreto supremo 030-2002-pcm",
+        "ds 030-2002-pcm",
+        "ley 27658",
+        "ley 29158",
+        "r m 024-2010-vivienda",
+        "r m 087-2009-vivienda",
+        "r m 188-2008-pcm",
+        "r m 226-2008-vivienda",
+        "r m 380-2008-mimdes"
+      ],
+      "routing_keywords": [
+        "ley 27658",
+        "ley marco",
+        "modernizacion del estado",
+        "valor publico",
+        "ds 030-2002-pcm",
+        "finalidad modernizacion",
+        "al servicio del ciudadano"
+      ],
+      "sources_count": 2,
+      "total_nodes": 25,
+      "decision_rules_preview": [
+        "La finalidad de la Ley N° 27658 es elevar la eficiencia del Estado y mejorar la atención ciudadana optimizando recursos públicos.",
+        "Toda decisión administrativa y rediseño de procesos debe orientarse a la generación de Valor Público para las personas."
+      ]
+    },
+    {
+      "skill_id": "skill_01_politica_2030",
+      "order": 1,
+      "category": "politica_2030",
+      "name": "1. Política Nacional (PNMGP 2030)",
+      "short_name": "1. Política al 2030",
+      "icon": "compass",
+      "file": "data/skills/skill_01_politica_2030.json",
+      "summary": "Política Nacional de Modernización de la Gestión Pública al 2030 (DS N° 103-2022-PCM), sus 4 Objetivos Prioritarios, enfoques transversales y Anexo RSGP 001-2023.",
+      "norm_codes": [
+        "decreto legislativo 1446",
+        "decreto supremo 123-2018-pcm",
+        "decreto supremo 164-2021-pcm",
+        "ds 103-2022-pcm",
+        "ley 27658",
+        "ley 27783",
+        "ley 27867",
+        "ley 27972",
+        "ley 29158",
+        "rsgp 001-2023"
+      ],
+      "routing_keywords": [
+        "pnmgp",
+        "politica nacional",
+        "2030",
+        "ds 103-2022-pcm",
+        "objetivos prioritarios",
+        "enfoques transversales",
+        "rsgp 001-2023",
+        "territorial",
+        "gobierno abierto",
+        "op1",
+        "op2",
+        "op3",
+        "op4",
+        "resumen ejecutivo",
+        "version amigable"
+      ],
+      "sources_count": 5,
+      "total_nodes": 61,
+      "decision_rules_preview": [
+        "La PNMGP al 2030 (DS N° 103-2022-PCM) articula 4 Objetivos Prioritarios: OP1 Políticas públicas, OP2 Gestión interna eficiente, OP3 Servicios de calidad y OP4 Estado abierto e innovador.",
+        "Aplicar transversalmente los enfoques Territorial, Gobierno Abierto/Gobernanza y Derechos Humanos/Inclusión."
+      ]
+    },
+    {
+      "skill_id": "skill_02_reglamento_samgp",
+      "order": 2,
+      "category": "reglamento_samgp",
+      "name": "2. Reglamento del SAMGP",
+      "short_name": "2. Reglamento SAMGP",
+      "icon": "book-open",
+      "file": "data/skills/skill_02_reglamento_samgp.json",
+      "summary": "Reglamento del Sistema Administrativo de Modernización de la Gestión Pública (DS N° 123-2018-PCM), rol rector de la SGP-PCM y articulación sistémica.",
+      "norm_codes": [
+        "ds 123-2018-pcm"
+      ],
+      "routing_keywords": [
+        "samgp",
+        "reglamento samgp",
+        "ds 123-2018-pcm",
+        "ente rector",
+        "secretaria de gestion publica",
+        "sgp",
+        "sistemas administrativos",
+        "articulacion",
+        "ceplan",
+        "mef",
+        "servir"
+      ],
+      "sources_count": 1,
+      "total_nodes": 2,
+      "decision_rules_preview": [
+        "La Secretaría de Gestión Pública (SGP) de la PCM es el ente rector técnico-normativo del SAMGP a nivel nacional.",
+        "El Reglamento (DS N° 123-2018-PCM) aplica obligatoriamente a todos los poderes del Estado, organismos públicos y gobiernos regionales/locales."
+      ]
+    },
+    {
+      "skill_id": "skill_03_gestion_procesos",
+      "order": 3,
+      "category": "gestion_procesos",
+      "name": "3. Gestión por Procesos (GxP)",
+      "short_name": "3. Gestión por Procesos",
+      "icon": "settings-2",
+      "file": "data/skills/skill_03_gestion_procesos.json",
+      "summary": "Norma Técnica N° 002-2025-PCM/SGP (RSGP 002-2025 y actualización RSGP 009-2025), las 4 fases de implementación, guía práctica y anexos A–C y 1–8.",
+      "norm_codes": [
+        "decreto legislativo 1013",
+        "decreto legislativo 1278",
+        "decreto supremo 002-2009-minam",
+        "decreto supremo 009-2024-jus",
+        "decreto supremo 054-2018-pcm",
+        "decreto supremo 103-2022-pcm",
+        "decreto supremo 123-2018-pcm",
+        "iso/iec 27001",
+        "ley 27658",
+        "ley 27972",
+        "ley 28611",
+        "ley 29158",
+        "nt 002-2025",
+        "rsgp 002-2025",
+        "rsgp 009-2025"
+      ],
+      "routing_keywords": [
+        "gestion por procesos",
+        "gxp",
+        "nt 002-2025",
+        "rsgp 002-2025",
+        "rsgp 009-2025",
+        "mapa de procesos",
+        "procesos estrategicos",
+        "procesos operativos",
+        "procesos misionales",
+        "procesos de soporte",
+        "fases de procesos",
+        "ficha de proceso",
+        "guia practica",
+        "anexo a",
+        "anexo b",
+        "anexo c",
+        "diagrama de flujo",
+        "indicadores de proceso"
+      ],
+      "sources_count": 17,
+      "total_nodes": 80,
+      "decision_rules_preview": [
+        "La NT N° 002-2025-PCM/SGP deroga la NT N° 001-2018-PCM/SGP (RSGP N° 006-2018) y otorga hasta 180 días hábiles de adecuación.",
+        "El ciclo oficial de Gestión por Procesos consta de 4 fases: (1) Identificación, (2) Implementación, (3) Evaluación y (4) Mejora de productos y procesos."
+      ]
+    },
+    {
+      "skill_id": "skill_04_gestion_calidad",
+      "order": 4,
+      "category": "gestion_calidad",
+      "name": "4. Calidad de Servicios (GCS)",
+      "short_name": "4. Calidad de Servicios",
+      "icon": "award",
+      "file": "data/skills/skill_04_gestion_calidad.json",
+      "summary": "Norma Técnica de Gestión de la Calidad de Servicios (GCS), estándares de atención, medición de satisfacción ciudadana y Anexos 1–2.",
+      "norm_codes": [
+        "decreto supremo 004-2019-jus",
+        "decreto supremo 063-2021-pcm",
+        "decreto supremo 123-2018-pcm",
+        "ley 27444",
+        "ley 27658",
+        "ley 29158",
+        "ley 30556",
+        "nt gcs"
+      ],
+      "routing_keywords": [
+        "calidad de servicios",
+        "gcs",
+        "satisfaccion ciudadana",
+        "estandares de calidad",
+        "encuesta de satisfaccion",
+        "experiencia del ciudadano",
+        "reclamos",
+        "canales de atencion",
+        "norma tecnica de calidad",
+        "ntc"
+      ],
+      "sources_count": 4,
+      "total_nodes": 27,
+      "decision_rules_preview": [
+        "La Norma Técnica GCS exige estandarizar protocolos de atención en canales presenciales, telefónicos y virtuales.",
+        "Medir periódicamente la satisfacción ciudadana y gestionar reclamos como insumo directo de mejora continua."
+      ]
+    },
+    {
+      "skill_id": "skill_05_gestion_conocimiento",
+      "order": 5,
+      "category": "gestion_conocimiento",
+      "name": "5. Gestión del Conocimiento",
+      "short_name": "5. Gestión Conocimiento",
+      "icon": "brain",
+      "file": "data/skills/skill_05_gestion_conocimiento.json",
+      "summary": "Norma Técnica para la Gestión del Conocimiento en entidades públicas (RSGP N° 001-2025-PCM/SGP), sus fases, alcances web y transferencia del capital intelectual.",
+      "norm_codes": [
+        "decreto supremo 038-2021-pcm",
+        "decreto supremo 054-2018-pcm",
+        "decreto supremo 103-2022-pcm",
+        "decreto supremo 123-2018-pcm",
+        "ley 27658",
+        "ley 29664",
+        "rsgp 001-2025"
+      ],
+      "routing_keywords": [
+        "gestion del conocimiento",
+        "gesco",
+        "rsgp 001-2025",
+        "capital intelectual",
+        "fuga de conocimiento",
+        "lecciones aprendidas",
+        "buenas practicas",
+        "saber hacer",
+        "transferencia de conocimiento",
+        "conocimiento tacito",
+        "explicito",
+        "elaboracion web"
+      ],
+      "sources_count": 5,
+      "total_nodes": 48,
+      "decision_rules_preview": [
+        "La RSGP N° 001-2025-PCM/SGP regula la captura y transferencia del conocimiento explícito y tácito institucional.",
+        "Estructurar las intervenciones en 4 fases: Identificación, Captura y Creación, Organización y Almacenamiento, Transferencia y Difusión."
+      ]
+    },
+    {
+      "skill_id": "skill_06_innovacion_publica",
+      "order": 6,
+      "category": "innovacion_publica",
+      "name": "6. Innovación Pública",
+      "short_name": "6. Innovación Pública",
+      "icon": "lightbulb",
+      "file": "data/skills/skill_06_innovacion_publica.json",
+      "summary": "Norma Técnica para la Innovación Pública (RSGP N° 007-2025-PCM/SGP), Anexos 1–10, Toolkit de Innovación, Guía de Buenas Prácticas y Lineamientos de concursos y proyectos.",
+      "norm_codes": [
+        "decreto legislativo 1329",
+        "decreto supremo 006-2025-mincetur",
+        "decreto supremo 092-2025-pcm",
+        "decreto supremo 103-2022-pcm",
+        "decreto supremo 123-2018-pcm",
+        "ley 27658",
+        "ley 27790",
+        "ley 29158",
+        "rsgp 007-2025"
+      ],
+      "routing_keywords": [
+        "innovacion publica",
+        "gip",
+        "rsgp 007-2025",
+        "co-creacion",
+        "cocreacion",
+        "laboratorio de innovacion",
+        "pilotaje",
+        "prototipado",
+        "toolkit de innovacion",
+        "concurso de innovacion",
+        "proyectos de innovacion",
+        "design thinking"
+      ],
+      "sources_count": 15,
+      "total_nodes": 96,
+      "decision_rules_preview": [
+        "La RSGP N° 007-2025-PCM/SGP ordena el ciclo de innovación pública: empatía/definición, ideación/co-creación, prototipado/pilotaje y escalamiento.",
+        "Emplear el Toolkit de Innovación y los Anexos referenciales 1–10 para diseñar y validar proyectos en entornos seguros antes de institucionalizarlos."
+      ]
+    },
+    {
+      "skill_id": "skill_07_organizacion_estado",
+      "order": 7,
+      "category": "organizacion_estado",
+      "name": "7. Organización del Estado",
+      "short_name": "7. Organización Estado",
+      "icon": "building-2",
+      "file": "data/skills/skill_07_organizacion_estado.json",
+      "summary": "Ley Orgánica del Poder Ejecutivo (Ley N° 29158), Lineamientos de Organización del Estado (DS N° 054-2018-PCM), Lineamientos N° 02-2020-SGP para ROF y MOP (RSGP N° 005-2020) y OV-08-08-2025.",
+      "norm_codes": [
+        "d s 098-2021-pcm",
+        "decreto legislativo 1260",
+        "decreto supremo 022-2017-pcm",
+        "decreto supremo 043-2006-pcm",
+        "decreto supremo 054-2018-pcm",
+        "decreto supremo 103-2022-pcm",
+        "decreto supremo 123-2018-pcm",
+        "decreto supremo 148-2022-pcm",
+        "ds 054-2018-pcm",
+        "ley 27658",
+        "ley 29158",
+        "ley 31702",
+        "lineamientos 02-2020-sgp",
+        "r m 158-2019-in",
+        "r s g p 005-2025-pcm-sgp",
+        "r s g p 006-2022-pcm/sgp",
+        "rsgp 005-2020"
+      ],
+      "routing_keywords": [
+        "organizacion del estado",
+        "ley 29158",
+        "lope",
+        "ds 054-2018-pcm",
+        "lineamientos 02-2020",
+        "rsgp 005-2020",
+        "rof",
+        "mop",
+        "reglamento de organizacion y funciones",
+        "manual de operaciones",
+        "estructura organica",
+        "unidad de organizacion",
+        "ov-08-08-2025"
+      ],
+      "sources_count": 5,
+      "total_nodes": 64,
+      "decision_rules_preview": [
+        "El ROF formaliza la estructura orgánica de entidades; el MOP regula programas (como AGROIDEAS), proyectos especiales y unidades desconcentradas.",
+        "Aplicar la Ley N° 29158 (LOPE), el DS N° 054-2018-PCM y los Lineamientos N° 02-2020-SGP (RSGP N° 005-2020) para evitar duplicidad de funciones."
+      ]
+    },
+    {
+      "skill_id": "skill_08_instructivos_agroideas",
+      "order": 8,
+      "category": "instructivos_agroideas",
+      "name": "8. Instructivos Operativos",
+      "short_name": "8. Instructivos Operativos",
+      "icon": "file-text",
+      "file": "data/skills/skill_08_instructivos_agroideas.json",
+      "summary": "Instructivos operativos vigentes de AGROIDEAS: Asociatividad (RDE 008-2020), Gestión Empresarial (RDE 114-2026), Formas Asociativas (RDE 015-2020), EEMRI 2024 (y referencia de cohorte EEMRI 2023) y Adopción de Tecnología / PNT (RDE 260-2023).",
+      "norm_codes": [
+        "decreto legislativo 1077",
+        "decreto legislativo 1441",
+        "decreto supremo 004-2019-jus",
+        "decreto supremo 005-2020-minagri",
+        "decreto supremo 011-2024-midagri",
+        "ley 27444",
+        "ley 30049",
+        "ley 30975",
+        "ley 31728",
+        "ley 31953",
+        "rde 007-2024",
+        "rde 008-2020",
+        "rde 008-2024",
+        "rde 013-2024",
+        "rde 015-2020",
+        "rde 095-2023",
+        "rde 114-2026",
+        "rde 202-2023"
+      ],
+      "routing_keywords": [
+        "instructivo",
+        "asociatividad",
+        "rde 008-2020",
+        "gestion empresarial",
+        "rde 114-2026",
+        "gerente",
+        "formas asociativas",
+        "rde 015-2020",
+        "cooperativas",
+        "eemri",
+        "emri",
+        "oam",
+        "mujeres rurales",
+        "indigenas",
+        "rde 007-2024",
+        "rde 008-2024",
+        "rde 013-2024",
+        "eemri 2024",
+        "eemri 2023",
+        "rde 095-2023",
+        "rde 202-2023",
+        "rde 224-2023",
+        "rde 244-2023",
+        "adopcion de tecnologia",
+        "pnt",
+        "rde 260-2023",
+        "gastos elegibles",
+        "cofinanciamiento",
+        "contrapartida",
+        "uit",
+        "padron de socios",
+        "plan de negocio"
+      ],
+      "sources_count": 23,
+      "total_nodes": 116,
+      "decision_rules_preview": [
+        "Gestión Empresarial: rige la RDE N° 114-2026 (reemplaza a la derogada RDE N° 013-2020); cofinanciamiento degresivo de hasta 36 meses (70%/50%/30%).",
+        "Adopción de Tecnología (PNT): rige la RDE N° 260-2023; cofinanciamiento según UIT (80%/20% hasta 15 UIT; 70%/30% de 15 a 50 UIT; 60%/40% más de 50 UIT con topes)."
+      ]
+    },
+    {
+      "skill_id": "skill_09_inteligencia_artificial",
+      "order": 9,
+      "category": "inteligencia_artificial",
+      "name": "9. Inteligencia Artificial",
+      "short_name": "9. Inteligencia Artificial",
+      "icon": "cpu",
+      "file": "data/skills/skill_09_inteligencia_artificial.json",
+      "summary": "Marco legal y técnico de IA: Ley N° 31814, Reglamento DS N° 115-2025-PCM y Exposición de Motivos, ENIA 2026-2030 (RM N° 152-2026-PCM), norma ISO/IEC 42001 y Guías Metodológicas AGROIDEAS (Documentos IA, Prototipos Web SIPA, Gemini, NotebookLM y Antigravity).",
+      "norm_codes": [
+        "decreto legislativo 1412",
+        "decreto legislativo 1565",
+        "decreto supremo 023-2025-pcm",
+        "decreto supremo 115-2025-pcm",
+        "decreto supremo 157-2021-pcm",
+        "ds 115-2025-pcm",
+        "iso 42001",
+        "iso/iec 17799",
+        "iso/iec 42001",
+        "ley 29158",
+        "ley 31813",
+        "ley 31814",
+        "rm 152-2026-pcm"
+      ],
+      "routing_keywords": [
+        "ia",
+        "inteligencia artificial",
+        "ley 31814",
+        "ds 115-2025-pcm",
+        "exposicion de motivos",
+        "enia",
+        "rm 152-2026-pcm",
+        "iso 42001",
+        "sgia",
+        "riesgo alto",
+        "uso indebido",
+        "riesgo aceptable",
+        "supervision humana",
+        "sesgo algoritmico",
+        "sandbox",
+        "cnidia",
+        "sgtd",
+        "cgtd",
+        "prompt",
+        "prompting",
+        "chain-of-thought",
+        "sipa",
+        "prototipos web",
+        "gemini",
+        "notebooklm",
+        "antigravity",
+        "kit antigravity"
+      ],
+      "sources_count": 13,
+      "total_nodes": 182,
+      "decision_rules_preview": [
+        "Autoridad Nacional en IA: PCM a través de la Secretaría de Gobierno y Transformación Digital (SGTD) — Ley N° 31814, Art. 4.",
+        "Clasificación de riesgos (DS N° 115-2025-PCM, Arts. 22–24): Uso indebido (prohibido), Uso de riesgo alto (controles estrictos y supervisión humana) y Riesgo aceptable."
+      ]
+    }
+  ]
+}

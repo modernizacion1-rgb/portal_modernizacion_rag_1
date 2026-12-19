@@ -1,0 +1,54 @@
+# =====================================================================
+# Portal de Modernización AGROIDEAS - Exclusiones de Desarrollo y Entorno
+# (Solo deben subirse a producción los activos del aplicativo web)
+# =====================================================================
+
+# 1. Agentes de IA y Configuraciones de Asistentes de Código (Solo Desarrollo)
+.agents/
+.claude/
+.cursor/
+.gemini/
+.code-review-graph/
+
+# 2. Herramientas Locales de Compilación/Extracción Python (Generador de Skills/Nodos)
+tools/
+scripts_build/
+.venv/
+venv/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+
+# 3. Dependencias Node.js, Reportes y Cachés de Auditoría Local
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.cache/
+coverage/
+playwright-report/
+test-results/
+
+# 4. Editores / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 5. Variables de Entorno, Claves API y Logs
+.env
+.env.*
+*.log
+
+# 6. Archivos Temporales de Sistema Operativo y Ofimática (Windows / macOS)
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+~$*
+*.tmp
+*.bak

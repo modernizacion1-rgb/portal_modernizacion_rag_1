@@ -1,11 +1,11 @@
 {
   "metadata": {
     "title": "Corpus Normativo del Sistema Administrativo de Modernización de la Gestión Pública (SAMGP) al 2030",
-    "version": "2026.8",
+    "version": "2026.9",
     "last_updated": "2026-12-19",
     "total_modules": 10,
     "unique_pdfs": 90,
-    "total_nodes_indexed": 701,
+    "total_nodes_indexed": 2246,
     "skills_router": "data/skills/index_router.json"
   },
   "categories": [
@@ -187,38 +187,39 @@
     {
       "id": "node_005",
       "category": "gestion_procesos",
-      "title": "Norma Técnica N° 002-2025-PCM/SGP para la Gestión por Procesos en las Entidades Públicas",
-      "source": "RSGP N° 002-2025-PCM/SGP, RSGP N° 009-2025-PCM/SGP y NT N° 002-2025-PCM/SGP",
+      "title": "Clasificación de los Procesos en las Entidades Públicas (NT N° 002-2025-PCM/SGP)",
+      "source": "Norma Técnica N° 002-2025-PCM/SGP (RSGP N° 002-2025 y RSGP N° 009-2025-PCM/SGP), Numeral 6.1.2 y Glosario (Págs. 10–11 y 22–23)",
       "pdf_path": "MARCO NORMATIVO SAMGP 2026/3. NT GESTIÓN POR PROCESOS/GxP_3 - NT-N-002-2025-pcm-sgp-f-f.pdf",
       "keywords": [
-        "gestion por procesos",
-        "nt 002-2025",
-        "rsgp 009-2025",
-        "gxp",
-        "que es gestion por procesos",
-        "procesos estrategicos",
-        "procesos operativos",
-        "procesos de soporte",
+        "clasificacion de procesos",
+        "como se clasifican los procesos",
+        "tipos de procesos",
         "mapa de procesos",
-        "guia practica",
-        "rsgp 002-2025",
-        "4 fases",
-        "identificacion",
-        "implementacion",
-        "evaluacion",
-        "mejora",
-        "180 dias habiles"
+        "procesos estrategicos",
+        "procesos misionales",
+        "procesos operativos",
+        "procesos de linea",
+        "procesos de soporte",
+        "procesos de apoyo",
+        "normas sustantivas",
+        "funciones sustantivas",
+        "sistemas administrativos",
+        "sistemas funcionales",
+        "tic",
+        "nivel 0",
+        "macroprocesos",
+        "nt 002-2025"
       ],
       "question_patterns": [
-        "¿De qué trata la Norma Técnica N° 002-2025-PCM/SGP de Gestión por Procesos?",
-        "¿Qué es la Gestión por Procesos en el Estado según la nueva norma 2025?",
-        "¿Cómo se clasifican los procesos en una entidad pública según la NT 002-2025?",
-        "¿Cuáles son las fases de implementación de la Gestión por Procesos?"
+        "¿Cómo se clasifican los procesos según la NT N° 002-2025-PCM/SGP?",
+        "¿Cómo se clasifican los procesos en una entidad pública?",
+        "¿Cuáles son los tipos de procesos según la Norma Técnica 002-2025?",
+        "¿Qué procesos obedecen a las normas sustantivas, sistemas administrativos y sistemas funcionales?"
       ],
-      "answer": "<p>La <strong>Norma Técnica N° 002-2025-PCM/SGP</strong> (aprobada mediante <strong>RSGP N° 002-2025-PCM/SGP</strong> y actualizada con <strong>RSGP N° 009-2025-PCM/SGP</strong>) deroga la NT N° 001-2018-PCM/SGP y otorga un plazo máximo de <strong>180 días hábiles</strong> para la adecuación de las entidades públicas.</p><p class='mt-2'><strong>Clasificación del Mapa de Procesos (Nivel 0):</strong></p><ul class='list-disc pl-5 mt-1.5 space-y-1'><li><strong>Procesos Estratégicos:</strong> Definen políticas, planificación, control gerencial y directrices (Alta Dirección).</li><li><strong>Procesos Operativos o Misionales:</strong> Transforman insumos en bienes y servicios directos para el ciudadano.</li><li><strong>Procesos de Soporte o Apoyo:</strong> Proveen recursos humanos, tecnológicos, financieros y logísticos.</li></ul><p class='mt-2'><strong>Las 4 Fases Oficiales de la Gestión por Procesos (NT N° 002-2025-PCM/SGP):</strong></p><ol class='list-decimal pl-5 mt-1.5 space-y-1'><li><strong>Identificación de productos y procesos.</strong></li><li><strong>Implementación de los procesos.</strong></li><li><strong>Evaluación de productos y procesos.</strong></li><li><strong>Mejora de productos y procesos.</strong></li></ol>",
+      "answer": "<p>Según la <strong>Norma Técnica N° 002-2025-PCM/SGP</strong> (Numeral 6.1.2, Págs. 10–11, y Glosario, Págs. 22–23), los procesos en una entidad pública se clasifican en <strong>dos ejes</strong>: por <strong>tipo de proceso</strong> y por <strong>nivel de desagregación</strong>.</p><p class='mt-2'><strong>1. Clasificación por Tipo de Proceso (Nivel 0 — Mapa de Procesos e Inventario de Productos y Procesos):</strong></p><ul class='list-disc pl-5 mt-1.5 space-y-2'><li><strong>Procesos Operativos o Misionales (de Línea):</strong> Elaboran los productos (<em>bienes, servicios o regulaciones</em>) previstos por la entidad, con relación directa con las personas y la creación de valor público. <strong>Obedecen a las normas sustantivas de la entidad</strong> (norma de creación, leyes que asignan competencias y funciones sustantivas, ROF o MOP; en AGROIDEAS corresponden a los procesos de línea de elegibilidad, planes de negocio e incentivos). Solo varían si cambian dichas normas sustantivas o se reciben nuevos encargos por ley.</li><li><strong>Procesos Estratégicos:</strong> Definen las políticas, el planeamiento institucional, las estrategias, los objetivos y metas de la entidad, aseguran la provisión de recursos y conducen el seguimiento, evaluación y mejora institucional. Se determinan considerando la normativa de los entes rectores de los <strong>Sistemas Administrativos</strong> (CEPLAN, MEF, SGP, Control Interno) y sistemas funcionales aplicables.</li><li><strong>Procesos de Apoyo o de Soporte:</strong> Proporcionan los recursos humanos, tecnológicos, logísticos, financieros y jurídicos para elaborar los productos de la entidad. <strong>Obedecen principalmente a la normativa de los entes rectores de los Sistemas Administrativos</strong> (Abastecimiento, Tesorería, Contabilidad, Recursos Humanos - SERVIR, Gestión Documental, etc.) <strong>y, en los casos que corresponda, a Sistemas Funcionales</strong> (como el Sistema Nacional de Transformación Digital, aplicable al equipo de <strong>TIC / Informática</strong> en AGROIDEAS).</li></ul><p class='mt-2'><strong>2. Clasificación por Nivel de Desagregación (Págs. 11 y 22):</strong> <strong>Nivel 0 (Macroprocesos)</strong> → desagregados progresivamente en <strong>Nivel 1</strong>, <strong>Nivel 2</strong> hasta el <strong>Nivel <em>n</em></strong>, documentados en <em>Fichas de Producto y Proceso</em> (Anexo 2).</p>",
       "quick_prompt": "¿Cómo se clasifican los procesos según la NT N° 002-2025-PCM/SGP?",
       "tier": "curated",
-      "page": 1,
+      "page": 10,
       "skill_id": "skill_03_gestion_procesos",
       "skill_title": "3. Gestión por Procesos (GxP)"
     },
@@ -802,6 +803,64 @@
       "page": 1,
       "skill_id": "skill_08_instructivos_agroideas",
       "skill_title": "8. Instructivos Operativos"
+    },
+    {
+      "id": "node_005_a",
+      "category": "gestion_procesos",
+      "tier": "curated",
+      "page": 7,
+      "title": "Ciclo y 4 Fases de la Gestión por Procesos (NT N° 002-2025-PCM/SGP)",
+      "source": "NT N° 002-2025-PCM/SGP (RSGP N° 002-2025 y RSGP N° 009-2025-PCM/SGP), Numeral 5.4 y Sección VI (Págs. 7–20)",
+      "pdf_path": "MARCO NORMATIVO SAMGP 2026/3. NT GESTIÓN POR PROCESOS/GxP_3 - NT-N-002-2025-pcm-sgp-f-f.pdf",
+      "keywords": [
+        "fases de la gestion por procesos",
+        "4 fases",
+        "ciclo de la gestion por procesos",
+        "fases nt 002-2025",
+        "identificacion de productos y procesos",
+        "implementacion de procesos",
+        "evaluacion de productos y procesos",
+        "mejora de productos y procesos",
+        "180 dias habiles",
+        "adecuacion nt 002-2025",
+        "rsgp 002-2025",
+        "rsgp 009-2025"
+      ],
+      "question_patterns": [
+        "¿Cuáles son las fases de la Gestión por Procesos según la NT 002-2025?",
+        "¿Cuáles son las 4 fases del ciclo de la gestión por procesos?",
+        "¿De qué trata la Norma Técnica N° 002-2025-PCM/SGP y cuál es su plazo de adecuación?"
+      ],
+      "answer": "<p>La <strong>Norma Técnica N° 002-2025-PCM/SGP</strong> (aprobada mediante <strong>RSGP N° 002-2025-PCM/SGP</strong> y actualizada con <strong>RSGP N° 009-2025-PCM/SGP</strong>) deroga la NT N° 001-2018-PCM/SGP y otorga un plazo máximo de <strong>180 días hábiles</strong> para la adecuación de las entidades públicas.</p><p class='mt-2'><strong>Las 4 Fases Continuas del Ciclo de la Gestión por Procesos (Numeral 5.4, Pág. 7):</strong></p><ol class='list-decimal pl-5 mt-1.5 space-y-1'><li><strong>Fase 1 — Identificación de productos y procesos:</strong> Identificar productos, determinar procesos (Nivel 0 a Nivel <em>n</em>), documentarlos y aprobarlos.</li><li><strong>Fase 2 — Implementación de procesos:</strong> Ejecutar y operar los procesos conforme a su documentación aprobada.</li><li><strong>Fase 3 — Evaluación de productos y procesos:</strong> Medir y analizar atributos del producto y desempeño mediante indicadores.</li><li><strong>Fase 4 — Mejora de productos y procesos:</strong> Rediseñar, optimizar o innovar para cerrar brechas y generar mayor valor público.</li></ol><p class='mt-2'><strong>Documentos obligatorios de caracterización (Numeral 6.1.3):</strong> <em>Ficha de producto y proceso</em> con diagrama (Anexo 2 y 3), <em>Ficha de indicador</em> (Anexo 4), <em>Mapa de Procesos Institucional</em> y <em>Procedimiento</em> (Anexo 7 y 8).</p>",
+      "quick_prompt": "¿Cuáles son las 4 fases de la Gestión por Procesos (NT N° 002-2025)?",
+      "skill_id": "skill_03_gestion_procesos",
+      "skill_title": "3. Gestión por Procesos (GxP)"
+    },
+    {
+      "id": "node_005_b",
+      "category": "gestion_procesos",
+      "tier": "curated",
+      "page": 5,
+      "title": "Gobernanza y Roles en la Gestión por Procesos: Titular, Máxima Autoridad, Modernización y Dueño del Proceso",
+      "source": "NT N° 002-2025-PCM/SGP, Numeral 5.2 y Tabla 1 (Págs. 5–6 y 15)",
+      "pdf_path": "MARCO NORMATIVO SAMGP 2026/3. NT GESTIÓN POR PROCESOS/GxP_3 - NT-N-002-2025-pcm-sgp-f-f.pdf",
+      "keywords": [
+        "gobernanza de procesos",
+        "roles gestion por procesos",
+        "dueno del proceso",
+        "maxima autoridad administrativa",
+        "quien aprueba el mapa de procesos",
+        "oficina de modernizacion",
+        "niveles de aprobacion"
+      ],
+      "question_patterns": [
+        "¿Cuáles son los roles de gobernanza en la Gestión por Procesos?",
+        "¿Qué responsabilidades tiene el Dueño del Proceso y quién aprueba el Mapa de Procesos?"
+      ],
+      "answer": "<p>Según el <strong>Numeral 5.2 de la NT N° 002-2025-PCM/SGP</strong>, la gobernanza de procesos comprende <strong>4 roles clave</strong>:</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Titular de la entidad:</strong> Brinda respaldo estratégico, garantiza la implementación y toma decisiones basadas en resultados de los procesos.</li><li><strong>Máxima Autoridad Administrativa:</strong> Representa a la Alta Dirección, <strong>aprueba el Mapa de Procesos Institucional</strong> y supervisa la gestión por procesos.</li><li><strong>Unidad de Modernización (UPP o la que haga sus veces):</strong> Propone el Mapa de Procesos, emite <strong>opinión técnica previa</strong> sobre la documentación, brinda asistencia técnica y custodia los documentos aprobados.</li><li><strong>Dueño del Proceso:</strong> Responsable de la unidad que ejecuta el proceso; diseña, implementa, controla y mejora sus procesos, define indicadores y riesgos, y <strong>revisa y aprueba las Fichas y Procedimientos</strong> a su cargo.</li></ul>",
+      "quick_prompt": "¿Qué responsabilidades tiene el Dueño del Proceso (NT N° 002-2025)?",
+      "skill_id": "skill_03_gestion_procesos",
+      "skill_title": "3. Gestión por Procesos (GxP)"
     },
     {
       "id": "node_016",

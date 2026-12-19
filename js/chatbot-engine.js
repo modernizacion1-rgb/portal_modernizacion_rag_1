@@ -8,6 +8,12 @@
 
 const ALLOWED_SHORT_ACRONYMS = new Set(['ia', 'nt', 'ds', 'rm', 'op', 'oa', 'ua']);
 
+const CITATION_WORDS = new Set([
+    'ley', 'ds', 'decreto', 'supremo', 'legislativo', 'nt', 'norma', 'tecnica',
+    'rsgp', 'rde', 'rm', 'resolucion', 'directiva', 'lineamientos', 'reglamento',
+    'pcm', 'sgp', 'midagri', 'minagri', 'pcc', 'agroideas', 'segun', 'nro', 'num', 'sgtd', 'iso', 'iec'
+]);
+
 const STOPWORDS = new Set([
     'que', 'para', 'como', 'con', 'sin', 'por', 'sobre', 'entre', 'hacia', 'hasta', 'desde',
     'cuales', 'cual', 'quien', 'quienes', 'donde', 'cuando', 'cuyo', 'cuya', 'cuyos', 'cuyas',
@@ -24,10 +30,10 @@ const STOPWORDS = new Set([
 
 class SAMGPChatbotEngine {
     constructor() {
-        this.CURRENT_VERSION = '2026.8';
+        this.CURRENT_VERSION = '2026.9';
         this.STORAGE_KEYS = {
             KNOWLEDGE: 'samgp_knowledge_base',
-            ROUTER: 'samgp_skills_router_v2026_8',
+            ROUTER: 'samgp_skills_router_v2026_9',
             HISTORY: 'samgp_chat_history',
             SETTINGS: 'samgp_chatbot_settings'
         };
@@ -59,6 +65,9 @@ class SAMGPChatbotEngine {
         this.loadHistory();
 
         try {
+            // Limpiar clave obsoleta de versión anterior para mantener LocalStorage limpio
+            try { localStorage.removeItem('samgp_skills_router_v2026_8'); } catch (_) {}
+
             const [kbData, routerData] = await Promise.all([
                 this.loadVersionedJson(this.STORAGE_KEYS.KNOWLEDGE, 'data/chatbot_knowledge.json'),
                 this.loadVersionedJson(this.STORAGE_KEYS.ROUTER, 'data/skills/index_router.json')
@@ -162,11 +171,48 @@ class SAMGPChatbotEngine {
             .trim();
     }
 
+    stemToken(word) {
+        if (!word || word.length < 5) return word;
+        const stripped = word.replace(
+            /(?:aciones|acion|iciones|icion|mientos|miento|idades|idad|ales|al|icos|icas|ico|ica|ivos|ivas|ivo|iva|ando|iendo|aron|ieron|an|en|ar|er|ir|es|s)$/,
+            ''
+        );
+        return stripped.length >= 4 ? stripped : word;
+    }
+
+    extractQueryNormNumbers(normalizedQuery) {
+        const nums = new Set();
+        for (const m of normalizedQuery.matchAll(/\b(\d{1,5}-\d{4})\b/g)) {
+            nums.add(m[1]);
+        }
+        for (const m of normalizedQuery.matchAll(/\bley\s*(?:n\s*)?(\d{4,5})\b/g)) {
+            nums.add(`ley ${m[1]}`);
+        }
+        for (const m of normalizedQuery.matchAll(/\biso\s*(?:iec\s*)?(\d{4,5})\b/g)) {
+            nums.add(`iso ${m[1]}`);
+        }
+        return Array.from(nums);
+    }
+
     tokenizeQuery(normalizedQuery) {
         return normalizedQuery
             .replace(/-/g, ' ')
             .split(' ')
             .filter(w => (w.length > 2 || ALLOWED_SHORT_ACRONYMS.has(w)) && !STOPWORDS.has(w));
+    }
+
+    splitSemanticTokens(queryTokens) {
+        return queryTokens.filter(tok => !CITATION_WORDS.has(tok) && !/^\d+$/.test(tok));
+    }
+
+    toStemSet(text) {
+        const stems = new Set();
+        for (const w of this.normalizeText(text).replace(/-/g, ' ').split(' ')) {
+            if (!w || w.length < 2) continue;
+            stems.add(w);
+            stems.add(this.stemToken(w));
+        }
+        return stems;
     }
 
     /**
@@ -254,7 +300,8 @@ class SAMGPChatbotEngine {
     }
 
     /**
-     * Etapa 2 (Scoring Granular): Puntúa nodos curados y extraídos dentro de las Skills cargadas.
+     * Etapa 2 (Scoring Granular): Separa tokens de citación normativa (puntaje acotado)
+     * de tokens semánticos con stemming español, priorizando quick_prompt y question_patterns.
      */
     retrieveRelevantNodes(query, candidateNodes = null) {
         const nodes = candidateNodes || this.knowledgeBase?.knowledge_nodes || [];
@@ -262,6 +309,9 @@ class SAMGPChatbotEngine {
 
         const normalizedQuery = this.normalizeText(query);
         const queryTokens = this.tokenizeQuery(normalizedQuery);
+        const semanticTokens = this.splitSemanticTokens(queryTokens);
+        const semanticStems = Array.from(new Set(semanticTokens.map(t => this.stemToken(t))));
+        const queryNormNumbers = this.extractQueryNormNumbers(normalizedQuery);
         const asksHistorical2023 = /\b(2023|095|202|224|244)\b/.test(normalizedQuery);
         const asksSpecificSection = /\b(art[ií]culo|anexo|p[aá]g|pagina|numeral|literal|disposici[oó]n)\s*\d+/i.test(query);
 
@@ -275,69 +325,102 @@ class SAMGPChatbotEngine {
             const normTitle = this.normalizeText(node.title);
             const normSource = this.normalizeText(node.source);
             const normAnswer = this.normalizeText((node.answer || '').replace(/<[^>]*>?/gm, ' '));
+            const titleStems = this.toStemSet(normTitle);
+            const sourceStems = this.toStemSet(normSource);
+            const answerStems = this.toStemSet(normAnswer);
+            const kwText = (node.keywords || []).join(' ');
+            const kwStems = this.toStemSet(kwText);
 
-            // 1. Coincidencia en patrones de pregunta (máximo 1 bonus fuerte por nodo)
+            // A1. Coincidencia con quick_prompt (señal más precisa para chips sugeridos)
+            if (node.quick_prompt) {
+                const normQuick = this.normalizeText(node.quick_prompt);
+                if (normQuick && (normalizedQuery === normQuick || normalizedQuery.includes(normQuick) || normQuick.includes(normalizedQuery))) {
+                    score += 20.0;
+                    hasKeywordMatch = true;
+                }
+            }
+
+            // A2. Coincidencia en question_patterns (subcadena o >= 75% de stems semánticos)
             let matchedPattern = false;
             for (const qp of (node.question_patterns || [])) {
                 const normQP = this.normalizeText(qp);
                 if (!normQP || normQP.length < 5) continue;
-                if (normalizedQuery.includes(normQP) || normQP.includes(normalizedQuery)) {
-                    if (!matchedPattern) {
-                        score += 12.0;
-                        matchedPattern = true;
+                let isHit = normalizedQuery.includes(normQP) || normQP.includes(normalizedQuery);
+                if (!isHit && semanticStems.length >= 2) {
+                    const qpStems = this.toStemSet(normQP);
+                    const overlap = semanticStems.filter(s => qpStems.has(s)).length;
+                    if (overlap / semanticStems.length >= 0.75) {
+                        isHit = true;
                     }
+                }
+                if (isHit && !matchedPattern) {
+                    score += 12.0;
+                    matchedPattern = true;
                     hasKeywordMatch = true;
                 }
             }
 
-            // 2. Coincidencia por Keywords (sin doble contabilizar variantes del mismo código numérico de norma)
-            const countedNormNumbers = new Set();
-            for (const kw of (node.keywords || [])) {
-                const normKw = this.normalizeText(kw);
-                if (!normKw) continue;
-                const normNumMatch = normKw.match(/\b(\d{1,5}-\d{4})\b/);
-                if (normNumMatch && countedNormNumbers.has(normNumMatch[1])) continue;
-
-                if (normKw.length <= 3) {
-                    if (new RegExp(`\\b${normKw}\\b`).test(normalizedQuery)) {
-                        score += 5.5;
-                        hasKeywordMatch = true;
-                        if (normNumMatch) countedNormNumbers.add(normNumMatch[1]);
+            // B. Puntaje de citación normativa ACOTADO (máx +6.0 por nodo para no ahogar la intención)
+            let hasCitationMatch = false;
+            if (queryNormNumbers.length > 0) {
+                const combinedMeta = `${normTitle} ${normSource} ${this.normalizeText(kwText)}`;
+                for (const ref of queryNormNumbers) {
+                    if (combinedMeta.includes(ref)) {
+                        hasCitationMatch = true;
+                        break;
                     }
-                    continue;
                 }
-                if (normalizedQuery.includes(normKw)) {
+                if (hasCitationMatch) {
                     score += 6.0;
                     hasKeywordMatch = true;
-                    if (normNumMatch) countedNormNumbers.add(normNumMatch[1]);
-                } else {
-                    const kwTokens = normKw.split(' ').filter(t => t.length > 1);
-                    if (kwTokens.length > 1) {
-                        const matched = kwTokens.filter(kt => new RegExp(`\\b${kt}\\b`).test(normalizedQuery)).length;
-                        if (matched === kwTokens.length) {
-                            score += 4.5;
-                            hasKeywordMatch = true;
-                            if (normNumMatch) countedNormNumbers.add(normNumMatch[1]);
-                        }
+                }
+            }
+
+            // C1. Frases clave no-citación (ej. "valor publico", "sistemas administrativos", "riesgo alto")
+            let phraseMatches = 0;
+            for (const kw of (node.keywords || [])) {
+                const normKw = this.normalizeText(kw);
+                if (!normKw || !normKw.includes(' ')) continue;
+                if (/\b\d{1,5}-\d{4}\b|\bley\s+\d|\bds\s+\d|\brm\s+\d|\brsgp\s+\d|\brde\s+\d|\bnt\s+\d/.test(normKw)) continue;
+                if (normalizedQuery.includes(normKw)) {
+                    phraseMatches++;
+                    if (phraseMatches <= 2) {
+                        score += 6.5;
                     }
+                    hasKeywordMatch = true;
                 }
             }
 
-            // 3. Coincidencia por tokens individuales (evitar doble conteo entre title y source)
-            for (const token of queryTokens) {
-                const wordRegex = token.length <= 3 ? new RegExp(`\\b${token}\\b`) : null;
-                const hitTitle = wordRegex ? wordRegex.test(normTitle) : normTitle.includes(token);
-                const hitSource = wordRegex ? wordRegex.test(normSource) : normSource.includes(token);
-                const hitAnswer = wordRegex ? wordRegex.test(normAnswer) : normAnswer.includes(token);
-                if (hitTitle) {
-                    score += 2.2;
-                } else if (hitSource) {
-                    score += 1.4;
+            // C2. Coincidencia semántica con stemming (sin contar códigos de citación)
+            let matchedSemanticCount = 0;
+            const activeSemantic = semanticTokens.length > 0 ? semanticTokens : queryTokens;
+            for (const tok of activeSemantic) {
+                const stem = this.stemToken(tok);
+                const hitTitle = titleStems.has(tok) || titleStems.has(stem);
+                const hitKw = kwStems.has(tok) || kwStems.has(stem);
+                const hitSource = sourceStems.has(tok) || sourceStems.has(stem);
+                const hitAnswer = answerStems.has(tok) || answerStems.has(stem);
+
+                if (hitTitle || hitKw || hitSource || hitAnswer) {
+                    matchedSemanticCount++;
+                    if (hitTitle) score += 3.2;
+                    if (hitKw) {
+                        score += 2.5;
+                        hasKeywordMatch = true;
+                    }
+                    if (!hitTitle && hitSource) score += 1.5;
+                    if (hitAnswer) score += 1.0;
                 }
-                if (hitAnswer) score += 0.8;
             }
 
-            // 4. Boost de precisión según tipo de consulta (curado vs artículo específico)
+            // D. Cobertura de intención semántica y penalización cuando solo coincide el número de norma
+            if (semanticTokens.length >= 2 && matchedSemanticCount === semanticTokens.length) {
+                score *= 1.25;
+            } else if (semanticTokens.length >= 1 && matchedSemanticCount === 0 && !matchedPattern) {
+                score *= 0.25;
+            }
+
+            // E. Boost de precisión según tipo de consulta (curado vs artículo específico)
             if (score > 0) {
                 if (asksSpecificSection && node.tier === 'extracted') {
                     const secMatches = query.match(/(?:art[ií]culo|anexo)\s*\d+/gi) || [];
@@ -353,7 +436,7 @@ class SAMGPChatbotEngine {
                 }
             }
 
-            // 5. Aislamiento de cohorte: EEMRI 2023 se prioriza solo si el usuario consulta por 2023/RDEs de 2023
+            // F. Aislamiento de cohorte: EEMRI 2023 se prioriza solo si el usuario consulta por 2023/RDEs de 2023
             if (node.is_historical_cohort === true || node.cohort === '2023') {
                 if (asksHistorical2023) {
                     score *= 1.4;

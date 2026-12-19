@@ -56,6 +56,8 @@ Para conocer la arquitectura detallada, guías de estilo, manuales operativos y 
 4. **[Manual de Despliegue y Mantenimiento](document/3_Manual_Despliegue_Mantenimiento.md)**: Instrucciones de despliegue (IIS, Apache, Nginx) y guías de actualización de contenidos, normativas, micro-cursos/fichas FAR-MC y registros ETMC sin tocar HTML.
 5. **[Arquitectura de Datos e Interacción Dinámica](document/4_Arquitectura_Datos_Interaccion.md)**: Detalle de los 36 archivos JSON, flujos de carga asíncrona Mermaid, DataTables cronológico, motor RAG del chatbot y flujo SPA de micro-cursos.
 6. **[Integración con Sistemas Externos y Escalabilidad](document/5_Integracion_Sistemas_Externos.md)**: Incrustación en SharePoint (SPFx) / Teams, gestión documental en Google Drive y gob.pe, mapeo de APIs REST y sinergia con la plataforma ESV / SIPA.
+7. **[Arquitectura de Componentes del Chatbot SAMGP](document/6_Arquitectura_Componentes_Chatbot.md)**: Explicación paso a paso de los 5 niveles y componentes que generan las respuestas del Asistente Virtual (`chatbot.html`), diagramas Mermaid, trazabilidad de consulta real y mantenimiento.
+8. **[Reseña Técnica: Skills en el Proyecto](document/7_Resena_Skills_en_el_Proyecto.md)**: Cómo funcionan las *Skills* con revelación progresiva, diferencia entre `.agents/skills/` (desarrollo) y `data/skills/` (producción), anatomía JSON de 5 bloques y eficiencia cuantificada (`v2026.9`).
 
 ---
 

@@ -22,11 +22,19 @@ Este conjunto de documentos está redactado tanto para **profesionales de Tecnol
 
 4. **[`4_Arquitectura_Datos_Interaccion.md`](./4_Arquitectura_Datos_Interaccion.md)**  
    - **Enfoque:** Lógica de datos desacoplada, motores JavaScript e integraciones interactivas.  
-   - **Contenido clave:** Explica el funcionamiento del cargador de contenidos (`js/content-loader.js`), la estructura y estado real de consumo de los **36 archivos JSON** del directorio `/data`, la estructura de **4 Pestañas del Repositorio Institucional** (con DataTables activo en `#tablaDirectivas` ordenado cronológicamente y los **5 sub-acordeones** de *Gestión del Conocimiento*), el motor **RAG local con scoring por keywords/tokens (102 stopwords)** del **Asistente IA (`js/chatbot-engine.js`)** con conector opcional a Google Gemini (modelo `gemini-flash-latest`), el flujo SPA de los **Micro-Cursos** (`microcurso.js`), y los controladores de carga asíncrona de los **5 visores** (`detalle_ficha.js`, `detalle_buena_practica.js`, `detalle_guia_tecnica.js`, `detalle_transferencia.js` y `detalle_far_mc.js`), con diagramas de secuencia Mermaid.
+   - **Contenido clave:** Explica el funcionamiento del cargador de contenidos (`js/content-loader.js`), la estructura y estado real de consumo de los archivos JSON del directorio `/data`, la estructura de **4 Pestañas del Repositorio Institucional** (con DataTables activo en `#tablaDirectivas` ordenado cronológicamente y los **5 sub-acordeones** de *Gestión del Conocimiento*), la arquitectura de **Skills Progresivas (`v2026.9`)** del **Asistente IA (`js/chatbot-engine.js`)** con conector opcional a Google Gemini (modelo `gemini-flash-latest`), el flujo SPA de los **Micro-Cursos** (`microcurso.js`), y los controladores de carga asíncrona de los **5 visores** (`detalle_ficha.js`, `detalle_buena_practica.js`, `detalle_guia_tecnica.js`, `detalle_transferencia.js` y `detalle_far_mc.js`), con diagramas de secuencia Mermaid.
 
 5. **[`5_Integracion_Sistemas_Externos.md`](./5_Integracion_Sistemas_Externos.md)**  
    - **Enfoque:** Proyección corporativa, integración con Intranet e interoperabilidad REST.  
    - **Contenido clave:** Establece la hoja de ruta y los hitos técnicos para incrustar el portal y visores individuales de fichas dentro de una intranet **SharePoint / Microsoft Office 365** (mediante SPFx e IFrames), redirección e inicio de sesión único (SSO con `@agroideas.gob.pe`), arquitectura de repositorio documental en la nube (**Google Drive / Google Docs** para fichas ETMC, videos y plantillas; **portales gob.pe** para normativas oficiales y Mesa de Partes), mapa de dominios externos, deep-linking institucional, y la transición de los 36 archivos JSON locales hacia **APIs REST** y sinergia con el ecosistema **ESV / SIPA**.
+
+6. **[`6_Arquitectura_Componentes_Chatbot.md`](./6_Arquitectura_Componentes_Chatbot.md)**  
+   - **Enfoque:** Explicación detallada de todos los componentes que generan las respuestas del Asistente Virtual (`chatbot.html`), cómo se relacionan entre sí (de PDF físico a respuesta en pantalla) y trazabilidad real de una consulta.  
+   - **Contenido clave:** Los 5 niveles del sistema (`MARCO NORMATIVO SAMGP 2026/`, compilador Python `tools/build_samgp_skills.py`, capa JSON `data/skills/`, motor `SAMGPChatbotEngine` con stemming español y citación acotada, e interfaz `chatbot.html`), diagramas Mermaid de arquitectura y secuencia, y guía de mantenimiento.
+
+7. **[`7_Resena_Skills_en_el_Proyecto.md`](./7_Resena_Skills_en_el_Proyecto.md)**  
+   - **Enfoque:** Reseña técnica independiente sobre el funcionamiento y diseño de las *Skills* en el proyecto.  
+   - **Contenido clave:** Del *Context Stuffing* a la Revelación Progresiva (*Progressive Disclosure*), distinción nítida entre las Skills de desarrollo (`.agents/skills/*.md`, ignoradas en Git) y las **10 Macro-Skills Normativas de producción** (`data/skills/*.json`), anatomía JSON de 5 bloques, comparativa frente a `book-to-skill` y métricas verificadas de ahorro de memoria y tokens (`v2026.9`).
 
 ---
 

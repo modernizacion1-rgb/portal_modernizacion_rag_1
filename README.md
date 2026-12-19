@@ -58,6 +58,7 @@ Para conocer la arquitectura detallada, guías de estilo, manuales operativos y 
 6. **[Integración con Sistemas Externos y Escalabilidad](document/5_Integracion_Sistemas_Externos.md)**: Incrustación en SharePoint (SPFx) / Teams, gestión documental en Google Drive y gob.pe, mapeo de APIs REST y sinergia con la plataforma ESV / SIPA.
 7. **[Arquitectura de Componentes del Chatbot SAMGP](document/6_Arquitectura_Componentes_Chatbot.md)**: Explicación paso a paso de los 5 niveles y componentes que generan las respuestas del Asistente Virtual (`chatbot.html`), diagramas Mermaid, trazabilidad de consulta real y mantenimiento.
 8. **[Reseña Técnica: Skills en el Proyecto](document/7_Resena_Skills_en_el_Proyecto.md)**: Cómo funcionan las *Skills* con revelación progresiva, diferencia entre `.agents/skills/` (desarrollo) y `data/skills/` (producción), anatomía JSON de 5 bloques y eficiencia cuantificada (`v2026.9`).
+9. **[Instructivo de Consultas al Chatbot](document/8_Instructivo_Consultas_Chatbot_AGROIDEAS.md)**: Guía teórico-práctica para el personal de AGROIDEAS sobre qué y cómo preguntar al Asistente Virtual (`v2026.9`), morfología de 4 bloques, sintaxis, anti-patrones y ejemplos por perfil.
 
 ---
 

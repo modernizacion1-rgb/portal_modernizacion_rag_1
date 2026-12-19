@@ -36,6 +36,10 @@ Este conjunto de documentos está redactado tanto para **profesionales de Tecnol
    - **Enfoque:** Reseña técnica independiente sobre el funcionamiento y diseño de las *Skills* en el proyecto.  
    - **Contenido clave:** Del *Context Stuffing* a la Revelación Progresiva (*Progressive Disclosure*), distinción nítida entre las Skills de desarrollo (`.agents/skills/*.md`, ignoradas en Git) y las **10 Macro-Skills Normativas de producción** (`data/skills/*.json`), anatomía JSON de 5 bloques, comparativa frente a `book-to-skill` y métricas verificadas de ahorro de memoria y tokens (`v2026.9`).
 
+8. **[`8_Instructivo_Consultas_Chatbot_AGROIDEAS.md`](./8_Instructivo_Consultas_Chatbot_AGROIDEAS.md)**  
+   - **Enfoque:** Instructivo teórico-práctico dirigido al personal de AGROIDEAS para formular consultas precisas en el Asistente Virtual SAMGP (`chatbot.html`, `v2026.9`).  
+   - **Contenido clave:** Mapa de los 10 módulos habilitados vs. *Out-of-Scope*, morfología de 4 bloques, sintaxis y siglas reconocidas por el motor con *stemming*, uso de Modo Local vs. Modo Gemini en Vivo, anti-patrones (`❌ vs ✅`) y banco de ejemplos listos para usar por perfil (Unidades Regionales, UPP y TIC).
+
 ---
 
 ## 🧠 Guía Rápida para Agentes de Inteligencia Artificial (AI Agents)

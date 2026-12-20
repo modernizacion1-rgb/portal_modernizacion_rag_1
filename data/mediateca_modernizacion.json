@@ -1,0 +1,889 @@
+{
+  "metadata": {
+    "titulo": "Mediateca y Recursos Multimedia de Modernización",
+    "subseccion": "4.3",
+    "ultima_actualizacion": "2026-12-20",
+    "totales": {
+      "total_archivos": 57,
+      "total_unidades": 34,
+      "videos": 28,
+      "infografias": 25,
+      "presentaciones": 4,
+      "episodios_videopodcast": 20,
+      "episodios_con_infografia": 19,
+      "excluidos_curaduria": 14
+    },
+    "alertas": {
+      "episodios_sin_infografia": [
+        "S3-3"
+      ]
+    },
+    "carpetas_fuente": [
+      {
+        "subseccion": "4.3.1",
+        "nombre": "1_Piezas nuevas - Videos",
+        "folder_id": "1SdH4pbzXFzeNMRsbBP1NoBnbmVXCHPAd",
+        "url": "https://drive.google.com/drive/folders/1SdH4pbzXFzeNMRsbBP1NoBnbmVXCHPAd"
+      },
+      {
+        "subseccion": "4.3.2",
+        "nombre": "2_Piezas Nuevas - Infografías",
+        "folder_id": "1Gux3JyBI3KbC9o-VPaStbW2TUfdE8NHQ",
+        "url": "https://drive.google.com/drive/folders/1Gux3JyBI3KbC9o-VPaStbW2TUfdE8NHQ"
+      },
+      {
+        "subseccion": "4.3.3",
+        "nombre": "3_Piezas Modernización de la GP",
+        "folder_id": "1Feo177QxsOkumE_pqXv1VDlZ2BMAwfNi",
+        "url": "https://drive.google.com/drive/folders/1Feo177QxsOkumE_pqXv1VDlZ2BMAwfNi"
+      },
+      {
+        "subseccion": "4.3.4",
+        "nombre": "4_Contenido Multimedia - Videopódcast",
+        "folder_id": "1AIGzW9_TXvTzKPCGi0gCRVcNbm-Gg8jY",
+        "url": "https://drive.google.com/drive/folders/1AIGzW9_TXvTzKPCGi0gCRVcNbm-Gg8jY"
+      }
+    ]
+  },
+  "videos_introductorios": [
+    {
+      "id": "vid-01",
+      "codigo": "V-01",
+      "etapa": "Mes 1",
+      "eje": "PNMGP al 2030",
+      "titulo": "PNMGP al 2030. El Ciudadano al Centro",
+      "video": {
+        "id": "1yZjAN4ad21Rb1OLUFtiqRQGJ1MeKI1B4",
+        "nombre_archivo": "Mes 1 - 1 PNMGP al 2030. El Ciudadano al Centro.mp4",
+        "formato": "mp4",
+        "preview_url": "https://drive.google.com/file/d/1yZjAN4ad21Rb1OLUFtiqRQGJ1MeKI1B4/preview",
+        "view_url": "https://drive.google.com/file/d/1yZjAN4ad21Rb1OLUFtiqRQGJ1MeKI1B4/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1yZjAN4ad21Rb1OLUFtiqRQGJ1MeKI1B4",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1yZjAN4ad21Rb1OLUFtiqRQGJ1MeKI1B4&sz=w800"
+      }
+    },
+    {
+      "id": "vid-02",
+      "codigo": "V-02",
+      "etapa": "Mes 1",
+      "eje": "Gestión por Procesos",
+      "titulo": "Gestión por Procesos (GxP). De Insumos a Valor",
+      "video": {
+        "id": "1wFQk5W-L5knFQ67tj6e-wSf4ZsqSh2Xs",
+        "nombre_archivo": "Mes 1 - 2 Gestión por Procesos (GxP). De Insumos a Valor.mp4",
+        "formato": "mp4",
+        "preview_url": "https://drive.google.com/file/d/1wFQk5W-L5knFQ67tj6e-wSf4ZsqSh2Xs/preview",
+        "view_url": "https://drive.google.com/file/d/1wFQk5W-L5knFQ67tj6e-wSf4ZsqSh2Xs/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1wFQk5W-L5knFQ67tj6e-wSf4ZsqSh2Xs",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1wFQk5W-L5knFQ67tj6e-wSf4ZsqSh2Xs&sz=w800"
+      }
+    },
+    {
+      "id": "vid-03",
+      "codigo": "V-03",
+      "etapa": "Mes 1",
+      "eje": "Innovación Pública",
+      "titulo": "Gestión de Innovación Pública (GIP). Innovar para Resolver",
+      "video": {
+        "id": "1NwWxjuXCDbo5k4Ipwpxmv-G15eZbxv4b",
+        "nombre_archivo": "Mes 1 - 3 Gestión de Innovación Pública (GIP). Innovar para Resolver.mp4",
+        "formato": "mp4",
+        "preview_url": "https://drive.google.com/file/d/1NwWxjuXCDbo5k4Ipwpxmv-G15eZbxv4b/preview",
+        "view_url": "https://drive.google.com/file/d/1NwWxjuXCDbo5k4Ipwpxmv-G15eZbxv4b/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1NwWxjuXCDbo5k4Ipwpxmv-G15eZbxv4b",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1NwWxjuXCDbo5k4Ipwpxmv-G15eZbxv4b&sz=w800"
+      }
+    },
+    {
+      "id": "vid-04",
+      "codigo": "V-04",
+      "etapa": "Mes 1",
+      "eje": "Gestión del Conocimiento",
+      "titulo": "Gestión del Conocimiento (GC). Nuestra Memoria Institucional",
+      "video": {
+        "id": "1ogEk7RY1drwlarRzNCJ5bpVUPe35Gift",
+        "nombre_archivo": "Mes 1 - 4 Gestión del Conocimiento (GC). Nuestra Memoria Institucional.mp4",
+        "formato": "mp4",
+        "preview_url": "https://drive.google.com/file/d/1ogEk7RY1drwlarRzNCJ5bpVUPe35Gift/preview",
+        "view_url": "https://drive.google.com/file/d/1ogEk7RY1drwlarRzNCJ5bpVUPe35Gift/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1ogEk7RY1drwlarRzNCJ5bpVUPe35Gift",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1ogEk7RY1drwlarRzNCJ5bpVUPe35Gift&sz=w800"
+      }
+    }
+  ],
+  "infografias_nuevas": [
+    {
+      "id": "inf-01",
+      "codigo": "M1",
+      "etapa": "Mes 1 - 1",
+      "eje": "PNMGP al 2030",
+      "titulo": "Modernización de servicios agrícolas estatales",
+      "infografia": {
+        "id": "1zJYNNcqFfo7_UtjHmCEEDt42qkRYAw6W",
+        "nombre_archivo": "M1-Modernización_de_servicios_agrícolas_estatales- ok.png",
+        "formato": "png",
+        "preview_url": "https://drive.google.com/file/d/1zJYNNcqFfo7_UtjHmCEEDt42qkRYAw6W/preview",
+        "view_url": "https://drive.google.com/file/d/1zJYNNcqFfo7_UtjHmCEEDt42qkRYAw6W/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1zJYNNcqFfo7_UtjHmCEEDt42qkRYAw6W",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1zJYNNcqFfo7_UtjHmCEEDt42qkRYAw6W&sz=w800",
+        "full_image_url": "https://drive.google.com/thumbnail?id=1zJYNNcqFfo7_UtjHmCEEDt42qkRYAw6W&sz=w1600"
+      }
+    },
+    {
+      "id": "inf-02",
+      "codigo": "M8",
+      "etapa": "Mes 1 - 1",
+      "eje": "PNMGP al 2030",
+      "titulo": "Modernización para el productor agrario",
+      "infografia": {
+        "id": "1A1P3TnhVn9ok6DHns_RAaaE6-jllT5ic",
+        "nombre_archivo": "M8-Modernización_para_el_productor_agrario- ok.png",
+        "formato": "png",
+        "preview_url": "https://drive.google.com/file/d/1A1P3TnhVn9ok6DHns_RAaaE6-jllT5ic/preview",
+        "view_url": "https://drive.google.com/file/d/1A1P3TnhVn9ok6DHns_RAaaE6-jllT5ic/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1A1P3TnhVn9ok6DHns_RAaaE6-jllT5ic",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1A1P3TnhVn9ok6DHns_RAaaE6-jllT5ic&sz=w800",
+        "full_image_url": "https://drive.google.com/thumbnail?id=1A1P3TnhVn9ok6DHns_RAaaE6-jllT5ic&sz=w1600"
+      }
+    },
+    {
+      "id": "inf-03",
+      "codigo": "M10",
+      "etapa": "Mes 1 - 1",
+      "eje": "PNMGP al 2030",
+      "titulo": "Modernización para el productor agrícola",
+      "infografia": {
+        "id": "1-gOwT93U6cVx77hR9TdVD4kfStiD3D6L",
+        "nombre_archivo": "M10-Modernización_para_el_productor_agrícola- ok.png",
+        "formato": "png",
+        "preview_url": "https://drive.google.com/file/d/1-gOwT93U6cVx77hR9TdVD4kfStiD3D6L/preview",
+        "view_url": "https://drive.google.com/file/d/1-gOwT93U6cVx77hR9TdVD4kfStiD3D6L/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1-gOwT93U6cVx77hR9TdVD4kfStiD3D6L",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1-gOwT93U6cVx77hR9TdVD4kfStiD3D6L&sz=w800",
+        "full_image_url": "https://drive.google.com/thumbnail?id=1-gOwT93U6cVx77hR9TdVD4kfStiD3D6L&sz=w1600"
+      }
+    },
+    {
+      "id": "inf-04",
+      "codigo": "M1",
+      "etapa": "Mes 1 - 2",
+      "eje": "Gestión por Procesos",
+      "titulo": "Transformando procesos en valor agrario",
+      "infografia": {
+        "id": "1cQ2fpGyaRaiss8aZ8HFGn9DrbIbvpS6U",
+        "nombre_archivo": "M1-Transformando_procesos_en_valor_agrario.png",
+        "formato": "png",
+        "preview_url": "https://drive.google.com/file/d/1cQ2fpGyaRaiss8aZ8HFGn9DrbIbvpS6U/preview",
+        "view_url": "https://drive.google.com/file/d/1cQ2fpGyaRaiss8aZ8HFGn9DrbIbvpS6U/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1cQ2fpGyaRaiss8aZ8HFGn9DrbIbvpS6U",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1cQ2fpGyaRaiss8aZ8HFGn9DrbIbvpS6U&sz=w800",
+        "full_image_url": "https://drive.google.com/thumbnail?id=1cQ2fpGyaRaiss8aZ8HFGn9DrbIbvpS6U&sz=w1600"
+      }
+    },
+    {
+      "id": "inf-05",
+      "codigo": "M8",
+      "etapa": "Mes 1 - 2",
+      "eje": "Gestión por Procesos",
+      "titulo": "Gestión por Procesos: Valor Real",
+      "infografia": {
+        "id": "1Kd60PkPZnWPcHeVvvV9VM-lNmYeRK_Au",
+        "nombre_archivo": "M8-Gestión_por_Procesos_Valor_Real.png",
+        "formato": "png",
+        "preview_url": "https://drive.google.com/file/d/1Kd60PkPZnWPcHeVvvV9VM-lNmYeRK_Au/preview",
+        "view_url": "https://drive.google.com/file/d/1Kd60PkPZnWPcHeVvvV9VM-lNmYeRK_Au/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1Kd60PkPZnWPcHeVvvV9VM-lNmYeRK_Au",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1Kd60PkPZnWPcHeVvvV9VM-lNmYeRK_Au&sz=w800",
+        "full_image_url": "https://drive.google.com/thumbnail?id=1Kd60PkPZnWPcHeVvvV9VM-lNmYeRK_Au&sz=w1600"
+      }
+    },
+    {
+      "id": "inf-06",
+      "codigo": "M10",
+      "etapa": "Mes 1 - 2",
+      "eje": "Gestión por Procesos",
+      "titulo": "Transformación hacia el valor agrario",
+      "infografia": {
+        "id": "1cPDBUtBEXI2vovCHO-5QEaQyRJXBae4I",
+        "nombre_archivo": "M10-Transformación_hacia_el_valor_agrario.png",
+        "formato": "png",
+        "preview_url": "https://drive.google.com/file/d/1cPDBUtBEXI2vovCHO-5QEaQyRJXBae4I/preview",
+        "view_url": "https://drive.google.com/file/d/1cPDBUtBEXI2vovCHO-5QEaQyRJXBae4I/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1cPDBUtBEXI2vovCHO-5QEaQyRJXBae4I",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1cPDBUtBEXI2vovCHO-5QEaQyRJXBae4I&sz=w800",
+        "full_image_url": "https://drive.google.com/thumbnail?id=1cPDBUtBEXI2vovCHO-5QEaQyRJXBae4I&sz=w1600"
+      }
+    }
+  ],
+  "presentaciones_gp": [
+    {
+      "id": "pgp-01",
+      "codigo": "PGP-01",
+      "categoria": "Modernización de la Gestión Pública",
+      "titulo": "Arquitectura del Valor Público",
+      "presentacion": {
+        "id": "1Hcr6C6M8TRGQ-qo91Hn0-FSyvqbDwzBS",
+        "nombre_archivo": "Arquitectura_del_Valor_Público.pptx",
+        "formato": "pptx",
+        "preview_url": "https://drive.google.com/file/d/1Hcr6C6M8TRGQ-qo91Hn0-FSyvqbDwzBS/preview",
+        "view_url": "https://drive.google.com/file/d/1Hcr6C6M8TRGQ-qo91Hn0-FSyvqbDwzBS/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1Hcr6C6M8TRGQ-qo91Hn0-FSyvqbDwzBS",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1Hcr6C6M8TRGQ-qo91Hn0-FSyvqbDwzBS&sz=w800"
+      },
+      "video": {
+        "id": "1u0Iqe3efO7-585cRr2cwBUXz42f4M9H5",
+        "nombre_archivo": "Arquitectura_del_Valor_Público.pptx.mp4",
+        "formato": "mp4",
+        "preview_url": "https://drive.google.com/file/d/1u0Iqe3efO7-585cRr2cwBUXz42f4M9H5/preview",
+        "view_url": "https://drive.google.com/file/d/1u0Iqe3efO7-585cRr2cwBUXz42f4M9H5/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1u0Iqe3efO7-585cRr2cwBUXz42f4M9H5",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1u0Iqe3efO7-585cRr2cwBUXz42f4M9H5&sz=w800"
+      }
+    },
+    {
+      "id": "pgp-02",
+      "codigo": "PGP-02",
+      "categoria": "Modernización de la Gestión Pública",
+      "titulo": "Modernización Agraria Segura y Ágil",
+      "presentacion": {
+        "id": "1WlC0DycEdg5Px5bp9SDjKPCxLbsyAO53",
+        "nombre_archivo": "Modernización_Agraria_Segura_y_Ágil.pptx",
+        "formato": "pptx",
+        "preview_url": "https://drive.google.com/file/d/1WlC0DycEdg5Px5bp9SDjKPCxLbsyAO53/preview",
+        "view_url": "https://drive.google.com/file/d/1WlC0DycEdg5Px5bp9SDjKPCxLbsyAO53/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1WlC0DycEdg5Px5bp9SDjKPCxLbsyAO53",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1WlC0DycEdg5Px5bp9SDjKPCxLbsyAO53&sz=w800"
+      },
+      "video": {
+        "id": "1m4lSmBP5Qyveu-bV31WkGsbCEIFM-kPG",
+        "nombre_archivo": "Modernización_Agraria_Segura_y_Ágil.pptx.mp4",
+        "formato": "mp4",
+        "preview_url": "https://drive.google.com/file/d/1m4lSmBP5Qyveu-bV31WkGsbCEIFM-kPG/preview",
+        "view_url": "https://drive.google.com/file/d/1m4lSmBP5Qyveu-bV31WkGsbCEIFM-kPG/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1m4lSmBP5Qyveu-bV31WkGsbCEIFM-kPG",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1m4lSmBP5Qyveu-bV31WkGsbCEIFM-kPG&sz=w800"
+      }
+    },
+    {
+      "id": "pgp-03",
+      "codigo": "PGP-03",
+      "categoria": "Modernización de la Gestión Pública",
+      "titulo": "Modernización Estratégica AGROIDEAS",
+      "presentacion": {
+        "id": "1KJPtCn5nGjU294dt2gNxshGhniT2CXmk",
+        "nombre_archivo": "Modernización_Estratégica_AGROIDEAS_(2).pptx",
+        "formato": "pptx",
+        "preview_url": "https://drive.google.com/file/d/1KJPtCn5nGjU294dt2gNxshGhniT2CXmk/preview",
+        "view_url": "https://drive.google.com/file/d/1KJPtCn5nGjU294dt2gNxshGhniT2CXmk/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1KJPtCn5nGjU294dt2gNxshGhniT2CXmk",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1KJPtCn5nGjU294dt2gNxshGhniT2CXmk&sz=w800"
+      },
+      "video": {
+        "id": "1UwrSLHJ4jOHRhdc7DNzq4E82_xn2og7I",
+        "nombre_archivo": "Modernización_Estratégica_AGROIDEAS_(2).pptx.mp4",
+        "formato": "mp4",
+        "preview_url": "https://drive.google.com/file/d/1UwrSLHJ4jOHRhdc7DNzq4E82_xn2og7I/preview",
+        "view_url": "https://drive.google.com/file/d/1UwrSLHJ4jOHRhdc7DNzq4E82_xn2og7I/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1UwrSLHJ4jOHRhdc7DNzq4E82_xn2og7I",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1UwrSLHJ4jOHRhdc7DNzq4E82_xn2og7I&sz=w800"
+      }
+    },
+    {
+      "id": "pgp-04",
+      "codigo": "PGP-04",
+      "categoria": "Modernización de la Gestión Pública",
+      "titulo": "Sinergia Estratégica AGROIDEAS",
+      "presentacion": {
+        "id": "1TzbRvaE4EctoC2kaDUY83JUWHFbrXedY",
+        "nombre_archivo": "Sinergia_Estratégica_AGROIDEAS.pptx",
+        "formato": "pptx",
+        "preview_url": "https://drive.google.com/file/d/1TzbRvaE4EctoC2kaDUY83JUWHFbrXedY/preview",
+        "view_url": "https://drive.google.com/file/d/1TzbRvaE4EctoC2kaDUY83JUWHFbrXedY/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1TzbRvaE4EctoC2kaDUY83JUWHFbrXedY",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1TzbRvaE4EctoC2kaDUY83JUWHFbrXedY&sz=w800"
+      },
+      "video": {
+        "id": "1AH2CWSQFJ2YX327y6RRtPvPT1PfeGBmm",
+        "nombre_archivo": "Sinergia_Estratégica_AGROIDEAS.pptx.mp4",
+        "formato": "mp4",
+        "preview_url": "https://drive.google.com/file/d/1AH2CWSQFJ2YX327y6RRtPvPT1PfeGBmm/preview",
+        "view_url": "https://drive.google.com/file/d/1AH2CWSQFJ2YX327y6RRtPvPT1PfeGBmm/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1AH2CWSQFJ2YX327y6RRtPvPT1PfeGBmm",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1AH2CWSQFJ2YX327y6RRtPvPT1PfeGBmm&sz=w800"
+      }
+    }
+  ],
+  "videopodcast_serie": [
+    {
+      "id": "vp-s1-1",
+      "codigo": "S1-1",
+      "semana": 1,
+      "semana_label": "Semana 1",
+      "eje_num": 1,
+      "eje": "PNMGP al 2030",
+      "titulo": "PNMGP: Nuestra Ruta al 2030",
+      "titulo_infografia": "Gestión Pública con Inteligencia Artificial",
+      "video": {
+        "id": "1py1x0cyaLzToGrAc0ytWEgbxI3bKfc19",
+        "nombre_archivo": "S1_-_1_PNMGP__Nuestra_Ruta_al_2030.mp4",
+        "formato": "mp4",
+        "preview_url": "https://drive.google.com/file/d/1py1x0cyaLzToGrAc0ytWEgbxI3bKfc19/preview",
+        "view_url": "https://drive.google.com/file/d/1py1x0cyaLzToGrAc0ytWEgbxI3bKfc19/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1py1x0cyaLzToGrAc0ytWEgbxI3bKfc19",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1py1x0cyaLzToGrAc0ytWEgbxI3bKfc19&sz=w800"
+      },
+      "infografia": {
+        "id": "1mXaE_nAcEw82-i6E6-3bkGMCEJnQoi1y",
+        "nombre_archivo": "S1 - 1 Gestión Pública con Inteligencia Artificial.png",
+        "formato": "png",
+        "preview_url": "https://drive.google.com/file/d/1mXaE_nAcEw82-i6E6-3bkGMCEJnQoi1y/preview",
+        "view_url": "https://drive.google.com/file/d/1mXaE_nAcEw82-i6E6-3bkGMCEJnQoi1y/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1mXaE_nAcEw82-i6E6-3bkGMCEJnQoi1y",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1mXaE_nAcEw82-i6E6-3bkGMCEJnQoi1y&sz=w800",
+        "full_image_url": "https://drive.google.com/thumbnail?id=1mXaE_nAcEw82-i6E6-3bkGMCEJnQoi1y&sz=w1600"
+      }
+    },
+    {
+      "id": "vp-s1-2",
+      "codigo": "S1-2",
+      "semana": 1,
+      "semana_label": "Semana 1",
+      "eje_num": 2,
+      "eje": "Gestión por Procesos",
+      "titulo": "Modernizando: Gestión por Procesos",
+      "titulo_infografia": "Gestión de procesos agrícolas",
+      "video": {
+        "id": "1NccF7VtDMdxeJJY8yvyCIU-C85uU7ip5",
+        "nombre_archivo": "S1_-_2_Modernizando__Gestión_por_Procesos.mp4",
+        "formato": "mp4",
+        "preview_url": "https://drive.google.com/file/d/1NccF7VtDMdxeJJY8yvyCIU-C85uU7ip5/preview",
+        "view_url": "https://drive.google.com/file/d/1NccF7VtDMdxeJJY8yvyCIU-C85uU7ip5/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1NccF7VtDMdxeJJY8yvyCIU-C85uU7ip5",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1NccF7VtDMdxeJJY8yvyCIU-C85uU7ip5&sz=w800"
+      },
+      "infografia": {
+        "id": "1bM6--nvKzqqMfeB9wgeo5Dod_laj-kC9",
+        "nombre_archivo": "S1 - 2 Gestión de procesos agrícolas.png",
+        "formato": "png",
+        "preview_url": "https://drive.google.com/file/d/1bM6--nvKzqqMfeB9wgeo5Dod_laj-kC9/preview",
+        "view_url": "https://drive.google.com/file/d/1bM6--nvKzqqMfeB9wgeo5Dod_laj-kC9/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1bM6--nvKzqqMfeB9wgeo5Dod_laj-kC9",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1bM6--nvKzqqMfeB9wgeo5Dod_laj-kC9&sz=w800",
+        "full_image_url": "https://drive.google.com/thumbnail?id=1bM6--nvKzqqMfeB9wgeo5Dod_laj-kC9&sz=w1600"
+      }
+    },
+    {
+      "id": "vp-s1-3",
+      "codigo": "S1-3",
+      "semana": 1,
+      "semana_label": "Semana 1",
+      "eje_num": 3,
+      "eje": "Innovación Pública",
+      "titulo": "Modernizando Nuestro Servicio",
+      "titulo_infografia": "Innovación Pública para el Campo",
+      "video": {
+        "id": "1NLSUOlQdeTYWrxttZ-l_1vegcUeu-g8D",
+        "nombre_archivo": "S1_-_3_Modernizando_Nuestro_Servicio.mp4",
+        "formato": "mp4",
+        "preview_url": "https://drive.google.com/file/d/1NLSUOlQdeTYWrxttZ-l_1vegcUeu-g8D/preview",
+        "view_url": "https://drive.google.com/file/d/1NLSUOlQdeTYWrxttZ-l_1vegcUeu-g8D/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1NLSUOlQdeTYWrxttZ-l_1vegcUeu-g8D",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1NLSUOlQdeTYWrxttZ-l_1vegcUeu-g8D&sz=w800"
+      },
+      "infografia": {
+        "id": "1Ht8Yb9aAy_MGlaIhk1SlhE2q96RMo5Av",
+        "nombre_archivo": "S1 - 3 Innovación Pública para el Campo.png",
+        "formato": "png",
+        "preview_url": "https://drive.google.com/file/d/1Ht8Yb9aAy_MGlaIhk1SlhE2q96RMo5Av/preview",
+        "view_url": "https://drive.google.com/file/d/1Ht8Yb9aAy_MGlaIhk1SlhE2q96RMo5Av/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1Ht8Yb9aAy_MGlaIhk1SlhE2q96RMo5Av",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1Ht8Yb9aAy_MGlaIhk1SlhE2q96RMo5Av&sz=w800",
+        "full_image_url": "https://drive.google.com/thumbnail?id=1Ht8Yb9aAy_MGlaIhk1SlhE2q96RMo5Av&sz=w1600"
+      }
+    },
+    {
+      "id": "vp-s1-4",
+      "codigo": "S1-4",
+      "semana": 1,
+      "semana_label": "Semana 1",
+      "eje_num": 4,
+      "eje": "Gestión del Conocimiento",
+      "titulo": "Gestión del Conocimiento",
+      "titulo_infografia": "Gestión del conocimiento institucional",
+      "video": {
+        "id": "1R9cw4jgAfUkxf3UdsqmW7G787lSHCN-p",
+        "nombre_archivo": "S1_-_4_Gestión_del_Conocimiento.mp4",
+        "formato": "mp4",
+        "preview_url": "https://drive.google.com/file/d/1R9cw4jgAfUkxf3UdsqmW7G787lSHCN-p/preview",
+        "view_url": "https://drive.google.com/file/d/1R9cw4jgAfUkxf3UdsqmW7G787lSHCN-p/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1R9cw4jgAfUkxf3UdsqmW7G787lSHCN-p",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1R9cw4jgAfUkxf3UdsqmW7G787lSHCN-p&sz=w800"
+      },
+      "infografia": {
+        "id": "1DexFA7Xw6FeCkAYD5mRuI0NNh4tMEEQ9",
+        "nombre_archivo": "S1 - 4 Gestión del conocimiento institucional.png",
+        "formato": "png",
+        "preview_url": "https://drive.google.com/file/d/1DexFA7Xw6FeCkAYD5mRuI0NNh4tMEEQ9/preview",
+        "view_url": "https://drive.google.com/file/d/1DexFA7Xw6FeCkAYD5mRuI0NNh4tMEEQ9/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1DexFA7Xw6FeCkAYD5mRuI0NNh4tMEEQ9",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1DexFA7Xw6FeCkAYD5mRuI0NNh4tMEEQ9&sz=w800",
+        "full_image_url": "https://drive.google.com/thumbnail?id=1DexFA7Xw6FeCkAYD5mRuI0NNh4tMEEQ9&sz=w1600"
+      }
+    },
+    {
+      "id": "vp-s2-1",
+      "codigo": "S2-1",
+      "semana": 2,
+      "semana_label": "Semana 2",
+      "eje_num": 1,
+      "eje": "PNMGP al 2030",
+      "titulo": "PNMGP: ¿Para Qué Sirve?",
+      "titulo_infografia": "Modernización y Valor para Productores",
+      "video": {
+        "id": "1hlcci_MHwmOl-eRp6GV7ML-6_Rm0mV8i",
+        "nombre_archivo": "S2_-_1_PNMGP__¿Para_Qué_Sirve_.mp4",
+        "formato": "mp4",
+        "preview_url": "https://drive.google.com/file/d/1hlcci_MHwmOl-eRp6GV7ML-6_Rm0mV8i/preview",
+        "view_url": "https://drive.google.com/file/d/1hlcci_MHwmOl-eRp6GV7ML-6_Rm0mV8i/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1hlcci_MHwmOl-eRp6GV7ML-6_Rm0mV8i",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1hlcci_MHwmOl-eRp6GV7ML-6_Rm0mV8i&sz=w800"
+      },
+      "infografia": {
+        "id": "1bfdAyqMlVizQlW5QK6H8vfFUD7l4-uJw",
+        "nombre_archivo": "S2 - 1 Modernización y Valor para Productores.png",
+        "formato": "png",
+        "preview_url": "https://drive.google.com/file/d/1bfdAyqMlVizQlW5QK6H8vfFUD7l4-uJw/preview",
+        "view_url": "https://drive.google.com/file/d/1bfdAyqMlVizQlW5QK6H8vfFUD7l4-uJw/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1bfdAyqMlVizQlW5QK6H8vfFUD7l4-uJw",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1bfdAyqMlVizQlW5QK6H8vfFUD7l4-uJw&sz=w800",
+        "full_image_url": "https://drive.google.com/thumbnail?id=1bfdAyqMlVizQlW5QK6H8vfFUD7l4-uJw&sz=w1600"
+      }
+    },
+    {
+      "id": "vp-s2-2",
+      "codigo": "S2-2",
+      "semana": 2,
+      "semana_label": "Semana 2",
+      "eje_num": 2,
+      "eje": "Gestión por Procesos",
+      "titulo": "Modernizando la Gestión",
+      "titulo_infografia": "Pilares de la Modernización Institucional",
+      "video": {
+        "id": "1oSX_p2yOqTsFwtRc3_DUzZCBL0YwBx1x",
+        "nombre_archivo": "S2_-_2_Modernizando_la_Gestión.mp4",
+        "formato": "mp4",
+        "preview_url": "https://drive.google.com/file/d/1oSX_p2yOqTsFwtRc3_DUzZCBL0YwBx1x/preview",
+        "view_url": "https://drive.google.com/file/d/1oSX_p2yOqTsFwtRc3_DUzZCBL0YwBx1x/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1oSX_p2yOqTsFwtRc3_DUzZCBL0YwBx1x",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1oSX_p2yOqTsFwtRc3_DUzZCBL0YwBx1x&sz=w800"
+      },
+      "infografia": {
+        "id": "1s1JwEYK5PsHo5MSvnI-fNYv_6TGXruhw",
+        "nombre_archivo": "S2 - 2 Pilares de la Modernización Institucional.png",
+        "formato": "png",
+        "preview_url": "https://drive.google.com/file/d/1s1JwEYK5PsHo5MSvnI-fNYv_6TGXruhw/preview",
+        "view_url": "https://drive.google.com/file/d/1s1JwEYK5PsHo5MSvnI-fNYv_6TGXruhw/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1s1JwEYK5PsHo5MSvnI-fNYv_6TGXruhw",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1s1JwEYK5PsHo5MSvnI-fNYv_6TGXruhw&sz=w800",
+        "full_image_url": "https://drive.google.com/thumbnail?id=1s1JwEYK5PsHo5MSvnI-fNYv_6TGXruhw&sz=w1600"
+      }
+    },
+    {
+      "id": "vp-s2-3",
+      "codigo": "S2-3",
+      "semana": 2,
+      "semana_label": "Semana 2",
+      "eje_num": 3,
+      "eje": "Innovación Pública",
+      "titulo": "¿Para Qué Innovar en el Estado?",
+      "titulo_infografia": "Innovación Pública para el Agro",
+      "video": {
+        "id": "10Yxb5R68-8IfwbI_aCZxDvpqcBGF6lTF",
+        "nombre_archivo": "S2_-_3_¿Para_Qué_Innovar_en_el_Estado_.mp4",
+        "formato": "mp4",
+        "preview_url": "https://drive.google.com/file/d/10Yxb5R68-8IfwbI_aCZxDvpqcBGF6lTF/preview",
+        "view_url": "https://drive.google.com/file/d/10Yxb5R68-8IfwbI_aCZxDvpqcBGF6lTF/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=10Yxb5R68-8IfwbI_aCZxDvpqcBGF6lTF",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=10Yxb5R68-8IfwbI_aCZxDvpqcBGF6lTF&sz=w800"
+      },
+      "infografia": {
+        "id": "1BgdZVlyhWMaIUKyawXTnn394gSm5BClq",
+        "nombre_archivo": "S2 - 3 Innovación Pública para el Agro.png",
+        "formato": "png",
+        "preview_url": "https://drive.google.com/file/d/1BgdZVlyhWMaIUKyawXTnn394gSm5BClq/preview",
+        "view_url": "https://drive.google.com/file/d/1BgdZVlyhWMaIUKyawXTnn394gSm5BClq/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1BgdZVlyhWMaIUKyawXTnn394gSm5BClq",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1BgdZVlyhWMaIUKyawXTnn394gSm5BClq&sz=w800",
+        "full_image_url": "https://drive.google.com/thumbnail?id=1BgdZVlyhWMaIUKyawXTnn394gSm5BClq&sz=w1600"
+      }
+    },
+    {
+      "id": "vp-s2-4",
+      "codigo": "S2-4",
+      "semana": 2,
+      "semana_label": "Semana 2",
+      "eje_num": 4,
+      "eje": "Gestión del Conocimiento",
+      "titulo": "Modernizando AGROIDEAS",
+      "titulo_infografia": "Gestión del conocimiento con evidencia",
+      "video": {
+        "id": "1fq19gKcghz-7Tng5txN_f3Np9ZjIK8y6",
+        "nombre_archivo": "S2_-_4_Modernizando_AGROIDEAS.mp4",
+        "formato": "mp4",
+        "preview_url": "https://drive.google.com/file/d/1fq19gKcghz-7Tng5txN_f3Np9ZjIK8y6/preview",
+        "view_url": "https://drive.google.com/file/d/1fq19gKcghz-7Tng5txN_f3Np9ZjIK8y6/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1fq19gKcghz-7Tng5txN_f3Np9ZjIK8y6",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1fq19gKcghz-7Tng5txN_f3Np9ZjIK8y6&sz=w800"
+      },
+      "infografia": {
+        "id": "11t42XylR0NSlqbtuPolywNkGwOswEcCB",
+        "nombre_archivo": "S2 - 4 Gestión del conocimiento con evidencia.png",
+        "formato": "png",
+        "preview_url": "https://drive.google.com/file/d/11t42XylR0NSlqbtuPolywNkGwOswEcCB/preview",
+        "view_url": "https://drive.google.com/file/d/11t42XylR0NSlqbtuPolywNkGwOswEcCB/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=11t42XylR0NSlqbtuPolywNkGwOswEcCB",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=11t42XylR0NSlqbtuPolywNkGwOswEcCB&sz=w800",
+        "full_image_url": "https://drive.google.com/thumbnail?id=11t42XylR0NSlqbtuPolywNkGwOswEcCB&sz=w1600"
+      }
+    },
+    {
+      "id": "vp-s3-1",
+      "codigo": "S3-1",
+      "semana": 3,
+      "semana_label": "Semana 3",
+      "eje_num": 1,
+      "eje": "PNMGP al 2030",
+      "titulo": "El Modelo de Valor Público",
+      "titulo_infografia": "Cadena de valor agraria institucional",
+      "video": {
+        "id": "12WNDyNr-Xlsrab-AcDy7MOYf7rjip1m1",
+        "nombre_archivo": "S3_-_1_El_Modelo_de_Valor_Público.mp4",
+        "formato": "mp4",
+        "preview_url": "https://drive.google.com/file/d/12WNDyNr-Xlsrab-AcDy7MOYf7rjip1m1/preview",
+        "view_url": "https://drive.google.com/file/d/12WNDyNr-Xlsrab-AcDy7MOYf7rjip1m1/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=12WNDyNr-Xlsrab-AcDy7MOYf7rjip1m1",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=12WNDyNr-Xlsrab-AcDy7MOYf7rjip1m1&sz=w800"
+      },
+      "infografia": {
+        "id": "1SXk6CwESXcNKYUrdUSeg5l8uwQOsXg2R",
+        "nombre_archivo": "S3 - 1 Cadena de valor agraria institucional.png",
+        "formato": "png",
+        "preview_url": "https://drive.google.com/file/d/1SXk6CwESXcNKYUrdUSeg5l8uwQOsXg2R/preview",
+        "view_url": "https://drive.google.com/file/d/1SXk6CwESXcNKYUrdUSeg5l8uwQOsXg2R/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1SXk6CwESXcNKYUrdUSeg5l8uwQOsXg2R",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1SXk6CwESXcNKYUrdUSeg5l8uwQOsXg2R&sz=w800",
+        "full_image_url": "https://drive.google.com/thumbnail?id=1SXk6CwESXcNKYUrdUSeg5l8uwQOsXg2R&sz=w1600"
+      }
+    },
+    {
+      "id": "vp-s3-2",
+      "codigo": "S3-2",
+      "semana": 3,
+      "semana_label": "Semana 3",
+      "eje_num": 2,
+      "eje": "Gestión por Procesos",
+      "titulo": "GxP: Mitos y Realidades",
+      "titulo_infografia": "Guía de Gestión por Procesos",
+      "video": {
+        "id": "1Rk_60Rt9m3YFHsRkxo4T59zcduDK2RY3",
+        "nombre_archivo": "S3_-_2_GxP__Mitos_y_Realidades.mp4",
+        "formato": "mp4",
+        "preview_url": "https://drive.google.com/file/d/1Rk_60Rt9m3YFHsRkxo4T59zcduDK2RY3/preview",
+        "view_url": "https://drive.google.com/file/d/1Rk_60Rt9m3YFHsRkxo4T59zcduDK2RY3/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1Rk_60Rt9m3YFHsRkxo4T59zcduDK2RY3",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1Rk_60Rt9m3YFHsRkxo4T59zcduDK2RY3&sz=w800"
+      },
+      "infografia": {
+        "id": "1R2TyfZ4NYlC1e9fVnKRfgZynd_FKf7kz",
+        "nombre_archivo": "S3 - 2 Guía de Gestión por Procesos.png",
+        "formato": "png",
+        "preview_url": "https://drive.google.com/file/d/1R2TyfZ4NYlC1e9fVnKRfgZynd_FKf7kz/preview",
+        "view_url": "https://drive.google.com/file/d/1R2TyfZ4NYlC1e9fVnKRfgZynd_FKf7kz/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1R2TyfZ4NYlC1e9fVnKRfgZynd_FKf7kz",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1R2TyfZ4NYlC1e9fVnKRfgZynd_FKf7kz&sz=w800",
+        "full_image_url": "https://drive.google.com/thumbnail?id=1R2TyfZ4NYlC1e9fVnKRfgZynd_FKf7kz&sz=w1600"
+      }
+    },
+    {
+      "id": "vp-s3-3",
+      "codigo": "S3-3",
+      "semana": 3,
+      "semana_label": "Semana 3",
+      "eje_num": 3,
+      "eje": "Innovación Pública",
+      "titulo": "Principios de la Innovación Pública",
+      "titulo_infografia": null,
+      "video": {
+        "id": "15uugnakQ9mgpOtoC1FOuAklEdFErS7hQ",
+        "nombre_archivo": "S3_-_3_Principios_de_la_Innovación_Pública.mp4",
+        "formato": "mp4",
+        "preview_url": "https://drive.google.com/file/d/15uugnakQ9mgpOtoC1FOuAklEdFErS7hQ/preview",
+        "view_url": "https://drive.google.com/file/d/15uugnakQ9mgpOtoC1FOuAklEdFErS7hQ/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=15uugnakQ9mgpOtoC1FOuAklEdFErS7hQ",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=15uugnakQ9mgpOtoC1FOuAklEdFErS7hQ&sz=w800"
+      },
+      "infografia": null
+    },
+    {
+      "id": "vp-s3-4",
+      "codigo": "S3-4",
+      "semana": 3,
+      "semana_label": "Semana 3",
+      "eje_num": 4,
+      "eje": "Gestión del Conocimiento",
+      "titulo": "Conocimiento que Transforma",
+      "titulo_infografia": "Sabiduría Institucional Agraria",
+      "video": {
+        "id": "18ArLhclZU1CtEV2NV1-JAQv4TUtQyFqR",
+        "nombre_archivo": "S3_-_4_Conocimiento_que_Transforma.mp4",
+        "formato": "mp4",
+        "preview_url": "https://drive.google.com/file/d/18ArLhclZU1CtEV2NV1-JAQv4TUtQyFqR/preview",
+        "view_url": "https://drive.google.com/file/d/18ArLhclZU1CtEV2NV1-JAQv4TUtQyFqR/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=18ArLhclZU1CtEV2NV1-JAQv4TUtQyFqR",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=18ArLhclZU1CtEV2NV1-JAQv4TUtQyFqR&sz=w800"
+      },
+      "infografia": {
+        "id": "1gGDuvn5EWgxNZKIEWopS8_H9b5pOQY-t",
+        "nombre_archivo": "S3 - 4 Sabiduría Institucional Agraria.png",
+        "formato": "png",
+        "preview_url": "https://drive.google.com/file/d/1gGDuvn5EWgxNZKIEWopS8_H9b5pOQY-t/preview",
+        "view_url": "https://drive.google.com/file/d/1gGDuvn5EWgxNZKIEWopS8_H9b5pOQY-t/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1gGDuvn5EWgxNZKIEWopS8_H9b5pOQY-t",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1gGDuvn5EWgxNZKIEWopS8_H9b5pOQY-t&sz=w800",
+        "full_image_url": "https://drive.google.com/thumbnail?id=1gGDuvn5EWgxNZKIEWopS8_H9b5pOQY-t&sz=w1600"
+      }
+    },
+    {
+      "id": "vp-s4-1",
+      "codigo": "S4-1",
+      "semana": 4,
+      "semana_label": "Semana 4",
+      "eje_num": 1,
+      "eje": "PNMGP al 2030",
+      "titulo": "Rol del Ciudadano en el Estado",
+      "titulo_infografia": "Participación Ciudadana y Gobernanza Pública",
+      "video": {
+        "id": "1RrSGRBUNwClPG2YYCWuB2RJ8KA5NHiVa",
+        "nombre_archivo": "S4_-_1_Rol_del_Ciudadano_en_el_Estado.mp4",
+        "formato": "mp4",
+        "preview_url": "https://drive.google.com/file/d/1RrSGRBUNwClPG2YYCWuB2RJ8KA5NHiVa/preview",
+        "view_url": "https://drive.google.com/file/d/1RrSGRBUNwClPG2YYCWuB2RJ8KA5NHiVa/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1RrSGRBUNwClPG2YYCWuB2RJ8KA5NHiVa",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1RrSGRBUNwClPG2YYCWuB2RJ8KA5NHiVa&sz=w800"
+      },
+      "infografia": {
+        "id": "1d4zyExeTJr4sgKtyQDablScJ32oICLpJ",
+        "nombre_archivo": "S4 - 1 Participación Ciudadana y Gobernanza Pública.png",
+        "formato": "png",
+        "preview_url": "https://drive.google.com/file/d/1d4zyExeTJr4sgKtyQDablScJ32oICLpJ/preview",
+        "view_url": "https://drive.google.com/file/d/1d4zyExeTJr4sgKtyQDablScJ32oICLpJ/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1d4zyExeTJr4sgKtyQDablScJ32oICLpJ",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1d4zyExeTJr4sgKtyQDablScJ32oICLpJ&sz=w800",
+        "full_image_url": "https://drive.google.com/thumbnail?id=1d4zyExeTJr4sgKtyQDablScJ32oICLpJ&sz=w1600"
+      }
+    },
+    {
+      "id": "vp-s4-2",
+      "codigo": "S4-2",
+      "semana": 4,
+      "semana_label": "Semana 4",
+      "eje_num": 2,
+      "eje": "Gestión por Procesos",
+      "titulo": "El Ciclo GxP: Mejora Continua",
+      "titulo_infografia": "Gestión de procesos Ciclo PHVA",
+      "video": {
+        "id": "1y7NXzo0yjxelryJ_bXNbiSpvdn_Rioz7",
+        "nombre_archivo": "S4_-_2_El_Ciclo_GxP__Mejora_Continua.mp4",
+        "formato": "mp4",
+        "preview_url": "https://drive.google.com/file/d/1y7NXzo0yjxelryJ_bXNbiSpvdn_Rioz7/preview",
+        "view_url": "https://drive.google.com/file/d/1y7NXzo0yjxelryJ_bXNbiSpvdn_Rioz7/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1y7NXzo0yjxelryJ_bXNbiSpvdn_Rioz7",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1y7NXzo0yjxelryJ_bXNbiSpvdn_Rioz7&sz=w800"
+      },
+      "infografia": {
+        "id": "1G6gEUiKQLW6DFOLsNuP-EXeaDpYb274J",
+        "nombre_archivo": "S4 - 2 Gestión de procesos Ciclo PHVA.png",
+        "formato": "png",
+        "preview_url": "https://drive.google.com/file/d/1G6gEUiKQLW6DFOLsNuP-EXeaDpYb274J/preview",
+        "view_url": "https://drive.google.com/file/d/1G6gEUiKQLW6DFOLsNuP-EXeaDpYb274J/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1G6gEUiKQLW6DFOLsNuP-EXeaDpYb274J",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1G6gEUiKQLW6DFOLsNuP-EXeaDpYb274J&sz=w800",
+        "full_image_url": "https://drive.google.com/thumbnail?id=1G6gEUiKQLW6DFOLsNuP-EXeaDpYb274J&sz=w1600"
+      }
+    },
+    {
+      "id": "vp-s4-3",
+      "codigo": "S4-3",
+      "semana": 4,
+      "semana_label": "Semana 4",
+      "eje_num": 3,
+      "eje": "Innovación Pública",
+      "titulo": "Ámbitos de Innovación Pública",
+      "titulo_infografia": "Innovación pública para el campo",
+      "video": {
+        "id": "1k38TwBhZhnXyjxJcevmzS2ESTdabCY00",
+        "nombre_archivo": "S4_-_3_Ámbitos_de_Innovación_Pública.mp4",
+        "formato": "mp4",
+        "preview_url": "https://drive.google.com/file/d/1k38TwBhZhnXyjxJcevmzS2ESTdabCY00/preview",
+        "view_url": "https://drive.google.com/file/d/1k38TwBhZhnXyjxJcevmzS2ESTdabCY00/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1k38TwBhZhnXyjxJcevmzS2ESTdabCY00",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1k38TwBhZhnXyjxJcevmzS2ESTdabCY00&sz=w800"
+      },
+      "infografia": {
+        "id": "1uqe3Rk_H9nASj17PhClvNe1K9K7xIQsl",
+        "nombre_archivo": "S4 - 3 Innovación pública para el campo.png",
+        "formato": "png",
+        "preview_url": "https://drive.google.com/file/d/1uqe3Rk_H9nASj17PhClvNe1K9K7xIQsl/preview",
+        "view_url": "https://drive.google.com/file/d/1uqe3Rk_H9nASj17PhClvNe1K9K7xIQsl/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1uqe3Rk_H9nASj17PhClvNe1K9K7xIQsl",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1uqe3Rk_H9nASj17PhClvNe1K9K7xIQsl&sz=w800",
+        "full_image_url": "https://drive.google.com/thumbnail?id=1uqe3Rk_H9nASj17PhClvNe1K9K7xIQsl&sz=w1600"
+      }
+    },
+    {
+      "id": "vp-s4-4",
+      "codigo": "S4-4",
+      "semana": 4,
+      "semana_label": "Semana 4",
+      "eje_num": 4,
+      "eje": "Gestión del Conocimiento",
+      "titulo": "El Ciclo del Conocimiento",
+      "titulo_infografia": "Ciclo del Conocimiento Institucional",
+      "video": {
+        "id": "1tIKQLpUgc7ab3QOGpci8YC3gCR1AaYcr",
+        "nombre_archivo": "S4_-_4_El_Ciclo_del_Conocimiento.mp4",
+        "formato": "mp4",
+        "preview_url": "https://drive.google.com/file/d/1tIKQLpUgc7ab3QOGpci8YC3gCR1AaYcr/preview",
+        "view_url": "https://drive.google.com/file/d/1tIKQLpUgc7ab3QOGpci8YC3gCR1AaYcr/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1tIKQLpUgc7ab3QOGpci8YC3gCR1AaYcr",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1tIKQLpUgc7ab3QOGpci8YC3gCR1AaYcr&sz=w800"
+      },
+      "infografia": {
+        "id": "1lXIhJ_D2L9paPfNI0m8NDrBWNyytDlFt",
+        "nombre_archivo": "S4 - 4 Ciclo del Conocimiento Institucional.png",
+        "formato": "png",
+        "preview_url": "https://drive.google.com/file/d/1lXIhJ_D2L9paPfNI0m8NDrBWNyytDlFt/preview",
+        "view_url": "https://drive.google.com/file/d/1lXIhJ_D2L9paPfNI0m8NDrBWNyytDlFt/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1lXIhJ_D2L9paPfNI0m8NDrBWNyytDlFt",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1lXIhJ_D2L9paPfNI0m8NDrBWNyytDlFt&sz=w800",
+        "full_image_url": "https://drive.google.com/thumbnail?id=1lXIhJ_D2L9paPfNI0m8NDrBWNyytDlFt&sz=w1600"
+      }
+    },
+    {
+      "id": "vp-s5-1",
+      "codigo": "S5-1",
+      "semana": 5,
+      "semana_label": "Semana 5",
+      "eje_num": 1,
+      "eje": "PNMGP al 2030",
+      "titulo": "AGROIDEAS: Normas que funcionan",
+      "titulo_infografia": "Diseñando Soluciones Basadas en Evidencia",
+      "video": {
+        "id": "1i14cXWX02gZvuyagcuKlhjMDL8UVxqXr",
+        "nombre_archivo": "S5_-_1_AGROIDEAS__Normas_que_funcionan.mp4",
+        "formato": "mp4",
+        "preview_url": "https://drive.google.com/file/d/1i14cXWX02gZvuyagcuKlhjMDL8UVxqXr/preview",
+        "view_url": "https://drive.google.com/file/d/1i14cXWX02gZvuyagcuKlhjMDL8UVxqXr/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1i14cXWX02gZvuyagcuKlhjMDL8UVxqXr",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1i14cXWX02gZvuyagcuKlhjMDL8UVxqXr&sz=w800"
+      },
+      "infografia": {
+        "id": "1pJURj5K5hGBCqazMriasEINMP9mCoGTL",
+        "nombre_archivo": "S5 - 1 Diseñando Soluciones Basadas en Evidencia.png",
+        "formato": "png",
+        "preview_url": "https://drive.google.com/file/d/1pJURj5K5hGBCqazMriasEINMP9mCoGTL/preview",
+        "view_url": "https://drive.google.com/file/d/1pJURj5K5hGBCqazMriasEINMP9mCoGTL/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1pJURj5K5hGBCqazMriasEINMP9mCoGTL",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1pJURj5K5hGBCqazMriasEINMP9mCoGTL&sz=w800",
+        "full_image_url": "https://drive.google.com/thumbnail?id=1pJURj5K5hGBCqazMriasEINMP9mCoGTL&sz=w1600"
+      }
+    },
+    {
+      "id": "vp-s5-2",
+      "codigo": "S5-2",
+      "semana": 5,
+      "semana_label": "Semana 5",
+      "eje_num": 2,
+      "eje": "Gestión por Procesos",
+      "titulo": "Gobernanza GxP: El Compromiso",
+      "titulo_infografia": "Gobernanza de gestión por procesos",
+      "video": {
+        "id": "1GrrycoQR18_iV4Hd1oWYf1D5RbvguKE0",
+        "nombre_archivo": "S5_-_2_Gobernanza_GxP__El_Compromiso.mp4",
+        "formato": "mp4",
+        "preview_url": "https://drive.google.com/file/d/1GrrycoQR18_iV4Hd1oWYf1D5RbvguKE0/preview",
+        "view_url": "https://drive.google.com/file/d/1GrrycoQR18_iV4Hd1oWYf1D5RbvguKE0/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1GrrycoQR18_iV4Hd1oWYf1D5RbvguKE0",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1GrrycoQR18_iV4Hd1oWYf1D5RbvguKE0&sz=w800"
+      },
+      "infografia": {
+        "id": "1oDUPdOm5FEG7LmEAhETf1-9AAIyNgSz5",
+        "nombre_archivo": "S5 - 2 Gobernanza de gestión por procesos.png",
+        "formato": "png",
+        "preview_url": "https://drive.google.com/file/d/1oDUPdOm5FEG7LmEAhETf1-9AAIyNgSz5/preview",
+        "view_url": "https://drive.google.com/file/d/1oDUPdOm5FEG7LmEAhETf1-9AAIyNgSz5/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1oDUPdOm5FEG7LmEAhETf1-9AAIyNgSz5",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1oDUPdOm5FEG7LmEAhETf1-9AAIyNgSz5&sz=w800",
+        "full_image_url": "https://drive.google.com/thumbnail?id=1oDUPdOm5FEG7LmEAhETf1-9AAIyNgSz5&sz=w1600"
+      }
+    },
+    {
+      "id": "vp-s5-3",
+      "codigo": "S5-3",
+      "semana": 5,
+      "semana_label": "Semana 5",
+      "eje_num": 3,
+      "eje": "Innovación Pública",
+      "titulo": "Gobernanza de la Innovación",
+      "titulo_infografia": "Liderazgo e innovación institucional",
+      "video": {
+        "id": "1MK24rYedJ9XSbNWwnRw68fm41w2p2Zkn",
+        "nombre_archivo": "S5_-_3_Gobernanza_de_la_Innovación.mp4",
+        "formato": "mp4",
+        "preview_url": "https://drive.google.com/file/d/1MK24rYedJ9XSbNWwnRw68fm41w2p2Zkn/preview",
+        "view_url": "https://drive.google.com/file/d/1MK24rYedJ9XSbNWwnRw68fm41w2p2Zkn/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1MK24rYedJ9XSbNWwnRw68fm41w2p2Zkn",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1MK24rYedJ9XSbNWwnRw68fm41w2p2Zkn&sz=w800"
+      },
+      "infografia": {
+        "id": "1D4b7K9sgeu01m9ijt1kqkc52KIu8U8HJ",
+        "nombre_archivo": "S5 - 3 Liderazgo e innovación institucional.png",
+        "formato": "png",
+        "preview_url": "https://drive.google.com/file/d/1D4b7K9sgeu01m9ijt1kqkc52KIu8U8HJ/preview",
+        "view_url": "https://drive.google.com/file/d/1D4b7K9sgeu01m9ijt1kqkc52KIu8U8HJ/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1D4b7K9sgeu01m9ijt1kqkc52KIu8U8HJ",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1D4b7K9sgeu01m9ijt1kqkc52KIu8U8HJ&sz=w800",
+        "full_image_url": "https://drive.google.com/thumbnail?id=1D4b7K9sgeu01m9ijt1kqkc52KIu8U8HJ&sz=w1600"
+      }
+    },
+    {
+      "id": "vp-s5-4",
+      "codigo": "S5-4",
+      "semana": 5,
+      "semana_label": "Semana 5",
+      "eje_num": 4,
+      "eje": "Gestión del Conocimiento",
+      "titulo": "Modernizando AGROIDEAS - GC",
+      "titulo_infografia": "Liderazgo en Gestión del Conocimiento",
+      "video": {
+        "id": "1a1M9d_bsYUDzbX5N8NAYr2xnmC7-BwEv",
+        "nombre_archivo": "S5_-_4_Modernizando_AGROIDEAS_-_GC.mp4",
+        "formato": "mp4",
+        "preview_url": "https://drive.google.com/file/d/1a1M9d_bsYUDzbX5N8NAYr2xnmC7-BwEv/preview",
+        "view_url": "https://drive.google.com/file/d/1a1M9d_bsYUDzbX5N8NAYr2xnmC7-BwEv/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1a1M9d_bsYUDzbX5N8NAYr2xnmC7-BwEv",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1a1M9d_bsYUDzbX5N8NAYr2xnmC7-BwEv&sz=w800"
+      },
+      "infografia": {
+        "id": "1oaaFNjtFypHVB2fXjmq9wVGidoM_yTlZ",
+        "nombre_archivo": "S5 - 4 Liderazgo en Gestión del Conocimiento.png",
+        "formato": "png",
+        "preview_url": "https://drive.google.com/file/d/1oaaFNjtFypHVB2fXjmq9wVGidoM_yTlZ/preview",
+        "view_url": "https://drive.google.com/file/d/1oaaFNjtFypHVB2fXjmq9wVGidoM_yTlZ/view?usp=sharing",
+        "download_url": "https://drive.google.com/uc?export=download&id=1oaaFNjtFypHVB2fXjmq9wVGidoM_yTlZ",
+        "thumbnail_url": "https://drive.google.com/thumbnail?id=1oaaFNjtFypHVB2fXjmq9wVGidoM_yTlZ&sz=w800",
+        "full_image_url": "https://drive.google.com/thumbnail?id=1oaaFNjtFypHVB2fXjmq9wVGidoM_yTlZ&sz=w1600"
+      }
+    }
+  ]
+}

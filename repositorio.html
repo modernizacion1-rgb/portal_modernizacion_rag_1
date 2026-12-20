@@ -708,7 +708,7 @@
             =========================================== -->
             <div id="publicaciones" class="tab-pane hidden space-y-8">
                 <p class="text-sm text-slate-500 mb-4 flex items-center gap-2">
-                    <i data-lucide="info" class="w-4 h-4 text-indigo-500"></i>
+                    <i data-lucide="info" class="w-4 h-4 text-primary"></i>
                     Haz clic en cada título de sección para desplegar u ocultar su contenido.
                 </p>
                 <div class="divide-y divide-slate-100 bg-white rounded-[2rem] shadow-sm overflow-hidden border border-slate-100" id="accordion-publicaciones">
@@ -898,36 +898,201 @@
                         </div>
                     </div>
 
-                    <!-- 4.3 Biblioteca -->
-                    <div class="accordion-item">
+                    <!-- 4.3 Mediateca y Recursos Multimedia de Modernización -->
+                    <div id="seccion-4-3-mediateca" class="accordion-item">
                         <button class="w-full p-6 flex justify-between items-center focus:outline-none hover:bg-slate-50 transition-all group" onclick="toggleAccordion(this)">
-                            <span class="font-bold text-slate-700 text-lg flex items-center gap-3"><i data-lucide="book-copy" class="text-indigo-600"></i> 4.3 Biblioteca de Modernización</span>
-                            <div class="flex items-center gap-2 text-slate-400 group-hover:text-indigo-600 transition-colors">
+                            <span class="font-bold text-slate-700 text-lg flex items-center gap-3"><i data-lucide="clapperboard" class="text-primary"></i> 4.3 Mediateca y Recursos Multimedia de Modernización</span>
+                            <div class="flex items-center gap-2 text-slate-400 group-hover:text-primary transition-colors">
                                 <span class="text-xs font-semibold uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity">Desplegar</span>
                                 <i data-lucide="chevron-down" class="w-5 h-5 transition-transform chevron-icon"></i>
                             </div>
                         </button>
                         <div class="accordion-content">
-                            <div class="p-6 bg-indigo-50/50 text-slate-600 text-sm italic border-t border-slate-100">
-                                Colección de memorias, boletines y literatura especializada que documentan los hitos, estudios y avances de la entidad en su camino hacia una gestión pública moderna y orientada al ciudadano.
+                            <div class="p-6 bg-emerald-50/60 text-slate-700 text-sm border-t border-slate-100 flex items-start gap-3">
+                                <i data-lucide="sparkles" class="w-5 h-5 text-primary shrink-0 mt-0.5"></i>
+                                <div>
+                                    <span class="font-bold text-primary block mb-0.5">Recursos Audiovisuales y Gráficos para la Cultura de Modernización</span>
+                                    Explora los videos introductorios, infografías temáticas, paquetes ejecutivos (presentación + video) y la serie Videopódcast de Modernización (Semanas 1 a 5) de AGROIDEAS, con vista previa embebida y descarga directa.
+                                </div>
                             </div>
-                            <div class="p-0 border-t border-slate-50 overflow-x-auto">
-                                <table class="w-full text-left text-sm">
-                                    <thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
-                                        <tr class="text-[10px] uppercase font-black tracking-widest">
-                                            <th class="p-4">Publicación</th>
-                                            <th class="p-4">Fecha</th>
-                                            <th class="p-4 text-center">Descarga</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody class="divide-y divide-slate-100">
-                                        <tr class="hover:bg-slate-50/50 transition-colors">
-                                            <td class="p-4 font-bold text-slate-700">Boletín Anual de Calidad Institucional</td>
-                                            <td class="p-4 text-xs font-mono text-slate-500">Dic 2025</td>
-                                            <td class="p-4 text-center"><button class="p-2 text-red-600 hover:bg-red-50 rounded-lg"><i data-lucide="file-type-2" class="w-5 h-5"></i></button></td>
-                                        </tr>
-                                    </tbody>
-                                </table>
+
+                            <div class="p-5 sm:p-6 bg-slate-50/60 border-t border-slate-100 space-y-5">
+                                <!-- KPIs Resumen Mediateca -->
+                                <div id="mediatecaKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                                    <div class="bg-white rounded-2xl border border-slate-200 p-4 flex items-center justify-between gap-2">
+                                        <div class="min-w-0">
+                                            <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 block">Total Recursos</span>
+                                            <span id="mediatecaTotalCount" class="text-xl sm:text-2xl font-black text-slate-900 leading-tight">--</span>
+                                            <span id="mediatecaUnidadesSub" class="text-[10px] text-slate-400 font-medium mt-0.5 block">-- unidades temáticas</span>
+                                        </div>
+                                        <div class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+                                            <i data-lucide="folder-open" class="w-4 h-4"></i>
+                                        </div>
+                                    </div>
+                                    <div class="bg-white rounded-2xl border border-emerald-200 p-4 flex items-center justify-between gap-2">
+                                        <div class="min-w-0">
+                                            <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-primary block">Videos (.mp4)</span>
+                                            <span id="mediatecaVideosCount" class="text-xl sm:text-2xl font-black text-primary leading-tight">--</span>
+                                            <span class="text-[10px] text-slate-500 font-medium mt-0.5 block">Intro, GP y Videopódcast</span>
+                                        </div>
+                                        <div class="w-9 h-9 rounded-xl bg-emerald-50 text-primary flex items-center justify-center shrink-0">
+                                            <i data-lucide="play-circle" class="w-4 h-4"></i>
+                                        </div>
+                                    </div>
+                                    <div class="bg-white rounded-2xl border border-teal-200 p-4 flex items-center justify-between gap-2">
+                                        <div class="min-w-0">
+                                            <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-teal-800 block">Infografías (.png)</span>
+                                            <span id="mediatecaInfografiasCount" class="text-xl sm:text-2xl font-black text-teal-800 leading-tight">--</span>
+                                            <span class="text-[10px] text-teal-700/80 font-medium mt-0.5 block">Ejes y episodios S1–S5</span>
+                                        </div>
+                                        <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-800 flex items-center justify-center shrink-0">
+                                            <i data-lucide="image" class="w-4 h-4"></i>
+                                        </div>
+                                    </div>
+                                    <div class="bg-white rounded-2xl border border-amber-200 p-4 flex items-center justify-between gap-2">
+                                        <div class="min-w-0">
+                                            <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-amber-800 block">Presentaciones</span>
+                                            <span id="mediatecaPresentacionesCount" class="text-xl sm:text-2xl font-black text-amber-800 leading-tight">--</span>
+                                            <span class="text-[10px] text-slate-500 font-medium mt-0.5 block">Paquetes .pptx + .mp4</span>
+                                        </div>
+                                        <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
+                                            <i data-lucide="presentation" class="w-4 h-4"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Sub-acordeones colapsables (Propuesta A) -->
+                                <div id="accordion-mediateca" class="divide-y divide-slate-200 bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                                    <!-- 4.3.1 Videos Introductorios -->
+                                    <div class="accordion-item active">
+                                        <button type="button" class="w-full px-5 py-4 flex justify-between items-center focus:outline-none hover:bg-slate-50 transition-colors group" onclick="toggleAccordion(this)">
+                                            <span class="font-bold text-slate-700 text-sm sm:text-base flex items-center gap-2.5">
+                                                <i data-lucide="video" class="w-4 h-4 text-primary shrink-0"></i>
+                                                <span>4.3.1 Videos Introductorios de Modernización</span>
+                                                <span class="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-primary border border-emerald-200">4 videos</span>
+                                            </span>
+                                            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-hover:text-primary transition-transform rotate-180 chevron-icon shrink-0"></i>
+                                        </button>
+                                        <div class="accordion-content">
+                                            <div class="p-4 sm:p-5 bg-slate-50/70 border-t border-slate-100">
+                                                <div id="mediatecaVideosGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                                    <div class="col-span-full py-8 text-center text-sm text-slate-400 italic bg-white rounded-2xl border border-slate-200">
+                                                        Cargando videos introductorios...
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 4.3.2 Infografías de Modernización y Procesos -->
+                                    <div class="accordion-item">
+                                        <button type="button" class="w-full px-5 py-4 flex justify-between items-center focus:outline-none hover:bg-slate-50 transition-colors group" onclick="toggleAccordion(this)">
+                                            <span class="font-bold text-slate-700 text-sm sm:text-base flex items-center gap-2.5">
+                                                <i data-lucide="image" class="w-4 h-4 text-teal-700 shrink-0"></i>
+                                                <span>4.3.2 Infografías de Modernización y Procesos</span>
+                                                <span class="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-50 text-teal-800 border border-teal-200">6 infografías</span>
+                                            </span>
+                                            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-hover:text-primary transition-transform chevron-icon shrink-0"></i>
+                                        </button>
+                                        <div class="accordion-content">
+                                            <div class="p-4 sm:p-5 bg-slate-50/70 border-t border-slate-100 space-y-4">
+                                                <div id="mediatecaInfografiasFiltros" class="flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl border border-slate-200 px-4 py-3">
+                                                    <div class="flex flex-wrap gap-2">
+                                                        <button type="button" data-mediateca-inf-eje="all" class="px-3 py-1 rounded-full text-xs font-bold border border-primary bg-primary text-white transition-colors">Todos</button>
+                                                        <button type="button" data-mediateca-inf-eje="PNMGP al 2030" class="px-3 py-1 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 transition-colors">PNMGP al 2030</button>
+                                                        <button type="button" data-mediateca-inf-eje="Gestión por Procesos" class="px-3 py-1 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 transition-colors">Gestión por Procesos</button>
+                                                    </div>
+                                                    <span id="mediatecaInfCount" class="text-xs font-semibold text-slate-500">6 de 6 infografías</span>
+                                                </div>
+                                                <div id="mediatecaInfografiasGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                                                    <div class="col-span-full py-8 text-center text-sm text-slate-400 italic bg-white rounded-2xl border border-slate-200">
+                                                        Cargando infografías...
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 4.3.3 Piezas de Modernización de la Gestión Pública -->
+                                    <div class="accordion-item">
+                                        <button type="button" class="w-full px-5 py-4 flex justify-between items-center focus:outline-none hover:bg-slate-50 transition-colors group" onclick="toggleAccordion(this)">
+                                            <span class="font-bold text-slate-700 text-sm sm:text-base flex items-center gap-2.5">
+                                                <i data-lucide="presentation" class="w-4 h-4 text-amber-700 shrink-0"></i>
+                                                <span>4.3.3 Piezas de Modernización de la Gestión Pública</span>
+                                                <span class="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">4 presentaciones + 4 videos</span>
+                                            </span>
+                                            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-hover:text-primary transition-transform chevron-icon shrink-0"></i>
+                                        </button>
+                                        <div class="accordion-content">
+                                            <div class="p-4 sm:p-5 bg-slate-50/70 border-t border-slate-100">
+                                                <div id="mediatecaPresentacionesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                                    <div class="col-span-full py-8 text-center text-sm text-slate-400 italic bg-white rounded-2xl border border-slate-200">
+                                                        Cargando presentaciones y videos...
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 4.3.4 Serie Videopódcast de Modernización -->
+                                    <div class="accordion-item">
+                                        <button type="button" class="w-full px-5 py-4 flex justify-between items-center focus:outline-none hover:bg-slate-50 transition-colors group" onclick="toggleAccordion(this)">
+                                            <span class="font-bold text-slate-700 text-sm sm:text-base flex items-center gap-2.5">
+                                                <i data-lucide="mic" class="w-4 h-4 text-primary shrink-0"></i>
+                                                <span>4.3.4 Serie Videopódcast de Modernización (Semanas 1 a 5)</span>
+                                                <span class="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-primary border border-emerald-200">20 episodios</span>
+                                            </span>
+                                            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-hover:text-primary transition-transform chevron-icon shrink-0"></i>
+                                        </button>
+                                        <div class="accordion-content">
+                                            <div class="p-4 sm:p-5 bg-slate-50/70 border-t border-slate-100 space-y-4">
+                                                <!-- Filtros rápidos Semana y Eje -->
+                                                <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+                                                    <div class="flex flex-wrap items-center gap-2">
+                                                        <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 mr-1">Semana:</span>
+                                                        <button type="button" data-mediateca-vp-semana="all" class="px-3 py-1 rounded-full text-xs font-bold border border-primary bg-primary text-white transition-colors">Todas</button>
+                                                        <button type="button" data-mediateca-vp-semana="1" class="px-3 py-1 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 transition-colors">S1</button>
+                                                        <button type="button" data-mediateca-vp-semana="2" class="px-3 py-1 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 transition-colors">S2</button>
+                                                        <button type="button" data-mediateca-vp-semana="3" class="px-3 py-1 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 transition-colors">S3</button>
+                                                        <button type="button" data-mediateca-vp-semana="4" class="px-3 py-1 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 transition-colors">S4</button>
+                                                        <button type="button" data-mediateca-vp-semana="5" class="px-3 py-1 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 transition-colors">S5</button>
+                                                    </div>
+                                                    <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+                                                        <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 mr-1">Eje:</span>
+                                                        <button type="button" data-mediateca-vp-eje="all" class="px-3 py-1 rounded-full text-xs font-bold border border-teal-800 bg-teal-800 text-white transition-colors">Todos</button>
+                                                        <button type="button" data-mediateca-vp-eje="PNMGP al 2030" class="px-3 py-1 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 transition-colors">PNMGP al 2030</button>
+                                                        <button type="button" data-mediateca-vp-eje="Gestión por Procesos" class="px-3 py-1 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 transition-colors">Gestión por Procesos</button>
+                                                        <button type="button" data-mediateca-vp-eje="Innovación Pública" class="px-3 py-1 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 transition-colors">Innovación Pública</button>
+                                                        <button type="button" data-mediateca-vp-eje="Gestión del Conocimiento" class="px-3 py-1 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 transition-colors">Gestión del Conocimiento</button>
+                                                    </div>
+                                                </div>
+
+                                                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                                                    <div class="overflow-x-auto">
+                                                        <table id="tablaVideopodcast" class="display responsive w-full text-left text-sm">
+                                                            <thead>
+                                                                <tr class="text-[11px] font-black uppercase tracking-wider">
+                                                                    <th>Código</th>
+                                                                    <th>Semana</th>
+                                                                    <th>Eje Temático</th>
+                                                                    <th>Episodio</th>
+                                                                    <th class="text-right">Recursos</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="tablaVideopodcastBody" class="divide-y divide-slate-100 text-slate-600">
+                                                                <tr>
+                                                                    <td colspan="5" class="py-8 px-4 text-center text-sm text-slate-400 italic">
+                                                                        Cargando serie Videopódcast...
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1050,10 +1215,15 @@
                             pane.classList.remove('hidden');
                             pane.classList.add('block');
                             // Ajustar columnas de DataTable si se vuelve visible
-                            if(targetId === 'publicaciones' && $.fn.DataTable.isDataTable('#repoTable')) {
-                                $('#repoTable').DataTable().columns.adjust().responsive.recalc();
+                            if (targetId === 'publicaciones') {
+                                if ($.fn.DataTable.isDataTable('#repoTable')) {
+                                    $('#repoTable').DataTable().columns.adjust().responsive.recalc();
+                                }
+                                if (typeof window.recalcMediatecaTable === 'function') {
+                                    window.recalcMediatecaTable();
+                                }
                             }
-                            if(targetId === 'normatividad' && $.fn.DataTable.isDataTable('#tablaDirectivas')) {
+                            if (targetId === 'normatividad' && $.fn.DataTable.isDataTable('#tablaDirectivas')) {
                                 $('#tablaDirectivas').DataTable().columns.adjust().responsive.recalc();
                             }
                         }
@@ -1087,10 +1257,13 @@
                 const icon = item.querySelector('.chevron-icon');
                 if(icon) icon.classList.add('rotate-180');
                 
-                // Recalcular DataTables si contiene la tabla de directivas
+                // Recalcular DataTables si contiene la tabla de directivas o Videopódcast
                 setTimeout(() => {
                     if (item.querySelector('#tablaDirectivas') && $.fn.DataTable.isDataTable('#tablaDirectivas')) {
                         $('#tablaDirectivas').DataTable().columns.adjust().responsive.recalc();
+                    }
+                    if (item.querySelector('#tablaVideopodcast') && typeof window.recalcMediatecaTable === 'function') {
+                        window.recalcMediatecaTable();
                     }
                     if (typeof lucide !== 'undefined') lucide.createIcons();
                 }, 150);
@@ -1397,10 +1570,82 @@
         </div>
     </div>
 
+    <!-- MODAL MEDIATECA Y RECURSOS MULTIMEDIA (4.3) -->
+    <div id="mediatecaModal" role="dialog" aria-modal="true" aria-labelledby="mediatecaModalTitle" class="fixed inset-0 z-[100] hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 opacity-0 transition-opacity duration-200">
+        <div class="bg-white w-full max-w-5xl rounded-3xl shadow-2xl overflow-hidden transform scale-95 transition-transform duration-200 flex flex-col max-h-[92vh]">
+            <!-- Header -->
+            <div class="px-6 py-4 bg-primary text-white flex justify-between items-start gap-4 shrink-0">
+                <div class="min-w-0 space-y-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="mediatecaModalBadge" class="text-[10px] font-bold text-emerald-100 uppercase tracking-widest bg-white/15 px-2.5 py-1 rounded-full">Eje</span>
+                        <span id="mediatecaModalCode" class="text-[11px] font-mono font-bold text-amber-200">S1-1</span>
+                    </div>
+                    <h3 id="mediatecaModalTitle" class="text-base sm:text-lg font-bold leading-snug">Título del Recurso</h3>
+                    <p id="mediatecaModalSubtitle" class="text-xs text-emerald-100/85 truncate"></p>
+                    <div id="mediatecaModalSwitcher" class="hidden flex flex-wrap gap-1.5 pt-1"></div>
+                </div>
+                <button type="button" onclick="closeMediatecaModal()" aria-label="Cerrar ventana" class="text-white/80 hover:text-white transition-colors bg-white/10 hover:bg-white/20 p-2 rounded-full shrink-0">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Body -->
+            <div class="p-4 sm:p-6 overflow-y-auto flex-1 bg-slate-50">
+                <div class="bg-slate-900 rounded-2xl overflow-hidden border border-slate-800 relative h-[460px] sm:h-[540px]">
+                    <div id="mediatecaModalLoading" class="absolute inset-0 z-10 flex flex-col items-center justify-center bg-slate-900 text-slate-300">
+                        <div class="w-9 h-9 rounded-full border-4 border-slate-700 border-t-secondary animate-spin mb-2.5"></div>
+                        <p class="text-xs font-medium">Cargando recurso multimedia...</p>
+                    </div>
+                    <div id="mediatecaModalImgWrap" class="hidden w-full h-full relative z-20 flex items-center justify-center bg-slate-950 p-2 overflow-auto">
+                        <img id="mediatecaModalImg" src="" alt="" class="max-w-full max-h-full object-contain rounded-lg shadow-lg">
+                    </div>
+                    <iframe
+                        id="mediatecaModalIframe"
+                        src=""
+                        title="Vista previa de recurso multimedia"
+                        class="w-full h-full relative z-20 border-0 bg-slate-950"
+                        allow="autoplay; fullscreen"
+                        allowfullscreen
+                    ></iframe>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="px-6 py-3.5 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
+                <button type="button" onclick="closeMediatecaModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors">
+                    Cerrar
+                </button>
+                <div class="flex flex-wrap items-center gap-2">
+                    <a
+                        id="mediatecaModalDownloadBtn"
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-50 border border-amber-300 hover:bg-amber-500 hover:text-white text-amber-900 text-xs font-bold transition-colors"
+                    >
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>Descargar</span>
+                    </a>
+                    <a
+                        id="mediatecaModalOpenBtn"
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary hover:bg-secondary text-white text-xs font-bold transition-colors shadow-sm"
+                    >
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                        <span>Abrir en Google Drive</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="js/microcurso-modal.js"></script>
     <script src="js/evaluaciones-innovacion.js"></script>
     <script src="js/portafolio-innovacion.js"></script>
     <script src="js/arquitectura-procesos.js"></script>
     <script src="js/documentos-operativos.js"></script>
+    <script src="js/mediateca-modernizacion.js"></script>
 </body>
 </html>

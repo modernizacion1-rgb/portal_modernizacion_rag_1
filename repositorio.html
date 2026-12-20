@@ -553,30 +553,110 @@
                     <div class="accordion-item active">
                         <button class="w-full p-6 flex justify-between items-center focus:outline-none hover:bg-slate-50 transition-all group" onclick="toggleAccordion(this)">
                             <span class="font-bold text-slate-700 text-lg flex items-center gap-3"><i data-lucide="rocket" class="text-accent"></i> 3.1 Portafolio Institucional de Innovación Pública (FIIP)</span>
-                            <div class="flex items-center gap-2 text-slate-400 group-hover:text-indigo-600 transition-colors">
+                            <div class="flex items-center gap-2 text-slate-400 group-hover:text-primary transition-colors">
                                 <span class="text-xs font-semibold uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity">Desplegar</span>
                                 <i data-lucide="chevron-down" class="w-5 h-5 transition-transform rotate-180 chevron-icon"></i>
                             </div>
                         </button>
                         <div class="accordion-content">
-                            <div class="p-6 bg-amber-50/50 text-slate-600 text-sm italic border-t border-slate-100">
-                                Vitrina de nuestras iniciativas disruptivas. Aquí monitoreamos los pilotos y proyectos de innovación que buscan resolver problemas públicos mediante nuevos enfoques, tecnologías o mejora radical de servicios.
+                            <div class="p-6 bg-amber-50/50 text-slate-700 text-sm border-t border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                                <div class="flex items-start gap-3">
+                                    <i data-lucide="layers" class="w-5 h-5 text-primary shrink-0 mt-0.5"></i>
+                                    <div>
+                                        <span class="font-bold text-primary block mb-0.5">Portafolio Institucional — Anexo 5 (NT N° 003-2025-PCM/SGP)</span>
+                                        Registro oficial de las iniciativas y proyectos de innovación pública de AGROIDEAS, diferenciando proyectos aprobados en ejecución e iniciativas presentadas para evaluación técnica.
+                                    </div>
+                                </div>
+                                <a
+                                    id="btnAnexo5Sheets"
+                                    href="https://docs.google.com/spreadsheets/d/1lYrYCgJMLkpDKSN1rzx10NhFKWezNuvE/edit?usp=sharing&ouid=117490016204520558433&rtpof=true&sd=true"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-emerald-200 text-primary hover:bg-primary hover:text-white text-xs font-bold transition-colors shadow-sm shrink-0 whitespace-nowrap"
+                                >
+                                    <i data-lucide="sheet" class="w-4 h-4"></i>
+                                    <span>Ver Matriz Anexo 5 (Sheets)</span>
+                                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                </a>
                             </div>
-                            <div class="p-6 grid md:grid-cols-2 gap-6 bg-slate-50/50 border-t border-slate-100">
-                                <!-- Proyecto 1 -->
-                                <a href="#" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all group relative overflow-hidden">
-                                    <div class="absolute top-0 right-0 p-4"><span class="px-3 py-1 bg-amber-100 text-amber-700 text-xs font-bold rounded-full">Piloto</span></div>
-                                    <h4 class="font-bold text-slate-800 text-lg mb-2 pr-20">Uso de Drones para Supervisión de Planes</h4>
-                                    <p class="text-sm text-slate-500 mb-4">Proyecto para optimizar la recopilación de datos en campo usando vehículos aéreos no tripulados.</p>
-                                    <span class="text-accent text-sm font-bold flex items-center gap-1 group-hover:underline">Ver Ficha Técnica del Proyecto <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
-                                </a>
-                                <!-- Proyecto 2 -->
-                                <a href="#" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all group relative overflow-hidden">
-                                    <div class="absolute top-0 right-0 p-4"><span class="px-3 py-1 bg-green-100 text-green-700 text-xs font-bold rounded-full">Implementado</span></div>
-                                    <h4 class="font-bold text-slate-800 text-lg mb-2 pr-20">Sistema Inteligente de Trámite (Bot)</h4>
-                                    <p class="text-sm text-slate-500 mb-4">Chatbot de asistencia para orientar a Organizaciones Agrarias en los requisitos documentarios 24/7.</p>
-                                    <span class="text-green-600 text-sm font-bold flex items-center gap-1 group-hover:underline">Ver Ficha Técnica del Proyecto <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
-                                </a>
+
+                            <div class="p-5 sm:p-6 bg-slate-50/60 border-t border-slate-100 space-y-5">
+                                <!-- KPIs Resumen -->
+                                <div id="portafolioKpis" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                    <div class="bg-white rounded-2xl border border-slate-200 p-4 flex items-center justify-between">
+                                        <div>
+                                            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">Total de Fichas</span>
+                                            <span id="portafolioTotalCount" class="text-2xl font-black text-slate-900">--</span>
+                                        </div>
+                                        <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center">
+                                            <i data-lucide="folder-kanban" class="w-5 h-5"></i>
+                                        </div>
+                                    </div>
+                                    <div class="bg-white rounded-2xl border border-emerald-200 p-4 flex items-center justify-between">
+                                        <div>
+                                            <span class="text-[11px] font-bold uppercase tracking-wider text-primary block">Proyectos en ejecución</span>
+                                            <span id="portafolioProyectosCount" class="text-2xl font-black text-primary">--</span>
+                                        </div>
+                                        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-primary flex items-center justify-center">
+                                            <i data-lucide="rocket" class="w-5 h-5"></i>
+                                        </div>
+                                    </div>
+                                    <div class="bg-white rounded-2xl border border-amber-200 p-4 flex items-center justify-between">
+                                        <div>
+                                            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800 block">Iniciativas presentadas</span>
+                                            <span id="portafolioIniciativasCount" class="text-2xl font-black text-amber-800">--</span>
+                                        </div>
+                                        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
+                                            <i data-lucide="lightbulb" class="w-5 h-5"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Filtros -->
+                                <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+                                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                                        <div class="flex flex-wrap gap-2">
+                                            <button type="button" data-portafolio-estado="all" class="px-3.5 py-1.5 rounded-full text-xs font-bold border border-primary bg-primary text-white transition-colors">
+                                                Todos
+                                            </button>
+                                            <button type="button" data-portafolio-estado="Proyecto en ejecución" class="px-3.5 py-1.5 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 transition-colors">
+                                                Proyectos en ejecución
+                                            </button>
+                                            <button type="button" data-portafolio-estado="Presentado" class="px-3.5 py-1.5 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 transition-colors">
+                                                Presentadas
+                                            </button>
+                                        </div>
+                                        <span id="portafolioResultCount" class="text-xs font-semibold text-slate-500">Cargando portafolio...</span>
+                                    </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100">
+                                        <div class="relative">
+                                            <label for="portafolioSearchInput" class="sr-only">Buscar por código o iniciativa</label>
+                                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                            <input
+                                                id="portafolioSearchInput"
+                                                type="search"
+                                                placeholder="Buscar por código (PI0001, IN0003), título o OEI..."
+                                                class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-secondary/40 focus:border-primary"
+                                            >
+                                        </div>
+                                        <div>
+                                            <label for="portafolioUnidadSelect" class="sr-only">Filtrar por unidad responsable</label>
+                                            <select
+                                                id="portafolioUnidadSelect"
+                                                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-secondary/40 focus:border-primary"
+                                            >
+                                                <option value="all">Todas las unidades</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Grilla dinámica de tarjetas FIIP -->
+                                <div id="portafolioGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                    <div class="col-span-full py-10 text-center text-sm text-slate-400 italic bg-white rounded-2xl border border-slate-200">
+                                        Cargando iniciativas del Portafolio Institucional...
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1010,7 +1090,73 @@
         </div>
     </div>
 
+    <!-- MODAL PORTAFOLIO FIIP -->
+    <div id="portafolioInnovacionModal" role="dialog" aria-modal="true" aria-labelledby="portModalTitle" class="fixed inset-0 z-[100] hidden bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 opacity-0 transition-opacity duration-200">
+        <div class="bg-white w-full max-w-4xl rounded-3xl shadow-2xl overflow-hidden transform scale-95 transition-transform duration-200 flex flex-col max-h-[92vh]">
+            <!-- Header -->
+            <div class="px-6 py-4 bg-primary text-white flex justify-between items-start gap-4 shrink-0">
+                <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                        <span id="portModalBadge" class="text-[10px] font-bold text-emerald-100 uppercase tracking-widest bg-white/15 px-2.5 py-1 rounded-full">Estado</span>
+                        <span id="portModalCode" class="text-[11px] font-mono font-bold text-amber-200">PI0001 · Ficha IN0001</span>
+                    </div>
+                    <h3 id="portModalTitle" class="text-base sm:text-lg font-bold leading-snug">Título de la Iniciativa</h3>
+                </div>
+                <button type="button" onclick="closePortafolioInnovacionModal()" aria-label="Cerrar ventana" class="text-white/80 hover:text-white transition-colors bg-white/10 hover:bg-white/20 p-2 rounded-full shrink-0">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Body -->
+            <div class="p-5 sm:p-6 overflow-y-auto flex-1 bg-slate-50 space-y-5">
+                <div class="bg-white p-4 rounded-2xl border border-slate-200">
+                    <h4 class="text-xs font-black uppercase tracking-wider text-slate-500 mb-3">Ficha de Trazabilidad (Anexo 5)</h4>
+                    <div id="portModalMetaGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                </div>
+
+                <!-- Trazabilidad cruzada con Sección 3.2 y carpeta de gestión -->
+                <div id="portModalTrazabilidad" class="hidden bg-emerald-50/70 p-4 rounded-2xl border border-emerald-200 space-y-2.5">
+                    <span class="text-[10px] font-black uppercase tracking-wider text-primary block">Documentos de respaldo vinculados (Sección 3.2 y Gestión)</span>
+                    <div id="portModalTrazabilidadLinks" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- Visor PDF embebido -->
+                <div class="bg-slate-900 rounded-2xl overflow-hidden border border-slate-800 relative h-[460px] sm:h-[540px]">
+                    <div id="portModalPdfLoading" class="absolute inset-0 z-10 flex flex-col items-center justify-center bg-slate-900 text-slate-300">
+                        <div class="w-9 h-9 rounded-full border-4 border-slate-700 border-t-secondary animate-spin mb-2.5"></div>
+                        <p class="text-xs font-medium">Cargando vista previa de la Ficha FIIP (PDF)...</p>
+                    </div>
+                    <iframe
+                        id="portModalIframe"
+                        src=""
+                        title="Vista previa de la ficha FIIP"
+                        class="w-full h-full relative z-20 border-0 bg-white"
+                        allowfullscreen
+                    ></iframe>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="px-6 py-3.5 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
+                <button type="button" onclick="closePortafolioInnovacionModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors">
+                    Cerrar
+                </button>
+                <a
+                    id="portModalExternalLink"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary hover:bg-secondary text-white text-xs font-bold transition-colors shadow-sm"
+                >
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                    <span>Abrir PDF en Google Drive</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
     <script src="js/microcurso-modal.js"></script>
     <script src="js/evaluaciones-innovacion.js"></script>
+    <script src="js/portafolio-innovacion.js"></script>
 </body>
 </html>

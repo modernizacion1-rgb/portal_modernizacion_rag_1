@@ -1,0 +1,334 @@
+{
+  "metadata": {
+    "seccion": "3.1 Portafolio Institucional de Innovación Pública (FIIP)",
+    "norma_marco": "Norma Técnica N° 003-2025-PCM/SGP",
+    "anexo5_url": "https://docs.google.com/spreadsheets/d/1lYrYCgJMLkpDKSN1rzx10NhFKWezNuvE/edit?usp=sharing&ouid=117490016204520558433&rtpof=true&sd=true",
+    "carpeta_gestion_url": "https://drive.google.com/drive/folders/1GZpbcl4CeWinIpOmNC5BiA03Lo8t3wOx?usp=sharing",
+    "actualizado": "2026-12-20"
+  },
+  "registros": [
+    {
+      "id": "pi-0001",
+      "tipo_registro": "Proyecto",
+      "codigo_proyecto": "PI0001",
+      "codigo_ficha": "IN0001",
+      "codigo_anexo5": "PI0001",
+      "fecha_inicio": "13/03/2026",
+      "nombre": "Implementación de la Plataforma formativa Blended Learning a organizaciones agrarias en el marco de la implementación del Plan de Desarrollo de Capacidades",
+      "tipo_solucion": "Potencial o adaptable",
+      "fuente_origen": "Propuesta espontánea de servidores",
+      "responsable": "UPDC",
+      "unidades_responsables": ["UPDC", "UA", "DE", "UPP"],
+      "estado": "Proyecto en ejecución",
+      "descripcion": "La máxima autoridad administrativa ha aprobado el inicio de la ejecución del proyecto y la designación del equipo responsable del proyecto de innovación pública.",
+      "objetivo_pei": "OEI.04: Mejorar la oferta de productos orientados al mercado de los productores agrarios.",
+      "actividad_poi": "Capacitación a organizaciones agrarias en el marco de la implementación del Plan de Desarrollo de Capacidades",
+      "pdf_url": "https://drive.google.com/file/d/1iz9PPsHzN8-HAMGDnIDgDE_VtucLTqVP/view?usp=sharing",
+      "preview_url": "https://drive.google.com/file/d/1iz9PPsHzN8-HAMGDnIDgDE_VtucLTqVP/preview",
+      "enlaces_relacionados": {
+        "informe_evaluacion": {
+          "codigo": "Informe N° D000011-2026-UPP-MOD",
+          "url": "https://drive.google.com/file/d/1tojEp5K05QcZXbLnJFmaAogAzoXESmcG/view?usp=sharing"
+        },
+        "aprobacion": {
+          "codigo": "Memorándum Múltiple N° D000006-2026-DE",
+          "url": "https://drive.google.com/file/d/1IYkQXuNjYIH6xGb1UzSpaHbRNWBZms3J/view?usp=sharing"
+        },
+        "carpeta_gestion": "https://drive.google.com/drive/folders/1GZpbcl4CeWinIpOmNC5BiA03Lo8t3wOx?usp=sharing"
+      }
+    },
+    {
+      "id": "pi-0002",
+      "tipo_registro": "Proyecto",
+      "codigo_proyecto": "PI0002",
+      "codigo_ficha": "IN0002",
+      "codigo_anexo5": "PI0002",
+      "fecha_inicio": "13/03/2026",
+      "nombre": "Sistema digital de monitoreo de asistencia técnica en planes de negocio – \"Yachachiq\"",
+      "nombre_ficha": "Sistema digital de monitoreo de planes de negocio",
+      "tipo_solucion": "Potencial o adaptable",
+      "fuente_origen": "Propuesta espontánea de servidores",
+      "responsable": "UN",
+      "unidades_responsables": ["UN", "UA", "UPP"],
+      "estado": "Proyecto en ejecución",
+      "descripcion": "La máxima autoridad administrativa ha aprobado el inicio de la ejecución del proyecto y la designación del equipo responsable del proyecto de innovación pública.",
+      "objetivo_pei": "OEI.04: Mejorar la oferta de productos orientados al mercado de los productores agrarios.",
+      "actividad_poi": "No presenta AOI programada en el POI.",
+      "pdf_url": "https://drive.google.com/file/d/1SEna8hMBO981-X4zuyLLpCzppZSqptQF/view?usp=sharing",
+      "preview_url": "https://drive.google.com/file/d/1SEna8hMBO981-X4zuyLLpCzppZSqptQF/preview",
+      "enlaces_relacionados": {
+        "informe_evaluacion": {
+          "codigo": "Informe N° D000011-2026-UPP-MOD",
+          "url": "https://drive.google.com/file/d/1tojEp5K05QcZXbLnJFmaAogAzoXESmcG/view?usp=sharing"
+        },
+        "aprobacion": {
+          "codigo": "Memorándum Múltiple N° D000006-2026-DE",
+          "url": "https://drive.google.com/file/d/1IYkQXuNjYIH6xGb1UzSpaHbRNWBZms3J/view?usp=sharing"
+        },
+        "carpeta_gestion": "https://drive.google.com/drive/folders/1GZpbcl4CeWinIpOmNC5BiA03Lo8t3wOx?usp=sharing"
+      }
+    },
+    {
+      "id": "pi-0003",
+      "tipo_registro": "Proyecto",
+      "codigo_proyecto": "PI0003",
+      "codigo_ficha": "IN0004",
+      "codigo_anexo5": "PI0003",
+      "fecha_inicio": "13/03/2026",
+      "nombre": "Diseño y validación de lineamientos para la digitalización integral de expedientes de incentivos del Programa de Compensaciones para la Competitividad – AGROIDEAS",
+      "nombre_ficha": "Lineamientos para la digitalización integral de expedientes de incentivos del Programa de Compensaciones para la Competitividad – AGROIDEAS",
+      "tipo_solucion": "Por definir",
+      "fuente_origen": "Propuesta espontánea de servidores",
+      "responsable": "UPP",
+      "unidades_responsables": ["UPP", "UA", "UAJ"],
+      "estado": "Proyecto en ejecución",
+      "descripcion": "El proyecto ha iniciado formalmente y se encuentra desarrollando las actividades y tareas planificadas, con seguimiento activo por parte de la unidad de Modernización.",
+      "objetivo_pei": "OEI.05: Modernizar la gestión institucional en el MIDAGRI.",
+      "actividad_poi": "No presenta AOI programada en el POI.",
+      "pdf_url": "https://drive.google.com/file/d/1iRv2_7SmsBuzf9DQPDpRcaed5jH9Jm_a/view?usp=sharing",
+      "preview_url": "https://drive.google.com/file/d/1iRv2_7SmsBuzf9DQPDpRcaed5jH9Jm_a/preview",
+      "enlaces_relacionados": {
+        "informe_evaluacion": {
+          "codigo": "Informe N° D000011-2026-UPP-MOD",
+          "url": "https://drive.google.com/file/d/1tojEp5K05QcZXbLnJFmaAogAzoXESmcG/view?usp=sharing"
+        },
+        "aprobacion": {
+          "codigo": "Memorándum Múltiple N° D000006-2026-DE",
+          "url": "https://drive.google.com/file/d/1IYkQXuNjYIH6xGb1UzSpaHbRNWBZms3J/view?usp=sharing"
+        },
+        "carpeta_gestion": "https://drive.google.com/drive/folders/1GZpbcl4CeWinIpOmNC5BiA03Lo8t3wOx?usp=sharing"
+      }
+    },
+    {
+      "id": "pi-0004",
+      "tipo_registro": "Proyecto",
+      "codigo_proyecto": "PI0004",
+      "codigo_ficha": "IN0007",
+      "codigo_anexo5": "PI0004",
+      "fecha_inicio": "13/03/2026",
+      "nombre": "Sistema Digital de Evaluación de Elegibilidad con Georreferenciación y Control de Evidencias para Incentivos de AGROIDEAS (SDEG-AGROIDEAS)",
+      "tipo_solucion": "Potencial o adaptable",
+      "fuente_origen": "Propuesta espontánea de servidores",
+      "responsable": "CTR",
+      "unidades_responsables": ["CTR", "UA", "UPP", "URIE", "UPDC"],
+      "estado": "Proyecto en ejecución",
+      "descripcion": "La máxima autoridad administrativa ha aprobado el inicio de la ejecución del proyecto y la designación del equipo responsable del proyecto de innovación pública.",
+      "objetivo_pei": "OEI.04: Mejorar la oferta de productos orientados al mercado de los productores agrarios.",
+      "actividad_poi": "No presenta AOI programada en el POI.",
+      "pdf_url": "https://drive.google.com/file/d/1sLmzK4_iujcH4zeng1l1zG44q45hT1KT/view?usp=sharing",
+      "preview_url": "https://drive.google.com/file/d/1sLmzK4_iujcH4zeng1l1zG44q45hT1KT/preview",
+      "enlaces_relacionados": {
+        "informe_evaluacion": {
+          "codigo": "Informe N° D000011-2026-UPP-MOD",
+          "url": "https://drive.google.com/file/d/1tojEp5K05QcZXbLnJFmaAogAzoXESmcG/view?usp=sharing"
+        },
+        "aprobacion": {
+          "codigo": "Memorándum Múltiple N° D000006-2026-DE",
+          "url": "https://drive.google.com/file/d/1IYkQXuNjYIH6xGb1UzSpaHbRNWBZms3J/view?usp=sharing"
+        },
+        "carpeta_gestion": "https://drive.google.com/drive/folders/1GZpbcl4CeWinIpOmNC5BiA03Lo8t3wOx?usp=sharing"
+      }
+    },
+    {
+      "id": "pi-0005",
+      "tipo_registro": "Proyecto",
+      "codigo_proyecto": "PI0005",
+      "codigo_ficha": "IN0011",
+      "codigo_anexo5": "PI0005",
+      "fecha_inicio": "17/03/2026",
+      "nombre": "Sistematización de la información relacionada al incentivo de Reconversión Productiva Agropecuaria",
+      "tipo_solucion": "Potencial o adaptable",
+      "fuente_origen": "Propuesta espontánea de servidores",
+      "responsable": "URIE",
+      "unidades_responsables": ["URIE", "UA", "UPP", "USE", "CTR"],
+      "estado": "Proyecto en ejecución",
+      "descripcion": "La máxima autoridad administrativa ha aprobado el inicio de la ejecución del proyecto y la designación del equipo responsable del proyecto de innovación pública.",
+      "objetivo_pei": "OEI.03: Incrementar la productividad agraria sostenible en beneficio de los productores agrarios.",
+      "actividad_poi": "No presenta AOI programada en el POI.",
+      "pdf_url": "https://drive.google.com/file/d/1MpcmFx5tCQe6sf_03JnXgeF-Rh9deyKS/view?usp=sharing",
+      "preview_url": "https://drive.google.com/file/d/1MpcmFx5tCQe6sf_03JnXgeF-Rh9deyKS/preview",
+      "enlaces_relacionados": {
+        "informe_evaluacion": {
+          "codigo": "Informe N° D000011-2026-UPP-MOD",
+          "url": "https://drive.google.com/file/d/1tojEp5K05QcZXbLnJFmaAogAzoXESmcG/view?usp=sharing"
+        },
+        "aprobacion": {
+          "codigo": "Memorándum Múltiple N° D000006-2026-DE",
+          "url": "https://drive.google.com/file/d/1IYkQXuNjYIH6xGb1UzSpaHbRNWBZms3J/view?usp=sharing"
+        },
+        "carpeta_gestion": "https://drive.google.com/drive/folders/1GZpbcl4CeWinIpOmNC5BiA03Lo8t3wOx?usp=sharing"
+      }
+    },
+    {
+      "id": "pi-0006",
+      "tipo_registro": "Proyecto",
+      "codigo_proyecto": "PI0006",
+      "codigo_ficha": "IN0013",
+      "codigo_anexo5": "PI0006",
+      "fecha_inicio": "05/08/2026",
+      "nombre": "Innovación en la ejecución y acceso a la Estrategia de Emprendimiento de la Mujer Rural e Indígena (EEMRI)",
+      "tipo_solucion": "Solución potencial o adaptable",
+      "fuente_origen": "Propuesta de jefatura o directivos",
+      "responsable": "DE",
+      "unidades_responsables": ["DE", "URIE", "UPDC"],
+      "estado": "Proyecto en ejecución",
+      "descripcion": "La máxima autoridad administrativa ha aprobado el inicio de la ejecución del proyecto y la designación del equipo responsable del proyecto de innovación pública.",
+      "objetivo_pei": "OEI.04: Mejorar la oferta de productos orientados al mercado de los productores agrarios.",
+      "actividad_poi": "AOI00129700890 PP-META17 — Formulación de propuesta de documentos normativos e instructivos para la operatividad del Programa",
+      "pdf_url": "https://drive.google.com/file/d/1js4xH24LhLFeFKKNXDnKcQ2SCvZcGaYn/view?usp=sharing",
+      "preview_url": "https://drive.google.com/file/d/1js4xH24LhLFeFKKNXDnKcQ2SCvZcGaYn/preview",
+      "enlaces_relacionados": {
+        "informe_evaluacion": {
+          "codigo": "Informe N° D000012-2026-UPP-MOD",
+          "url": "https://drive.google.com/file/d/1WJvFIClJu-NlDRCbs-RJdth3WejSjHSa/view?usp=sharing"
+        },
+        "aprobacion": {
+          "codigo": "Memorándum Múltiple N° D000006-2026-DE",
+          "url": "https://drive.google.com/file/d/1IYkQXuNjYIH6xGb1UzSpaHbRNWBZms3J/view?usp=sharing"
+        },
+        "carpeta_gestion": "https://drive.google.com/drive/folders/1GZpbcl4CeWinIpOmNC5BiA03Lo8t3wOx?usp=sharing"
+      }
+    },
+    {
+      "id": "in-0003",
+      "tipo_registro": "Iniciativa",
+      "codigo_proyecto": null,
+      "codigo_ficha": "IN0003",
+      "codigo_anexo5": "IN0001",
+      "fecha_inicio": "13/03/2026",
+      "nombre": "Base de datos dinámica de criterios legales vinculantes para las Unidades Regionales",
+      "tipo_solucion": "Potencial o adaptable",
+      "fuente_origen": "Ficha de iniciativa de innovación pública",
+      "responsable": "UAJ",
+      "unidades_responsables": ["UAJ"],
+      "estado": "Presentado",
+      "descripcion": "La iniciativa de innovación pública ha sido ingresada formalmente para su revisión por la unidad de Modernización.",
+      "objetivo_pei": "OEI.05: Modernizar la gestión institucional en el MIDAGRI.",
+      "actividad_poi": "No presenta AOI programada en el POI.",
+      "pdf_url": "https://drive.google.com/file/d/1ERwXDm7ZBEW6y4PKYAAB-jDitFR_5aTs/view?usp=sharing",
+      "preview_url": "https://drive.google.com/file/d/1ERwXDm7ZBEW6y4PKYAAB-jDitFR_5aTs/preview",
+      "enlaces_relacionados": null
+    },
+    {
+      "id": "in-0005",
+      "tipo_registro": "Iniciativa",
+      "codigo_proyecto": null,
+      "codigo_ficha": "IN0005",
+      "codigo_anexo5": "IN0002",
+      "fecha_inicio": "13/03/2026",
+      "nombre": "Sistema de alerta temprana para la identificación de riesgos en la ejecución de incentivos del Programa de Compensaciones para la Competitividad – AGROIDEAS",
+      "tipo_solucion": "Por definir",
+      "fuente_origen": "Propuesta espontánea de servidores",
+      "responsable": "UPP",
+      "unidades_responsables": ["UPP"],
+      "estado": "Presentado",
+      "descripcion": "La iniciativa de innovación pública ha sido ingresada formalmente para su revisión por la unidad de Modernización.",
+      "objetivo_pei": "OEI.05: Modernizar la gestión institucional en el MIDAGRI.",
+      "actividad_poi": "No presenta AOI programada en el POI.",
+      "pdf_url": "https://drive.google.com/file/d/10WXPSIZziAyIzTFkl9loI45FTiYR2zHD/view?usp=sharing",
+      "preview_url": "https://drive.google.com/file/d/10WXPSIZziAyIzTFkl9loI45FTiYR2zHD/preview",
+      "enlaces_relacionados": null
+    },
+    {
+      "id": "in-0006",
+      "tipo_registro": "Iniciativa",
+      "codigo_proyecto": null,
+      "codigo_ficha": "IN0006",
+      "codigo_anexo5": "IN0003",
+      "fecha_inicio": "13/03/2026",
+      "nombre": "Elaboración e implementación de una directiva para la gestión de la fiscalización posterior basada en riesgos en el Programa de Compensaciones para la Competitividad – AGROIDEAS",
+      "tipo_solucion": "Por definir",
+      "fuente_origen": "Propuesta espontánea de servidores",
+      "responsable": "UPP",
+      "unidades_responsables": ["UPP"],
+      "estado": "Presentado",
+      "descripcion": "La iniciativa de innovación pública ha sido ingresada formalmente para su revisión por la unidad de Modernización.",
+      "objetivo_pei": "OEI.05: Modernizar la gestión institucional en el MIDAGRI.",
+      "actividad_poi": "Conducción del proceso de modernización institucional",
+      "pdf_url": "https://drive.google.com/file/d/1O37fT7WbNyhpgE5_1UzblEbXSRBAkLat/view?usp=sharing",
+      "preview_url": "https://drive.google.com/file/d/1O37fT7WbNyhpgE5_1UzblEbXSRBAkLat/preview",
+      "enlaces_relacionados": null
+    },
+    {
+      "id": "in-0008",
+      "tipo_registro": "Iniciativa",
+      "codigo_proyecto": null,
+      "codigo_ficha": "IN0008",
+      "codigo_anexo5": "IN0004",
+      "fecha_inicio": "16/03/2026",
+      "nombre": "Implementación de nueva arquitectura y mejora de la infraestructura tecnológica para el Sistema en Línea (SEL) v 2.0",
+      "tipo_solucion": "Potencial o adaptable",
+      "fuente_origen": "Propuesta espontánea de servidores",
+      "responsable": "UA",
+      "unidades_responsables": ["UA"],
+      "estado": "Presentado",
+      "descripcion": "La iniciativa de innovación pública ha sido ingresada formalmente para su revisión por la unidad de Modernización.",
+      "objetivo_pei": "OEI.05: Modernizar la gestión institucional en el MIDAGRI.",
+      "actividad_poi": "No presenta AOI programada en el POI.",
+      "pdf_url": "https://drive.google.com/file/d/1qW0iB1rjc8kk-FsgmbWGt4i28tW0W3Ey/view?usp=sharing",
+      "preview_url": "https://drive.google.com/file/d/1qW0iB1rjc8kk-FsgmbWGt4i28tW0W3Ey/preview",
+      "enlaces_relacionados": null
+    },
+    {
+      "id": "in-0009",
+      "tipo_registro": "Iniciativa",
+      "codigo_proyecto": null,
+      "codigo_ficha": "IN0009",
+      "codigo_anexo5": "IN0005",
+      "fecha_inicio": "16/03/2026",
+      "nombre": "Implementación de una plataforma digital para la programación, solicitud y seguimiento del descanso vacacional de los servidores del Programa de Compensaciones para la Competitividad – AGROIDEAS",
+      "nombre_anexo5": "Plataforma digital de gestión y programación de vacaciones",
+      "tipo_solucion": "Potencial o adaptable",
+      "fuente_origen": "Propuesta espontánea de servidores",
+      "responsable": "UA",
+      "unidades_responsables": ["UA"],
+      "estado": "Presentado",
+      "descripcion": "La iniciativa de innovación pública ha sido ingresada formalmente para su revisión por la unidad de Modernización.",
+      "objetivo_pei": "OEI.05: Modernizar la gestión institucional en el MIDAGRI.",
+      "actividad_poi": "No presenta AOI programada en el POI.",
+      "pdf_url": "https://drive.google.com/file/d/13Qfwj-MDElLplK65g6zVlq8LDjXV8x5p/view?usp=sharing",
+      "preview_url": "https://drive.google.com/file/d/13Qfwj-MDElLplK65g6zVlq8LDjXV8x5p/preview",
+      "enlaces_relacionados": null
+    },
+    {
+      "id": "in-0010",
+      "tipo_registro": "Iniciativa",
+      "codigo_proyecto": null,
+      "codigo_ficha": "IN0010",
+      "codigo_anexo5": "IN0006",
+      "fecha_inicio": "16/03/2026",
+      "nombre": "Implementación del Software de Casilla Electrónica para la gestión de notificaciones institucionales en AGROIDEAS",
+      "tipo_solucion": "Potencial o adaptable",
+      "fuente_origen": "Propuesta espontánea de servidores",
+      "responsable": "UA",
+      "unidades_responsables": ["UA"],
+      "estado": "Presentado",
+      "descripcion": "La iniciativa de innovación pública ha sido ingresada formalmente para su revisión por la unidad de Modernización.",
+      "objetivo_pei": "OEI.05: Modernizar la gestión institucional en el MIDAGRI.",
+      "actividad_poi": "No presenta AOI programada en el POI.",
+      "pdf_url": "https://drive.google.com/file/d/1EdKjGs_rGqK7lFVJNzr981UD6z6aTg_n/view?usp=sharing",
+      "preview_url": "https://drive.google.com/file/d/1EdKjGs_rGqK7lFVJNzr981UD6z6aTg_n/preview",
+      "enlaces_relacionados": null
+    },
+    {
+      "id": "in-0012",
+      "tipo_registro": "Iniciativa",
+      "codigo_proyecto": null,
+      "codigo_ficha": "IN0012",
+      "codigo_anexo5": "IN0007",
+      "fecha_inicio": "17/03/2026",
+      "nombre": "Sistematización del archivo de los expedientes de reconversión productiva agropecuaria y las intervenciones especiales que realiza el Programa según encargo",
+      "tipo_solucion": "Potencial o adaptable",
+      "fuente_origen": "Propuesta espontánea de servidores",
+      "responsable": "URIE",
+      "unidades_responsables": ["URIE"],
+      "estado": "Presentado",
+      "descripcion": "La iniciativa de innovación pública ha sido ingresada formalmente para su revisión por la unidad de Modernización.",
+      "objetivo_pei": "OEI.03: Incrementar la productividad agraria sostenible en beneficio de los productores agrarios.",
+      "actividad_poi": "No presenta AOI programada en el POI.",
+      "pdf_url": "https://drive.google.com/file/d/1e9vZrpafW902e8xPeVv6i7-Rd5zfB6yn/view?usp=sharing",
+      "preview_url": "https://drive.google.com/file/d/1e9vZrpafW902e8xPeVv6i7-Rd5zfB6yn/preview",
+      "enlaces_relacionados": null
+    }
+  ]
+}

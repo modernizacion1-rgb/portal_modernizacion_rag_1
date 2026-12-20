@@ -1,0 +1,121 @@
+{
+  "metadata": {
+    "seccion": "3.2 Informes de Evaluación FIIP",
+    "norma_marco": "Norma Técnica N° 003-2025-PCM/SGP",
+    "actualizado": "2026-12-20"
+  },
+  "evaluaciones": [
+    {
+      "id": "eval-01",
+      "hito": "01",
+      "etiqueta_tipo": "Evaluación Técnica",
+      "tipo_estilo": "emerald",
+      "codigo": "INFORME N° D000011-2026-MIDAGRI-AGROIDEAS-UPP-MOD",
+      "archivo_pdf": "INFORME-000011-2026-UPP-MOD.pdf",
+      "fecha": "21/07/2026",
+      "de": "Unidad de Planeamiento y Presupuesto — Modernización (UPP-MOD)",
+      "para_resumen": "Jorge Augusto Amaya Castillo — Director Ejecutivo",
+      "destinatarios": [
+        {
+          "nombre": "Jorge Augusto Amaya Castillo",
+          "cargo": "Director Ejecutivo"
+        }
+      ],
+      "asunto": "Opinión técnica sobre la evaluación de fichas de iniciativas de innovación pública presentadas para el Portafolio Institucional de Innovación Pública de AGROIDEAS.",
+      "referencias": [
+        "Norma Técnica N° 003-2025-PCM/SGP, Norma Técnica para la Gestión de la Innovación Pública en las Entidades del Estado."
+      ],
+      "referencias_chips": [
+        "NT N° 003-2025-PCM/SGP"
+      ],
+      "pdf_url": "https://drive.google.com/file/d/1tojEp5K05QcZXbLnJFmaAogAzoXESmcG/view?usp=sharing",
+      "preview_url": "https://drive.google.com/file/d/1tojEp5K05QcZXbLnJFmaAogAzoXESmcG/preview"
+    },
+    {
+      "id": "eval-02",
+      "hito": "02",
+      "etiqueta_tipo": "Remisión a Registro",
+      "tipo_estilo": "teal",
+      "codigo": "INFORME N° D000012-2026-MIDAGRI-AGROIDEAS-UPP-MOD",
+      "archivo_pdf": "INFORME-000012-2026-UPP-MOD.pdf",
+      "fecha": "Agosto 2026",
+      "de": "Unidad de Planeamiento y Presupuesto — Modernización (UPP-MOD)",
+      "para_resumen": "Jorge Augusto Amaya Castillo — Director Ejecutivo",
+      "destinatarios": [
+        {
+          "nombre": "Jorge Augusto Amaya Castillo",
+          "cargo": "Director Ejecutivo"
+        }
+      ],
+      "asunto": "Remisión de iniciativa de innovación pública para su registro.",
+      "referencias": [
+        "a) Memorándum N.° D000395-2026-MIDAGRI-AGROIDEAS-UPDC (05 de agosto de 2026)",
+        "b) Informe N.° D000011-2026-MIDAGRI-AGROIDEAS-UPP (21 de julio de 2026)",
+        "c) Norma Técnica N.° 003-2025-PCM/SGP, Norma Técnica para la Gestión de la Innovación Pública en las Entidades del Estado."
+      ],
+      "referencias_chips": [
+        "Memo D000395-UPDC",
+        "Inf. D000011-UPP",
+        "NT N° 003-2025-PCM/SGP"
+      ],
+      "pdf_url": "https://drive.google.com/file/d/1WJvFIClJu-NlDRCbs-RJdth3WejSjHSa/view?usp=sharing",
+      "preview_url": "https://drive.google.com/file/d/1WJvFIClJu-NlDRCbs-RJdth3WejSjHSa/preview"
+    },
+    {
+      "id": "eval-03",
+      "hito": "03",
+      "etiqueta_tipo": "Aprobación y Equipos",
+      "tipo_estilo": "amber",
+      "codigo": "MEMORÁNDUM MÚLTIPLE N° D000006-2026-MIDAGRI-AGROIDEAS-DE",
+      "archivo_pdf": "MEMORANDUM MULTIPLE-000006-2026-DE.pdf",
+      "fecha": "Agosto 2026",
+      "de": "Dirección Ejecutiva (DE)",
+      "para_resumen": "8 Jefaturas de Unidad y Coordinación Técnica Regional",
+      "destinatarios": [
+        {
+          "nombre": "Gustavo Eduardo Vivanco Mackie",
+          "cargo": "Jefe de la Unidad de Promoción y Desarrollo de Capacidades (UPDC)"
+        },
+        {
+          "nombre": "Fernando Ademir Loayza Choque",
+          "cargo": "Jefe de la Unidad de Negocios (UN)"
+        },
+        {
+          "nombre": "Sergio Antonio Haro Muñoz",
+          "cargo": "Jefe de la Unidad de Reconversión e Intervenciones Especiales (URIE)"
+        },
+        {
+          "nombre": "Alex Darío Abad Escalante",
+          "cargo": "Jefe de la Unidad de Planeamiento y Presupuesto (UPP)"
+        },
+        {
+          "nombre": "Néstor Francisco Reyes Hurtado",
+          "cargo": "Jefe de la Unidad de Asesoría Jurídica (UAJ)"
+        },
+        {
+          "nombre": "Rafael Gilberto Felippe Castro",
+          "cargo": "Jefe de la Unidad de Administración (UA)"
+        },
+        {
+          "nombre": "Jorge Fidel Castro Trkovic",
+          "cargo": "Jefe (e) de la Unidad de Seguimiento y Evaluación (USE)"
+        },
+        {
+          "nombre": "José Fernando Barturen Torres",
+          "cargo": "Coordinador Técnico Regional de la Dirección Ejecutiva"
+        }
+      ],
+      "asunto": "Aprobación del inicio de ejecución de proyectos de innovación pública y designación de equipos responsables.",
+      "referencias": [
+        "a) Informe N° D000011-2026-MIDAGRI-AGROIDEAS-UPP-MOD",
+        "b) Informe N° D000012-2026-MIDAGRI-AGROIDEAS-UPP-MOD"
+      ],
+      "referencias_chips": [
+        "Inf. D000011-UPP-MOD",
+        "Inf. D000012-UPP-MOD"
+      ],
+      "pdf_url": "https://drive.google.com/file/d/1IYkQXuNjYIH6xGb1UzSpaHbRNWBZms3J/view?usp=sharing",
+      "preview_url": "https://drive.google.com/file/d/1IYkQXuNjYIH6xGb1UzSpaHbRNWBZms3J/preview"
+    }
+  ]
+}

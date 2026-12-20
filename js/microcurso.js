@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         document.getElementById('subtemaTitulo').textContent = subtema.titulo;
         document.getElementById('subtemaDesc').textContent = subtema.descripcion;
         
-        document.getElementById('videoUrlPreview').textContent = subtema.video_url;
+        renderCourseVideo(subtema);
 
         // Configurar botón de retroceso
         const backBtn = document.getElementById('backButton');
@@ -53,6 +53,87 @@ document.addEventListener('DOMContentLoaded', async () => {
         document.getElementById('subtemaDesc').textContent = e.message;
     }
 });
+
+function extractGoogleDriveFileId(rawUrl) {
+    if (!rawUrl || typeof rawUrl !== 'string') return null;
+    const trimmed = rawUrl.trim();
+    if (!trimmed.includes('drive.google.com')) return null;
+
+    const pathMatch = trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+    if (pathMatch) return pathMatch[1];
+
+    try {
+        const parsed = new URL(trimmed);
+        const queryId = parsed.searchParams.get('id');
+        if (queryId && /^[a-zA-Z0-9_-]+$/.test(queryId)) return queryId;
+    } catch {
+        return null;
+    }
+    return null;
+}
+
+function resolveEmbedVideoUrl(rawUrl) {
+    if (!rawUrl || typeof rawUrl !== 'string') return '';
+    const trimmed = rawUrl.trim();
+    if (!trimmed || trimmed === '#') return '';
+
+    const driveFileId = extractGoogleDriveFileId(trimmed);
+    if (driveFileId) {
+        return `https://drive.google.com/file/d/${driveFileId}/preview`;
+    }
+    return trimmed;
+}
+
+function resolveExternalVideoUrl(rawUrl) {
+    if (!rawUrl || typeof rawUrl !== 'string') return '';
+    const trimmed = rawUrl.trim();
+    if (!trimmed || trimmed === '#') return '';
+
+    const driveFileId = extractGoogleDriveFileId(trimmed);
+    if (driveFileId) {
+        return `https://drive.google.com/file/d/${driveFileId}/view?usp=sharing`;
+    }
+    return trimmed;
+}
+
+function renderCourseVideo(subtema) {
+    const iframe = document.getElementById('courseVideo');
+    const loadingState = document.getElementById('videoLoadingState');
+    const errorState = document.getElementById('videoErrorState');
+    const titleLabel = document.getElementById('videoTitleLabel');
+    const externalBtn = document.getElementById('btnAbrirVideoExterno');
+
+    const videoTitle = subtema.video_titulo || subtema.titulo;
+    if (titleLabel) titleLabel.textContent = videoTitle;
+
+    const embedUrl = resolveEmbedVideoUrl(subtema.video_url);
+    const externalUrl = resolveExternalVideoUrl(subtema.video_url);
+
+    if (!embedUrl) {
+        if (loadingState) loadingState.classList.add('hidden');
+        if (iframe) iframe.classList.add('hidden');
+        if (errorState) errorState.classList.remove('hidden');
+        if (externalBtn) externalBtn.classList.add('hidden');
+        return;
+    }
+
+    if (errorState) errorState.classList.add('hidden');
+    if (externalBtn) {
+        externalBtn.href = externalUrl;
+        externalBtn.classList.remove('hidden');
+    }
+    if (iframe) {
+        iframe.classList.remove('hidden');
+        iframe.title = videoTitle;
+        if (loadingState) {
+            loadingState.classList.remove('hidden');
+            iframe.addEventListener('load', () => {
+                loadingState.classList.add('hidden');
+            }, { once: true });
+        }
+        iframe.src = embedUrl;
+    }
+}
 
 function renderQuiz(preguntas) {
     const container = document.getElementById('quizContainer');

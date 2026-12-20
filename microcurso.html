@@ -55,15 +55,43 @@
         <!-- Área Principal (Video y Desc) -->
         <div class="flex-1 flex flex-col gap-6">
             <!-- Video Container -->
-            <div class="bg-slate-900 rounded-[2rem] overflow-hidden aspect-video shadow-lg relative border border-slate-800">
-                <!-- Simulador de iframe de Youtube/Google Vids -->
-                <div class="absolute inset-0 flex flex-col items-center justify-center text-slate-500">
-                    <i data-lucide="play-circle" class="w-16 h-16 mb-2 text-slate-400 opacity-50"></i>
-                    <p class="text-sm">Área de visualización del video (Google Vids / YouTube)</p>
-                    <p id="videoUrlPreview" class="text-xs opacity-50 font-mono mt-2"></p>
+            <div class="bg-slate-900 rounded-[2rem] overflow-hidden shadow-lg border border-slate-800">
+                <div class="aspect-video bg-slate-900 relative overflow-hidden">
+                    <div id="videoLoadingState" class="absolute inset-0 z-10 flex flex-col items-center justify-center text-slate-300 bg-slate-900">
+                        <div class="w-10 h-10 rounded-full border-4 border-slate-700 border-t-secondary animate-spin mb-3"></div>
+                        <p class="text-xs sm:text-sm font-medium">Cargando reproductor de video...</p>
+                    </div>
+                    <div id="videoErrorState" class="hidden absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-6 bg-slate-900 text-slate-300">
+                        <i data-lucide="video-off" class="w-12 h-12 mb-3 text-amber-400"></i>
+                        <p class="text-sm font-semibold text-white">No se pudo cargar el video de esta sección</p>
+                        <p class="text-xs text-slate-400 mt-1 max-w-md">Verifica la configuración del enlace o intenta abrirlo directamente desde Google Drive.</p>
+                    </div>
+                    <iframe
+                        id="courseVideo"
+                        src=""
+                        title="Video del Micro-Curso"
+                        class="w-full h-full absolute inset-0 border-0 z-20"
+                        allow="autoplay; fullscreen; picture-in-picture"
+                        allowfullscreen
+                        referrerpolicy="strict-origin-when-cross-origin"
+                    ></iframe>
                 </div>
-                <!-- iframe real comentado para la maqueta -->
-                <!-- <iframe id="courseVideo" src="" class="w-full h-full absolute top-0 left-0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe> -->
+                <div class="bg-slate-950/95 px-5 py-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800">
+                    <div class="flex items-center gap-2 min-w-0 flex-1">
+                        <i data-lucide="film" class="w-4 h-4 text-secondary shrink-0"></i>
+                        <span id="videoTitleLabel" class="text-xs sm:text-sm font-medium text-slate-200 truncate">Cargando cápsula de video...</span>
+                    </div>
+                    <a
+                        id="btnAbrirVideoExterno"
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300 hover:text-white bg-white/10 hover:bg-primary px-3 py-1.5 rounded-lg transition-colors shrink-0"
+                    >
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        <span>Abrir video en Google Drive</span>
+                    </a>
+                </div>
             </div>
 
             <!-- Header Contenido -->

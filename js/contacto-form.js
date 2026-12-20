@@ -5,7 +5,7 @@
  */
 
 // Pega aquí la URL de implementación de tu Web App de Google Apps Script (termina en /exec)
-let CONTACTO_WEBAPP_URL = '';
+let CONTACTO_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbz2JwSeF6ZW3YGJlHypa30le-Y6YSFWNXfgO25snrTyn2HEU_P5eqz_lfSSAx5gY3iP/exec';
 
 const CONTACTO_ASUNTO_LABELS = {
     consulta: 'Consulta General',

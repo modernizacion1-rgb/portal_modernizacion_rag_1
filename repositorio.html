@@ -716,67 +716,184 @@
                     <!-- 4.1 Arquitectura -->
                     <div class="accordion-item active">
                         <button class="w-full p-6 flex justify-between items-center focus:outline-none hover:bg-slate-50 transition-all group" onclick="toggleAccordion(this)">
-                            <span class="font-bold text-slate-700 text-lg flex items-center gap-3"><i data-lucide="network" class="text-indigo-600"></i> 4.1 Arquitectura de Procesos</span>
-                            <div class="flex items-center gap-2 text-slate-400 group-hover:text-indigo-600 transition-colors">
+                            <span class="font-bold text-slate-700 text-lg flex items-center gap-3"><i data-lucide="network" class="text-primary"></i> 4.1 Arquitectura de Procesos</span>
+                            <div class="flex items-center gap-2 text-slate-400 group-hover:text-primary transition-colors">
                                 <span class="text-xs font-semibold uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity">Desplegar</span>
                                 <i data-lucide="chevron-down" class="w-5 h-5 transition-transform rotate-180 chevron-icon"></i>
                             </div>
                         </button>
                         <div class="accordion-content">
-                            <div class="p-6 bg-indigo-50/50 text-slate-600 text-sm italic border-t border-slate-100">
-                                La radiografía operativa de la entidad. Documentos que estructuran nuestra cadena de valor, desde el Mapa de Procesos de nivel 0 hasta la caracterización detallada (fichas) de los procesos estratégicos, misionales y de apoyo.
+                            <div class="p-6 bg-emerald-50/60 text-slate-700 text-sm border-t border-slate-100 flex items-start gap-3">
+                                <i data-lucide="shield-check" class="w-5 h-5 text-primary shrink-0 mt-0.5"></i>
+                                <div>
+                                    <span class="font-bold text-primary block mb-0.5">Arquitectura Institucional de Procesos (NT N° 002-2025-PCM/SGP)</span>
+                                    Consolida la Resolución de Aprobación vigente y el Mapa de Procesos Institucional de AGROIDEAS, estructurando la cadena de valor de la entidad desde el Mapa de Procesos Nivel 0 hasta la caracterización detallada (fichas de producto y proceso) de los procesos estratégicos, misionales y de soporte.
+                                </div>
                             </div>
-                            <div class="p-6 grid md:grid-cols-2 gap-6 bg-slate-50/50 border-t border-slate-100">
-                                <a href="#" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all group flex items-start gap-4">
-                                    <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center shrink-0"><i data-lucide="map" class="w-6 h-6"></i></div>
-                                    <div>
-                                        <h4 class="font-bold text-slate-800 group-hover:text-indigo-600 transition-colors">Mapa de Procesos (Nivel 0)</h4>
-                                        <p class="text-sm text-slate-500 mt-1">Diagrama general de los procesos estratégicos, misionales y de apoyo.</p>
+                            <div class="p-5 sm:p-6 bg-slate-50/60 border-t border-slate-100 space-y-5">
+                                <div id="arquitecturaDocsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                    <div class="col-span-full py-8 text-center text-sm text-slate-400 italic bg-white rounded-2xl border border-slate-200">
+                                        Cargando documentos de Arquitectura de Procesos...
                                     </div>
-                                </a>
-                                <a href="#" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all group flex items-start gap-4">
-                                    <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center shrink-0"><i data-lucide="files" class="w-6 h-6"></i></div>
-                                    <div>
-                                        <h4 class="font-bold text-slate-800 group-hover:text-indigo-600 transition-colors">Fichas de Productos y Procesos</h4>
-                                        <p class="text-sm text-slate-500 mt-1">Caracterización detallada de cada proceso de la entidad.</p>
-                                    </div>
-                                </a>
+                                </div>
+                                <div id="arquitecturaFichasBlock"></div>
                             </div>
                         </div>
                     </div>
 
                     <!-- 4.2 Documentos Operativos -->
-                    <div class="accordion-item">
+                    <div id="seccion-4-2-documentos" class="accordion-item">
                         <button class="w-full p-6 flex justify-between items-center focus:outline-none hover:bg-slate-50 transition-all group" onclick="toggleAccordion(this)">
-                            <span class="font-bold text-slate-700 text-lg flex items-center gap-3"><i data-lucide="clipboard-list" class="text-indigo-600"></i> 4.2 Documentos Operativos (MAPRO y BPMN)</span>
-                            <div class="flex items-center gap-2 text-slate-400 group-hover:text-indigo-600 transition-colors">
+                            <span class="font-bold text-slate-700 text-lg flex items-center gap-3"><i data-lucide="clipboard-list" class="text-primary"></i> 4.2 Fichas de Procesos y Procedimientos (Nivel 0, 1, 2 y 3)</span>
+                            <div class="flex items-center gap-2 text-slate-400 group-hover:text-primary transition-colors">
                                 <span class="text-xs font-semibold uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity">Desplegar</span>
                                 <i data-lucide="chevron-down" class="w-5 h-5 transition-transform chevron-icon"></i>
                             </div>
                         </button>
                         <div class="accordion-content">
-                            <div class="p-6 bg-indigo-50/50 text-slate-600 text-sm italic border-t border-slate-100">
-                                El "cómo lo hacemos" a nivel de detalle. Aquí se concentran los Manuales de Procedimientos y diagramas de flujo que guían el paso a paso del trabajo diario, reduciendo la variabilidad y asegurando la estandarización.
+                            <div class="p-6 bg-emerald-50/60 text-slate-700 text-sm border-t border-slate-100 flex items-start gap-3">
+                                <i data-lucide="shield-check" class="w-5 h-5 text-primary shrink-0 mt-0.5"></i>
+                                <div>
+                                    <span class="font-bold text-primary block mb-0.5">Catálogo Desagregado de Procesos y Procedimientos (NT N° 002-2025-PCM/SGP)</span>
+                                    Explora las fichas oficiales de procesos y procedimientos desagregadas de los 12 macroprocesos del Mapa de Procesos Nivel 0 (excluyendo archivos fuente <code>.xpdl</code> de diagramación). Incluye vista previa en solo lectura y descarga directa en PDF.
+                                </div>
                             </div>
-                            <div class="p-0 border-t border-slate-50 overflow-x-auto">
-                                <table class="w-full text-left text-sm">
-                                    <thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
-                                        <tr class="text-[10px] uppercase font-black tracking-widest">
-                                            <th class="p-4">Documento</th>
-                                            <th class="p-4">Tipo</th>
-                                            <th class="p-4">Proceso Asociado</th>
-                                            <th class="p-4 text-center">Ver</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody class="divide-y divide-slate-100">
-                                        <tr class="hover:bg-slate-50/50 transition-colors">
-                                            <td class="p-4 font-bold text-slate-700">Procedimiento de Evaluación de Elegibilidad</td>
-                                            <td class="p-4 text-xs font-mono text-slate-500">MAPRO / BPMN</td>
-                                            <td class="p-4 text-xs text-slate-600">Proceso Misional 01</td>
-                                            <td class="p-4 text-center"><button class="p-2 text-indigo-600 hover:bg-indigo-50 rounded-lg"><i data-lucide="external-link" class="w-5 h-5"></i></button></td>
-                                        </tr>
-                                    </tbody>
-                                </table>
+
+                            <div class="p-5 sm:p-6 bg-slate-50/60 border-t border-slate-100 space-y-5">
+                                <!-- KPIs Resumen -->
+                                <div id="docOpKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                                    <div class="bg-white rounded-2xl border border-slate-200 p-4 flex items-center justify-between gap-2">
+                                        <div class="min-w-0">
+                                            <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 block">Macroprocesos</span>
+                                            <span id="docOpMacroCount" class="text-xl sm:text-2xl font-black text-slate-900 leading-tight">--</span>
+                                            <span class="text-[10px] text-slate-400 font-medium mt-0.5 block">3 Estrat. &middot; 3 Mis. &middot; 6 Soporte</span>
+                                        </div>
+                                        <div class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+                                            <i data-lucide="layers" class="w-4 h-4"></i>
+                                        </div>
+                                    </div>
+                                    <div class="bg-white rounded-2xl border border-teal-200 p-4 flex items-center justify-between gap-2">
+                                        <div class="min-w-0">
+                                            <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-teal-800 block">Total Fichas</span>
+                                            <span id="docOpTotalFichasCount" class="text-xl sm:text-2xl font-black text-teal-800 leading-tight">--</span>
+                                            <span id="docOpCodigosSub" class="text-[10px] text-teal-700/80 font-medium mt-0.5 block">-- códigos únicos</span>
+                                        </div>
+                                        <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-800 flex items-center justify-center shrink-0">
+                                            <i data-lucide="git-branch" class="w-4 h-4"></i>
+                                        </div>
+                                    </div>
+                                    <div class="bg-white rounded-2xl border border-emerald-200 p-4 flex items-center justify-between gap-2">
+                                        <div class="min-w-0">
+                                            <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-primary block">F. Proceso</span>
+                                            <span id="docOpFProcCount" class="text-xl sm:text-2xl font-black text-primary leading-tight">--</span>
+                                            <span id="docOpFProcSub" class="text-[10px] text-slate-500 font-medium mt-0.5 block">--</span>
+                                        </div>
+                                        <div class="w-9 h-9 rounded-xl bg-emerald-50 text-primary flex items-center justify-center shrink-0">
+                                            <i data-lucide="file-text" class="w-4 h-4"></i>
+                                        </div>
+                                    </div>
+                                    <div class="bg-white rounded-2xl border border-amber-200 p-4 flex items-center justify-between gap-2">
+                                        <div class="min-w-0">
+                                            <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-amber-800 block">F. Procedimiento</span>
+                                            <span id="docOpFProcedCount" class="text-xl sm:text-2xl font-black text-amber-800 leading-tight">--</span>
+                                            <span id="docOpFProcedSub" class="text-[10px] text-slate-500 font-medium mt-0.5 block">--</span>
+                                        </div>
+                                        <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
+                                            <i data-lucide="list-checks" class="w-4 h-4"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Filtros -->
+                                <div id="docOpFiltros" class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+                                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                                        <div class="flex flex-wrap gap-2">
+                                            <button type="button" data-docop-clasif="all" class="px-3.5 py-1.5 rounded-full text-xs font-bold border border-primary bg-primary text-white transition-colors">
+                                                Todos
+                                            </button>
+                                            <button type="button" data-docop-clasif="Estratégicos" class="px-3.5 py-1.5 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 transition-colors">
+                                                Estratégicos
+                                            </button>
+                                            <button type="button" data-docop-clasif="Misionales" class="px-3.5 py-1.5 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 transition-colors">
+                                                Misionales
+                                            </button>
+                                            <button type="button" data-docop-clasif="Soporte" class="px-3.5 py-1.5 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 transition-colors">
+                                                Soporte
+                                            </button>
+                                        </div>
+                                        <span id="docOpResultCount" class="text-xs font-semibold text-slate-500">Cargando catálogo...</span>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3 pt-2 border-t border-slate-100">
+                                        <div class="relative xl:col-span-1">
+                                            <label for="docOpSearchInput" class="sr-only">Buscar por código o denominación</label>
+                                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                            <input
+                                                id="docOpSearchInput"
+                                                type="search"
+                                                placeholder="Buscar código (E.01.02) o nombre..."
+                                                class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-secondary/40 focus:border-primary"
+                                            >
+                                        </div>
+                                        <div>
+                                            <label for="docOpMacroSelect" class="sr-only">Filtrar por macroproceso</label>
+                                            <select
+                                                id="docOpMacroSelect"
+                                                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-secondary/40 focus:border-primary"
+                                            >
+                                                <option value="all">Todos los macroprocesos</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label for="docOpNivelSelect" class="sr-only">Filtrar por nivel</label>
+                                            <select
+                                                id="docOpNivelSelect"
+                                                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-secondary/40 focus:border-primary"
+                                            >
+                                                <option value="all">Todos los niveles</option>
+                                                <option value="0">Nivel 0 (Macroproceso)</option>
+                                                <option value="1">Nivel 1</option>
+                                                <option value="2">Nivel 2</option>
+                                                <option value="3">Nivel 3</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label for="docOpTipoSelect" class="sr-only">Filtrar por tipo de ficha</label>
+                                            <select
+                                                id="docOpTipoSelect"
+                                                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-secondary/40 focus:border-primary"
+                                            >
+                                                <option value="all">Todas las fichas</option>
+                                                <option value="proceso">Con F. de Proceso</option>
+                                                <option value="procedimiento">Con F. de Procedimiento</option>
+                                                <option value="ambas">Con ambas fichas</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Tabla agrupada -->
+                                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                                    <div class="overflow-x-auto">
+                                        <table class="w-full text-left border-collapse min-w-[760px]">
+                                            <thead>
+                                                <tr class="bg-slate-50 text-slate-500 text-[11px] font-black uppercase tracking-wider border-b border-slate-200">
+                                                    <th class="py-3.5 px-4 whitespace-nowrap">Código / Nivel</th>
+                                                    <th class="py-3.5 px-4">Denominación del Proceso</th>
+                                                    <th class="py-3.5 px-4 text-right whitespace-nowrap">Fichas Disponibles</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="docOpTablaBody" class="divide-y divide-slate-100 text-sm text-slate-600">
+                                                <tr>
+                                                    <td colspan="3" class="py-10 px-4 text-center text-sm text-slate-400 italic">
+                                                        Cargando Fichas de Procesos y Procedimientos...
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div id="docOpPaginacion" class="px-5 py-3.5 bg-slate-50/70 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3"></div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1155,8 +1272,135 @@
         </div>
     </div>
 
+    <!-- MODAL ARQUITECTURA DE PROCESOS -->
+    <div id="arquitecturaProcesoModal" role="dialog" aria-modal="true" aria-labelledby="arqModalTitle" class="fixed inset-0 z-[100] hidden bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 opacity-0 transition-opacity duration-200">
+        <div class="bg-white w-full max-w-4xl rounded-3xl shadow-2xl overflow-hidden transform scale-95 transition-transform duration-200 flex flex-col max-h-[92vh]">
+            <!-- Header -->
+            <div class="px-6 py-4 bg-primary text-white flex justify-between items-start gap-4 shrink-0">
+                <div class="min-w-0">
+                    <span id="arqModalBadge" class="text-[10px] font-bold text-emerald-100 uppercase tracking-widest bg-white/15 px-2.5 py-1 rounded-full mb-1.5 inline-block">Documento Oficial</span>
+                    <h3 id="arqModalTitle" class="text-base sm:text-lg font-bold leading-snug">Título del Documento</h3>
+                    <p id="arqModalSubtitle" class="text-xs text-emerald-100/85 mt-0.5 truncate"></p>
+                </div>
+                <button type="button" onclick="closeArquitecturaProcesoModal()" aria-label="Cerrar ventana" class="text-white/80 hover:text-white transition-colors bg-white/10 hover:bg-white/20 p-2 rounded-full shrink-0">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Body -->
+            <div class="p-5 sm:p-6 overflow-y-auto flex-1 bg-slate-50 space-y-5">
+                <div class="bg-white p-4 rounded-2xl border border-slate-200">
+                    <div id="arqModalMetaGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                </div>
+
+                <!-- Visor PDF embebido -->
+                <div class="bg-slate-900 rounded-2xl overflow-hidden border border-slate-800 relative h-[460px] sm:h-[540px]">
+                    <div id="arqModalPdfLoading" class="absolute inset-0 z-10 flex flex-col items-center justify-center bg-slate-900 text-slate-300">
+                        <div class="w-9 h-9 rounded-full border-4 border-slate-700 border-t-secondary animate-spin mb-2.5"></div>
+                        <p class="text-xs font-medium">Cargando vista previa del documento PDF...</p>
+                    </div>
+                    <iframe
+                        id="arqModalIframe"
+                        src=""
+                        title="Vista previa del documento de Arquitectura de Procesos"
+                        class="w-full h-full relative z-20 border-0 bg-white"
+                        allowfullscreen
+                    ></iframe>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="px-6 py-3.5 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
+                <button type="button" onclick="closeArquitecturaProcesoModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors">
+                    Cerrar
+                </button>
+                <a
+                    id="arqModalExternalLink"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary hover:bg-secondary text-white text-xs font-bold transition-colors shadow-sm"
+                >
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                    <span>Abrir PDF en Google Drive</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL FICHAS DE PROCESOS Y PROCEDIMIENTOS (4.2) -->
+    <div id="documentoOperativoModal" role="dialog" aria-modal="true" aria-labelledby="docOpModalTitle" class="fixed inset-0 z-[100] hidden bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 opacity-0 transition-opacity duration-200">
+        <div class="bg-white w-full max-w-5xl rounded-3xl shadow-2xl overflow-hidden transform scale-95 transition-transform duration-200 flex flex-col max-h-[92vh]">
+            <!-- Header -->
+            <div class="px-6 py-4 bg-primary text-white flex justify-between items-start gap-4 shrink-0">
+                <div class="min-w-0 space-y-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="docOpModalBadge" class="text-[10px] font-bold text-emerald-100 uppercase tracking-widest bg-white/15 px-2.5 py-1 rounded-full">Ficha</span>
+                        <span id="docOpModalCode" class="text-[11px] font-mono font-bold text-amber-200">E.01.01.01</span>
+                    </div>
+                    <h3 id="docOpModalTitle" class="text-base sm:text-lg font-bold leading-snug">Denominación del Proceso</h3>
+                    <div id="docOpModalSwitcher" class="hidden flex flex-wrap gap-1.5 pt-1"></div>
+                </div>
+                <button type="button" onclick="closeDocumentoOperativoModal()" aria-label="Cerrar ventana" class="text-white/80 hover:text-white transition-colors bg-white/10 hover:bg-white/20 p-2 rounded-full shrink-0">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Body -->
+            <div class="p-5 sm:p-6 overflow-y-auto flex-1 bg-slate-50 space-y-4">
+                <div id="docOpModalMeta" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+                <!-- Visor solo lectura embebido -->
+                <div class="bg-slate-900 rounded-2xl overflow-hidden border border-slate-800 relative h-[480px] sm:h-[560px]">
+                    <div id="docOpModalPdfLoading" class="absolute inset-0 z-10 flex flex-col items-center justify-center bg-slate-900 text-slate-300">
+                        <div class="w-9 h-9 rounded-full border-4 border-slate-700 border-t-secondary animate-spin mb-2.5"></div>
+                        <p class="text-xs font-medium">Cargando vista previa en solo lectura...</p>
+                    </div>
+                    <iframe
+                        id="docOpModalIframe"
+                        src=""
+                        title="Vista previa de Ficha de Proceso o Procedimiento"
+                        class="w-full h-full relative z-20 border-0 bg-white"
+                        allowfullscreen
+                    ></iframe>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="px-6 py-3.5 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
+                <button type="button" onclick="closeDocumentoOperativoModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors">
+                    Cerrar
+                </button>
+                <div class="flex flex-wrap items-center gap-2">
+                    <a
+                        id="docOpModalPdfBtn"
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-50 border border-amber-300 hover:bg-amber-500 hover:text-white text-amber-900 text-xs font-bold transition-colors"
+                    >
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>Descargar PDF</span>
+                    </a>
+                    <a
+                        id="docOpModalOpenBtn"
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary hover:bg-secondary text-white text-xs font-bold transition-colors shadow-sm"
+                    >
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                        <span>Abrir documento</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="js/microcurso-modal.js"></script>
     <script src="js/evaluaciones-innovacion.js"></script>
     <script src="js/portafolio-innovacion.js"></script>
+    <script src="js/arquitectura-procesos.js"></script>
+    <script src="js/documentos-operativos.js"></script>
 </body>
 </html>

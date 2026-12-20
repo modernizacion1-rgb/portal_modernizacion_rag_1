@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "seccion": "4.1 Arquitectura de Procesos",
+    "norma_marco": "Norma Técnica N° 002-2025-PCM/SGP",
+    "resolucion_vigente": "RDE-000050-2026-DE",
+    "actualizado": "2026-12-20"
+  },
+  "documentos_principales": [
+    {
+      "id": "arq-01",
+      "orden": "01",
+      "tipo_etiqueta": "Acto Resolutivo",
+      "tipo_estilo": "amber",
+      "icono": "file-badge",
+      "nombre": "RDE-000050-2026-DE",
+      "subtitulo": "Resolución de Aprobación del Mapa de Procesos Institucional",
+      "archivo_pdf": "2. RDE-000050-2026-DE APRUEBA MAPA DE PROCESOS.pdf",
+      "fecha": "2026",
+      "descripcion": "Resolución Directoral Ejecutiva que aprueba formalmente el Mapa de Procesos Institucional de AGROIDEAS en el marco de la NT N° 002-2025-PCM/SGP.",
+      "norma_referencia": "NT N° 002-2025-PCM/SGP",
+      "pdf_url": "https://drive.google.com/file/d/1GsvGgBacKME008ukOrWbrJRdQNEIApc_/view?usp=sharing",
+      "preview_url": "https://drive.google.com/file/d/1GsvGgBacKME008ukOrWbrJRdQNEIApc_/preview"
+    },
+    {
+      "id": "arq-02",
+      "orden": "02",
+      "tipo_etiqueta": "Instrumento Aprobado",
+      "tipo_estilo": "emerald",
+      "icono": "map",
+      "nombre": "Mapa de Proceso Nivel 0",
+      "subtitulo": "Mapa de Procesos Institucional — Versión Firmada",
+      "archivo_pdf": "1. Mapa de Proceso Nivel 0 14_01_2026 FirmaFF.pdf",
+      "fecha": "14/01/2026",
+      "descripcion": "Representación gráfica integral de la cadena de valor de AGROIDEAS, clasificando los procesos estratégicos, misionales y de soporte aprobados.",
+      "norma_referencia": "RDE-000050-2026-DE · NT N° 002-2025-PCM/SGP",
+      "pdf_url": "https://drive.google.com/file/d/16vXpoCADLIPd52T82zkjsr3VWj31fBpP/view?usp=sharing",
+      "preview_url": "https://drive.google.com/file/d/16vXpoCADLIPd52T82zkjsr3VWj31fBpP/preview"
+    }
+  ],
+  "fichas_procesos": []
+}

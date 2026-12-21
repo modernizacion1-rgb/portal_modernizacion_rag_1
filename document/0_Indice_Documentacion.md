@@ -40,6 +40,10 @@ Este conjunto de documentos está redactado tanto para **profesionales de Tecnol
    - **Enfoque:** Instructivo teórico-práctico dirigido al personal de AGROIDEAS para formular consultas precisas en el Asistente Virtual SAMGP (`chatbot.html`, `v2026.9`).  
    - **Contenido clave:** Mapa de los 10 módulos habilitados vs. *Out-of-Scope*, morfología de 4 bloques, sintaxis y siglas reconocidas por el motor con *stemming*, uso de Modo Local vs. Modo Gemini en Vivo, anti-patrones (`❌ vs ✅`) y banco de ejemplos listos para usar por perfil (Unidades Regionales, UPP y TIC).
 
+9. **[`9_Formulario_Contacto_Google_Apps_Script.md`](./9_Formulario_Contacto_Google_Apps_Script.md)**  
+   - **Enfoque:** Documentación técnica, código fuente completo y manual operativo del formulario de contacto ([`contacto.html`](../contacto.html)) conectado a **Google Apps Script + Google Sheets + Gmail** bajo arquitectura *Backend-Less* (S/. 0.00).  
+   - **Contenido clave:** Decisión arquitectónica frente a servicios externos (Ley N° 29733), diagrama de secuencia Mermaid, explicación y código completo de las 3 capas (`contacto.html`, `js/contacto-form.js` y `tools/google_apps_script_contacto.gs`), por qué se usa `text/plain;charset=utf-8` para evitar preflight CORS, guía de despliegue/actualización conservando la misma URL `/exec`, ubicación de la pestaña `Mensajes_Contacto`, cuotas diarias y solución de incidencias.
+
 ---
 
 ## 🧠 Guía Rápida para Agentes de Inteligencia Artificial (AI Agents)

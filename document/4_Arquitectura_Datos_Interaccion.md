@@ -138,29 +138,31 @@ sequenceDiagram
 El Asistente IA (clase `SAMGPChatbotEngine`, instancia global `window.SAMGPChatbot`) opera bajo una arquitectura de **Revelación Progresiva de Skills Normativas en 2 etapas** (`v2026.9`), inspirada en el principio de *progressive disclosure* para ahorrar `LocalStorage` y reducir los tokens enviados a Gemini:
 
 1. **Etapa 1 — Enrutador Ligero (`data/skills/index_router.json` + `data/chatbot_knowledge.json`):** Al iniciar, el navegador carga únicamente el índice maestro de enrutamiento (**10 módulos/skills**) y los **34 nodos ejecutivos curados**.
-2. **Etapa 2 — Carga Bajo Demanda (*Lazy-Fetch* de `data/skills/skill_00..09_*.json`):** Ante cada consulta, el motor puntúa el enrutador, descarga y cachea en memoria únicamente las Skills relevantes (**90 PDFs únicos indexados / 1 duplicado SHA-256 omitido / 2,246 nodos progresivos sin truncamiento de páginas + reglas de decisión + glosario**) y realiza scoring semántico con stemming en español (separando tokens de citación normativa con tope `+6.0` de la intención semántica, priorizando `quick_prompt` y `question_patterns`, normalización Unicode NFD, acrónimos clave `ia`, `nt`, `ds`, `rm`, `op`, `oa`, `ua`, aislamiento de cohorte **EEMRI 2023 vs. EEMRI 2024** y guardrail out-of-scope con score `< 2.5`). En modo Gemini en vivo (`gemini-flash-latest`, temperatura 0.2, máx. 1024 tokens), inyecta únicamente las reglas de decisión, el glosario relevante y el Top-4 de nodos de las Skills activadas, con enlace directo a la página exacta del PDF (`#page=N`).
+2. **Etapa 2 — Carga Bajo Demanda (*Lazy-Fetch* de `data/skills/skill_00..09_*.json`):** Ante cada consulta, el motor puntúa el enrutador, descarga y cachea en memoria únicamente las Skills relevantes (**90 PDFs únicos indexados / 1 duplicado SHA-256 omitido / 2,246 nodos progresivos sin truncamiento de páginas + reglas de decisión + glosario**) y realiza scoring semántico con stemming en español (separando tokens de citación normativa con tope `+6.0` de la intención semántica, priorizando `quick_prompt` y `question_patterns`, normalización Unicode NFD, acrónimos clave `ia`, `nt`, `ds`, `rm`, `op`, `oa`, `ua`, aislamiento de cohorte **EEMRI 2023 vs. EEMRI 2024** y guardrail out-of-scope con score `< 2.5`).
+3. **Contrato Estructurado en 4 Bloques y Calibración Epistémica (`aiMsg.structured`):** Inspirado en los patrones conversacionales de RofBot IA (SGP-PCM), cada respuesta se entrega como `{ status: 'success' | 'no_data' | 'error', epistemicHeader, key_point, main_response, practical_tip, canEscalate, originalQuery, usedLiveLLM, fallbackTriggered, continuedContextLabel }`, manteniendo `aiMsg.text` para retrocompatibilidad con historiales previos en `LocalStorage`. En modo local, `key_point` y `practical_tip` se ensamblan dinámicamente desde `decision_rules`, `glossary` y `CATEGORY_PRACTICAL_TIPS` (sin alterar los 2,246 nodos JSON). En modo Gemini en vivo (`gemini-3.5-flash-lite` con fallback automático a `gemini-flash-latest`, y `aiplatform.googleapis.com` si la clave `AQ.` pertenece a Vertex AI Express; temperatura 0.2, máx. 1200 tokens, `AbortController` 25 s), se envía `systemInstruction`, **ventana deslizante multi-turno *stateless*** (`MAX_HISTORY_TURNS = 10` con roles `user`/`model`) y `responseMimeType: 'application/json'` con parseo defensivo y sanitización **DOMPurify** en `chatbot.html`. En modo local, `lastTurnContext` permite resolver repreguntas cortas o anafóricas manteniendo el tema/norma previa.
+4. **Escalamiento Humano e Integración con `js/contacto-form.js`:** Cuando `status === 'no_data'` (ausencia de regla explícita o referencia parcial `extracted` con score `< 6.0`), la burbuja habilita un disclaimer legal (DS N° 115-2025-PCM) y el enlace **"Derivar consulta a la UPP"** (`contacto.html?origen=chatbot&asunto=consulta&consulta=...` en nueva pestaña). En `contacto.html`, `contactoPrefillFromUrl()` prellena `#asunto` y `#mensaje`, muestra un banner informativo y limpia la URL con `history.replaceState`.
 
 ```mermaid
 graph TD
-    A[Entrada del Usuario / Input Texto o Voz] --> B[Etapa 1: Enrutador data/skills/index_router.json]
+    A[Entrada del Usuario <= 1000 chars / Voz] --> B[Contexto Continuo lastTurnContext + Enrutador index_router.json]
     B --> C[Lazy-Fetch de Skills Candidatas skill_00..09_*.json]
-    C --> D[Etapa 2: Scoring NFD + Acrónimos + Cohorte EEMRI + Glosario]
+    C --> D[Scoring NFD + Acrónimos + Cohorte EEMRI + Glosario]
     D --> E{¿Score >= 2.5 o Glosario >= 8.0?}
-    E -- "Sí" --> F[Nodo Curado/Extraído + Cita PDF #page=N]
-    E -- "No (Out of Scope)" --> G[Guardrail de Alcance (10 Módulos SAMGP 2026)]
-    F --> H[Renderizado de Burbuja HTML + Botón Ver PDF (Pág. N)]
+    E -- "Sí" --> F[Ensamblado 4 Bloques: success / no_data parcial + PDF #page=N]
+    E -- "No (Out of Scope)" --> G[no_data: Guardrail 10 Módulos + Escalamiento UPP]
+    F --> H[Sanitización DOMPurify + Auto-truncado >1150 chars + Botón Copiar]
     G --> H
     H --> I[Persistencia en LocalStorage (samgp_chat_history)]
-    F -. "Conector Gemini activo (useLiveLLM)" .-> J[POST gemini-flash-latest con Reglas + Glosario + Top-4 Nodos]
+    F -. "Conector Gemini activo (useLiveLLM)" .-> J[POST gemini-3.5-flash-lite (fallback flash-latest): systemInstruction + 10 turnos + JSON]
     J --> H
-    J -. "Fallo de red o API (banner ámbar)" .-> F
+    J -. "Fallo / Timeout 25s (banner ámbar)" .-> F
 ```
 
 - **Indexación/Caché Local:** `samgp_knowledge_base` (corpus ejecutivo ligero v2026.9), `samgp_skills_router_v2026_9` (enrutador maestro), `samgp_chat_history` y `samgp_chatbot_settings` (`useLiveLLM`, `geminiApiKey`, `activeCategory`). Las 10 Skills completas se cachean en memoria (`Map`) bajo demanda.
 - **Compilador Local (Solo Desarrollo, excluido en `.gitignore`):** `tools/build_samgp_skills.py` procesa los **91 PDFs en disco** de `MARCO NORMATIVO SAMGP 2026/` (**90 únicos por SHA-256**, 1 duplicado `LEY N°27658.pdf`, 9 escaneados con metadatos catalográficos) e incluye el **Módulo 9: Inteligencia Artificial** (Ley N° 31814, DS N° 115-2025-PCM, ENIA 2026-2030, ISO/IEC 42001 y Guías Metodológicas IA).
-- **Guardrail Fuera de Alcance:** Delimita formalmente el ámbito a los **10 módulos SAMGP 2026**.
-- **Reconocimiento de Voz:** Implementado en `chatbot.html` sobre el botón `#btn-voice`, usando `window.SpeechRecognition || window.webkitSpeechRecognition`.
-- **Exportación:** `exportChatAsText()` genera un informe TXT con encabezado institucional UPP.
+- **Guardrail Fuera de Alcance y Derivación:** Delimita formalmente el ámbito a los **10 módulos SAMGP 2026** y ofrece derivación prellenada al formulario institucional (`contacto.html`).
+- **Consultas Frecuentes y Copia Formateada:** `getCuratedFaqs()` alimenta el modal buscable `#faq-modal` con preguntas curadas de las 10 Skills (acción *"Consultar en chat"*); `formatMessageForClipboard(msg)` genera texto plano estructurado por burbuja (`🎯 PUNTO CLAVE`, desarrollo, `💡 CONSEJO PRÁCTICO` y fuentes con página).
+- **Reconocimiento de Voz y Exportación:** Dictado implementado en `chatbot.html` (`#btn-voice`, `SpeechRecognition`); `exportChatAsText()` genera un informe `.TXT` con encabezado UPP incluyendo Punto Clave, Consejo Práctico y citas `#page=N`.
 
 ---
 

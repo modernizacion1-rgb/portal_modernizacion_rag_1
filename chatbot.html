@@ -12,13 +12,21 @@
             theme: {
                 extend: {
                     colors: {
-                        'pcm-red': '#dc2626',
-                        'agro-blue': '#1e3a8a',
+                        primary: '#1A5336',
+                        secondary: '#53A548',
+                        accent: '#F1C40F',
+                        bglight: '#F4F6F5',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
                     }
                 }
             }
         }
     </script>
+    <!-- DOMPurify (XSS Sanitization for LLM/HTML output) -->
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js"></script>
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- AOS Animations -->
@@ -45,11 +53,11 @@
                 class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 relative z-10">
                 <div class="flex items-center space-x-3">
                     <div
-                        class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-blue-600 to-red-600 flex items-center justify-center shadow-md">
-                        <i data-lucide="bot" class="w-6 h-6 text-white animate-pulse"></i>
+                        class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-primary to-secondary flex items-center justify-center shadow-md shrink-0">
+                        <i data-lucide="bot" class="w-6 h-6 text-white"></i>
                     </div>
                     <div>
-                        <h1 class="text-lg sm:text-xl font-black tracking-tight leading-none flex items-center gap-2">
+                        <h1 class="text-lg sm:text-xl font-black tracking-tight leading-none flex flex-wrap items-center gap-2 font-heading">
                             Asistente IA - SAMGP al 2030
                             <span
                                 class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
@@ -57,27 +65,33 @@
                                 Skills Progresivas Activas
                             </span>
                         </h1>
-                        <p class="text-xs text-slate-400 mt-1">Especialista normativo en la Ley N° 27658, PNMGP al 2030,
+                        <p class="text-xs text-slate-300 mt-1">Especialista normativo en la Ley N° 27658, PNMGP al 2030,
                             Normas Técnicas 2025, Instructivos y Ley N° 31814 (IA / ENIA 2026-2030)</p>
                     </div>
                 </div>
 
-                <div class="flex items-center space-x-2 w-full sm:w-auto justify-end">
-                    <button id="btn-open-settings"
-                        class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition-all border border-white/15 shadow-sm"
-                        title="Configurar IA en vivo o LocalStorage">
-                        <i data-lucide="settings" class="w-4 h-4 text-blue-300"></i>
+                <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
+                    <button id="btn-open-faqs" type="button"
+                        class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition-all border border-white/15 shadow-sm whitespace-nowrap"
+                        title="Explorar y buscar preguntas frecuentes normativas">
+                        <i data-lucide="book-open-text" class="w-4 h-4 text-accent"></i>
+                        <span>Consultas Frecuentes</span>
+                    </button>
+                    <button id="btn-open-settings" type="button"
+                        class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition-all border border-white/15 shadow-sm whitespace-nowrap"
+                        title="Configurar IA en vivo o Skills locales">
+                        <i data-lucide="settings" class="w-4 h-4 text-emerald-300"></i>
                         <span>Ajustes IA</span>
                     </button>
-                    <button id="btn-export-chat"
-                        class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition-all border border-white/15 shadow-sm"
+                    <button id="btn-export-chat" type="button"
+                        class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition-all border border-white/15 shadow-sm whitespace-nowrap"
                         title="Exportar para informe técnico">
                         <i data-lucide="download" class="w-4 h-4 text-emerald-300"></i>
                         <span>Exportar</span>
                     </button>
-                    <button id="btn-clear-chat"
-                        class="px-3.5 py-2 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/30 text-xs font-semibold flex items-center gap-1.5 transition-all shadow-sm"
-                        title="Limpiar conversaciones anteriores">
+                    <button id="btn-clear-chat" type="button"
+                        class="px-3.5 py-2 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-200 border border-red-400/30 text-xs font-semibold flex items-center gap-1.5 transition-all shadow-sm whitespace-nowrap"
+                        title="Limpiar historial y reiniciar contexto">
                         <i data-lucide="trash-2" class="w-4 h-4"></i>
                         <span class="hidden md:inline">Limpiar Historial</span>
                     </button>
@@ -91,13 +105,20 @@
             <!-- COLUMNA IZQUIERDA: Filtros y Categorías Normativas -->
             <aside
                 class="w-full lg:w-72 bg-white rounded-3xl border border-slate-200 shadow-xl flex flex-col overflow-hidden shrink-0">
-                <div class="p-4 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
-                    <span class="text-xs font-black uppercase text-slate-500 tracking-wider flex items-center gap-1.5">
-                        <i data-lucide="filter" class="w-4 h-4 text-primary"></i>
-                        Áreas Normativas
-                    </span>
-                    <span class="text-[11px] bg-blue-100 text-blue-800 font-bold px-2 py-0.5 rounded-full"
-                        id="modules-count">10 Módulos</span>
+                <div class="p-4 bg-slate-50 border-b border-slate-100 space-y-3">
+                    <button id="btn-new-chat" type="button"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-primary hover:bg-secondary text-white text-xs font-bold flex items-center justify-center gap-2 transition-all shadow-sm whitespace-nowrap">
+                        <i data-lucide="message-square-plus" class="w-4 h-4"></i>
+                        <span>Nueva consulta</span>
+                    </button>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-black uppercase text-slate-500 tracking-wider flex items-center gap-1.5">
+                            <i data-lucide="filter" class="w-4 h-4 text-primary"></i>
+                            Áreas Normativas
+                        </span>
+                        <span class="text-[11px] bg-emerald-100 text-primary font-bold px-2 py-0.5 rounded-full"
+                            id="modules-count">10 Módulos</span>
+                    </div>
                 </div>
 
                 <div class="p-2 overflow-y-auto flex-grow custom-scrollbar space-y-1" id="category-filter-list">
@@ -277,29 +298,32 @@
                 <div class="p-4 bg-white border-t border-slate-200 shrink-0">
                     <form id="chat-form" class="flex items-end gap-3 relative">
                         <div class="flex-grow relative">
-                            <textarea id="chat-input" rows="1"
+                            <textarea id="chat-input" rows="1" maxlength="1000"
                                 placeholder="Escribe tu consulta sobre modernización, procesos, calidad o leyes (Ej. ¿Qué es el valor público?)..."
-                                class="w-full bg-slate-50 border border-slate-300 rounded-2xl px-4 py-3.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all pr-12 resize-none max-h-32"></textarea>
+                                class="w-full bg-slate-50 border border-slate-300 rounded-2xl px-4 py-3.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-secondary/50 focus:border-primary transition-all pr-12 resize-none max-h-32 disabled:opacity-60 disabled:cursor-not-allowed"></textarea>
 
                             <!-- Botón de Reconocimiento de Voz -->
                             <button type="button" id="btn-voice"
-                                class="absolute right-3 bottom-3 text-slate-400 hover:text-primary p-1 rounded-lg hover:bg-blue-50 transition-colors"
+                                class="absolute right-3 bottom-3 text-slate-400 hover:text-primary p-1 rounded-lg hover:bg-emerald-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                                 title="Dictar consulta por voz">
                                 <i data-lucide="mic" class="w-5 h-5"></i>
                             </button>
                         </div>
 
                         <button type="submit" id="btn-send"
-                            class="bg-blue-700 hover:bg-blue-800 text-white p-3.5 rounded-2xl shadow-lg shadow-blue-600/30 transition-all flex items-center justify-center shrink-0 group">
+                            class="bg-primary hover:bg-secondary text-white p-3.5 rounded-2xl shadow-lg shadow-emerald-900/20 transition-all flex items-center justify-center shrink-0 group disabled:opacity-50 disabled:cursor-not-allowed"
+                            title="Enviar consulta">
                             <i data-lucide="send"
                                 class="w-5 h-5 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
                         </button>
                     </form>
-                    <p class="text-[10px] text-center text-slate-400 mt-2">
-                        💡 Respuestas basadas estrictamente en los <strong>10 módulos SAMGP 2026</strong> (Ley N° 27658,
-                        DS N° 103-2022-PCM, Normas Técnicas 2025, Instructivos y Ley N° 31814 / ENIA 2026-2030).
-                        Arquitectura progresiva en navegador.
-                    </p>
+                    <div class="mt-2 flex items-center justify-between gap-3">
+                        <p class="text-[10px] text-slate-400 leading-snug">
+                            Respuestas referenciales basadas en los <strong>10 módulos SAMGP 2026</strong>. Verifica siempre el PDF oficial citado.
+                        </p>
+                        <span id="char-counter" aria-live="polite"
+                            class="text-[11px] font-semibold text-slate-400 shrink-0 tabular-nums">0/1000</span>
+                    </div>
                 </div>
 
             </section>
@@ -355,17 +379,17 @@
                     <label for="gemini-api-key" class="block text-xs font-bold uppercase tracking-wider text-slate-700">
                         Google Gemini API Key (Opcional)
                     </label>
-                    <input type="password" id="gemini-api-key" placeholder="AIzaSy..."
-                        class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600 font-mono">
+                    <input type="password" id="gemini-api-key" placeholder="AIzaSy... o AQ.... (Google Gemini API Key)"
+                        class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-secondary/50 focus:border-primary font-mono">
                     <p class="text-[11px] text-slate-500">
                         Tu clave se almacena exclusivamente en la memoria local del navegador (`LocalStorage`) y nunca
                         se comparte.
                     </p>
                 </div>
 
-                <div class="p-3.5 bg-blue-50/70 rounded-2xl border border-blue-100 flex gap-3 items-start">
+                <div class="p-3.5 bg-emerald-50/70 rounded-2xl border border-emerald-200 flex gap-3 items-start">
                     <i data-lucide="info" class="w-5 h-5 text-primary shrink-0 mt-0.5"></i>
-                    <p class="text-xs text-blue-900 leading-relaxed">
+                    <p class="text-xs text-emerald-900 leading-relaxed">
                         <strong>Modo Prototipo Recomendado:</strong> El motor local de Skills Progresivas ya indexa los
                         10 módulos normativos SAMGP 2026 (incluyendo Inteligencia Artificial) listos para usar sin clave
                         API.
@@ -379,7 +403,7 @@
                     Cancelar
                 </button>
                 <button type="button" id="btn-save-settings"
-                    class="px-6 py-2.5 rounded-xl font-bold text-sm bg-blue-700 hover:bg-blue-800 text-white shadow-lg shadow-blue-600/30 transition-all">
+                    class="px-6 py-2.5 rounded-xl font-bold text-sm bg-primary hover:bg-secondary text-white shadow-lg shadow-emerald-900/20 transition-all">
                     Guardar Cambios
                 </button>
             </div>
@@ -430,11 +454,59 @@
         </div>
     </div>
 
+    <!-- ==========================================================================
+         MODAL DE CONSULTAS FRECUENTES (BUSCABLE DESDE LAS 10 SKILLS)
+         ========================================================================== -->
+    <div id="faq-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-overlay"
+        role="dialog" aria-modal="true" aria-labelledby="faq-modal-title">
+        <div
+            class="bg-white rounded-3xl max-w-4xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="p-6 border-b border-slate-100 flex justify-between items-center gap-4 shrink-0 bg-slate-50">
+                <div class="flex items-center gap-3">
+                    <div class="p-2.5 bg-emerald-50 text-primary rounded-2xl border border-emerald-200">
+                        <i data-lucide="book-open-text" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 id="faq-modal-title" class="text-lg font-black text-slate-900 flex items-center gap-2 font-heading">
+                            Consultas Frecuentes SAMGP
+                            <span id="faq-count-badge"
+                                class="text-[11px] bg-emerald-100 text-primary font-bold px-2.5 py-0.5 rounded-full">0</span>
+                        </h3>
+                        <p class="text-xs text-slate-500">Explora las preguntas curadas de los 10 módulos normativos y consúltalas al instante</p>
+                    </div>
+                </div>
+                <button type="button"
+                    class="btn-close-faq text-slate-400 hover:text-slate-600 p-1.5 rounded-xl hover:bg-slate-200/70 transition-colors"
+                    aria-label="Cerrar consultas frecuentes">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-4 border-b border-slate-100 shrink-0 bg-white">
+                <div class="relative">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="faq-search-input"
+                        placeholder="Buscar por norma, concepto o palabra clave (Ej. ROF, Ley 31814, valor público, procesos)..."
+                        class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-secondary/50 focus:border-primary">
+                </div>
+            </div>
+
+            <div id="faq-grid" class="p-6 overflow-y-auto custom-scrollbar grid grid-cols-1 md:grid-cols-2 gap-4 flex-grow bg-slate-50/40">
+                <!-- Tarjetas de FAQ inyectadas dinámicamente -->
+            </div>
+        </div>
+    </div>
+
     <!-- Scripts de Inyección de Componentes y Motor -->
     <script src="js/components.js"></script>
     <script src="js/chatbot-engine.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", async () => {
+            const TRUNCATION_CHAR_LIMIT = 1150;
+            const MAX_QUERY_CHARS = 1000;
+            let isProcessing = false;
+            let cachedFaqs = [];
+
             // Inicializar íconos
             lucide.createIcons();
 
@@ -442,6 +514,9 @@
             const chatMessages = document.getElementById('chat-messages');
             const chatForm = document.getElementById('chat-form');
             const chatInput = document.getElementById('chat-input');
+            const btnSend = document.getElementById('btn-send');
+            const btnVoice = document.getElementById('btn-voice');
+            const charCounter = document.getElementById('char-counter');
             const typingIndicator = document.getElementById('typing-indicator');
             const quickPromptsContainer = document.getElementById('quick-prompts-container');
             const categoryFilterList = document.getElementById('category-filter-list');
@@ -449,12 +524,129 @@
             // Modales
             const settingsModal = document.getElementById('settings-modal');
             const exportModal = document.getElementById('export-modal');
+            const faqModal = document.getElementById('faq-modal');
+            const faqSearchInput = document.getElementById('faq-search-input');
+            const faqGrid = document.getElementById('faq-grid');
+            const faqCountBadge = document.getElementById('faq-count-badge');
+
             const btnOpenSettings = document.getElementById('btn-open-settings');
+            const btnOpenFaqs = document.getElementById('btn-open-faqs');
             const btnSaveSettings = document.getElementById('btn-save-settings');
             const btnClearChat = document.getElementById('btn-clear-chat');
+            const btnNewChat = document.getElementById('btn-new-chat');
             const btnExportChat = document.getElementById('btn-export-chat');
             const toggleLiveLLM = document.getElementById('toggle-live-llm');
             const inputApiKey = document.getElementById('gemini-api-key');
+
+            // Helpers de seguridad y formato
+            function escapeHtml(str) {
+                return String(str == null ? '' : str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function sanitizeBotHtml(html) {
+                const raw = String(html || '');
+                if (window.DOMPurify && typeof window.DOMPurify.sanitize === 'function') {
+                    return window.DOMPurify.sanitize(raw, {
+                        ALLOWED_TAGS: ['p', 'strong', 'b', 'em', 'i', 'ul', 'ol', 'li', 'br', 'a', 'table', 'thead', 'tbody', 'tr', 'th', 'td', 'code', 'span', 'div', 'h4', 'h5'],
+                        ALLOWED_ATTR: ['href', 'target', 'rel', 'class']
+                    });
+                }
+                return `<p>${escapeHtml(raw.replace(/<[^>]*>?/gm, ' '))}</p>`;
+            }
+
+            function getPlainTextLength(html) {
+                return window.SAMGPChatbot.stripHtml(html || '').length;
+            }
+
+            function updateCharCounter() {
+                const len = chatInput.value.length;
+                charCounter.textContent = `${len}/${MAX_QUERY_CHARS}`;
+                if (len >= MAX_QUERY_CHARS) {
+                    charCounter.className = 'text-[11px] font-bold text-red-600 shrink-0 tabular-nums';
+                } else if (len >= 900) {
+                    charCounter.className = 'text-[11px] font-bold text-amber-600 shrink-0 tabular-nums';
+                } else {
+                    charCounter.className = 'text-[11px] font-semibold text-slate-400 shrink-0 tabular-nums';
+                }
+            }
+
+            function setProcessingState(loading) {
+                isProcessing = Boolean(loading);
+                chatInput.disabled = isProcessing;
+                btnSend.disabled = isProcessing;
+                btnVoice.disabled = isProcessing;
+                document.querySelectorAll('.quick-prompt-chip').forEach(chip => {
+                    chip.disabled = isProcessing;
+                });
+                if (isProcessing) {
+                    typingIndicator.classList.remove('hidden');
+                } else {
+                    typingIndicator.classList.add('hidden');
+                }
+                scrollToBottom();
+            }
+
+            function buildEscalationUrl(originalQuery) {
+                const params = new URLSearchParams({
+                    origen: 'chatbot',
+                    asunto: 'consulta',
+                    consulta: String(originalQuery || '').slice(0, 2400)
+                });
+                return `contacto.html?${params.toString()}`;
+            }
+
+            async function copyBubbleResponse(msg, btnEl) {
+                const formatted = window.SAMGPChatbot.formatMessageForClipboard(msg);
+                let copied = false;
+                if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                    try {
+                        await navigator.clipboard.writeText(formatted);
+                        copied = true;
+                    } catch (_) {
+                        copied = false;
+                    }
+                }
+                if (!copied) {
+                    const tmp = document.createElement('textarea');
+                    tmp.value = formatted;
+                    tmp.style.position = 'fixed';
+                    tmp.style.opacity = '0';
+                    document.body.appendChild(tmp);
+                    tmp.select();
+                    try {
+                        copied = document.execCommand('copy');
+                    } finally {
+                        document.body.removeChild(tmp);
+                    }
+                }
+                if (copied && btnEl) {
+                    const originalHtml = btnEl.innerHTML;
+                    btnEl.classList.add('copied');
+                    btnEl.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5"></i><span>Copiado</span>`;
+                    lucide.createIcons({ root: btnEl });
+                    setTimeout(() => {
+                        btnEl.classList.remove('copied');
+                        btnEl.innerHTML = originalHtml;
+                        lucide.createIcons({ root: btnEl });
+                    }, 1800);
+                }
+            }
+
+            function retryLastMessage(originalQuery, errorWrapper) {
+                if (isProcessing || !originalQuery) return;
+                if (errorWrapper && errorWrapper.parentNode) errorWrapper.remove();
+                const hist = window.SAMGPChatbot.history;
+                if (hist.length > 0 && hist[hist.length - 1]?.structured?.status === 'error') {
+                    hist.pop();
+                    window.SAMGPChatbot.saveHistory();
+                }
+                submitQuery(originalQuery, { skipUserPreview: false });
+            }
 
             // 1. Inicializar Motor Chatbot
             await window.SAMGPChatbot.init();
@@ -462,6 +654,7 @@
             // Cargar estado inicial
             renderFullHistory();
             syncSettingsUI();
+            updateCharCounter();
 
             // 2. Renderizar Historial del Chat
             function renderFullHistory() {
@@ -470,54 +663,228 @@
                 scrollToBottom();
             }
 
+            function buildSourcesHtml(sources) {
+                if (!Array.isArray(sources) || sources.length === 0) return '';
+                let html = `<div class="mt-4 pt-3 border-t border-slate-200/70 space-y-2">
+                    <span class="text-[11px] font-black uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                        <i data-lucide="book-check" class="w-3.5 h-3.5 text-primary"></i> Sustento Normativo Oficial:
+                    </span>`;
+                sources.forEach(src => {
+                    const safeTitle = escapeHtml(src.title || 'Fuente oficial SAMGP');
+                    const safePdf = src.pdf_path ? escapeHtml(src.pdf_path) : '';
+                    const pageLabel = src.page ? `Ver PDF (Pág. ${escapeHtml(src.page)})` : 'Ver / Descargar PDF';
+                    html += `
+                        <div class="citation-badge flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                            <div>
+                                <span class="text-xs font-bold text-slate-900 block">${safeTitle}</span>
+                                <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider block mt-0.5">Repositorio SAMGP 2026</span>
+                            </div>
+                            ${safePdf ? `
+                                <a href="${safePdf}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-primary text-primary hover:text-white text-xs font-bold flex items-center gap-1.5 transition-all shrink-0 shadow-sm border border-emerald-200/80 whitespace-nowrap">
+                                    <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                                    <span>${pageLabel}</span>
+                                </a>` : ''}
+                        </div>`;
+                });
+                html += `</div>`;
+                return html;
+            }
+
             function appendMessageBubble(msg) {
                 const isUser = msg.sender === 'user';
+                const isWelcome = Boolean(msg.id && String(msg.id).startsWith('msg_welcome_'));
                 const wrapper = document.createElement('div');
                 wrapper.className = `flex gap-3 ${isUser ? 'justify-end' : 'justify-start'} animate-in fade-in slide-in-from-bottom-2 duration-300`;
 
-                // Avatar IA
-                const avatar = isUser ? '' : `
-                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-blue-700 to-red-600 flex items-center justify-center text-white shadow-md shrink-0 self-start mt-1">
+                if (isUser) {
+                    wrapper.innerHTML = `
+                        <div class="max-w-2xl w-full flex flex-col items-end">
+                            <div class="flex items-center gap-2 mb-1 justify-end">
+                                <span class="text-xs font-bold text-primary">Tú (Consulta)</span>
+                                <span class="text-[10px] text-slate-400">${escapeHtml(msg.timestamp || '')}</span>
+                            </div>
+                            <div class="p-4 sm:p-5 text-sm leading-relaxed chat-bubble-user font-medium whitespace-pre-wrap break-words max-w-full">${escapeHtml(msg.text || '')}</div>
+                        </div>`;
+                    chatMessages.appendChild(wrapper);
+                    return;
+                }
+
+                const avatar = `
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-white shadow-md shrink-0 self-start mt-1">
                         <i data-lucide="bot" class="w-5 h-5"></i>
                     </div>`;
 
-                // Citas / Fuentes normativas con botón de descarga PDF exacto
-                let sourcesHtml = '';
-                if (msg.sources && msg.sources.length > 0) {
-                    sourcesHtml = `<div class="mt-4 pt-3 border-t border-slate-200/60 space-y-2">
-                        <span class="text-[11px] font-black uppercase tracking-wider text-slate-500 block flex items-center gap-1">
-                            <i data-lucide="book-check" class="w-3.5 h-3.5 text-red-600"></i> Sustento Normativo Oficial:
-                        </span>`;
+                const copyBtnHtml = isWelcome ? '' : `
+                    <button type="button" class="btn-copy-bubble shrink-0" title="Copiar respuesta completa">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        <span>Copiar</span>
+                    </button>`;
 
-                    msg.sources.forEach(src => {
-                        sourcesHtml += `
-                            <div class="citation-badge flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-                                <div>
-                                    <span class="text-xs font-bold text-slate-900 block">${src.title}</span>
-                                    <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider block mt-0.5">Repositorio SAMGP 2026</span>
-                                </div>
-                                ${src.pdf_path ? `
-                                    <a href="${src.pdf_path}" target="_blank" class="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-primary text-blue-700 hover:text-white text-xs font-bold flex items-center gap-1.5 transition-all shrink-0 shadow-sm border border-blue-200/60">
-                                        <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
-                                        <span>${src.page ? `Ver PDF (Pág. ${src.page})` : 'Ver / Descargar PDF'}</span>
-                                    </a>` : ''}
-                            </div>`;
-                    });
-                    sourcesHtml += `</div>`;
+                const sourcesHtml = buildSourcesHtml(msg.sources);
+                let bodyContentHtml = '';
+
+                if (msg.structured) {
+                    const st = msg.structured;
+                    const statusClass = st.status === 'error'
+                        ? 'status-error'
+                        : st.status === 'no_data'
+                            ? 'status-no-data'
+                            : 'status-success';
+                    const statusIcon = st.status === 'error'
+                        ? 'alert-circle'
+                        : st.status === 'no_data'
+                            ? 'alert-triangle'
+                            : 'shield-check';
+
+                    const fallbackBanner = st.fallbackTriggered ? `
+                        <div class="mb-3 p-3 bg-amber-50 border-l-4 border-amber-500 rounded-r-xl text-amber-900 text-xs flex items-start gap-2.5 shadow-sm">
+                            <i data-lucide="wifi-off" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+                            <div>
+                                <strong class="block font-bold">Mecanismo de Resiliencia Activado (Fallback Local)</strong>
+                                No se pudo conectar con Google Gemini en vivo. El sistema respondió automáticamente desde las Skills locales sin interrupción.
+                            </div>
+                        </div>` : '';
+
+                    const contextPill = st.continuedContextLabel ? `
+                        <div class="mb-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-600">
+                            <i data-lucide="link-2" class="w-3 h-3 text-primary"></i>
+                            <span>Continuando tema: ${escapeHtml(st.continuedContextLabel)}</span>
+                        </div>` : '';
+
+                    const keyPointHtml = st.key_point ? `
+                        <div class="bot-key-point ${st.status === 'no_data' ? 'is-neutral' : ''}">
+                            <div class="text-[10px] font-black uppercase tracking-wider opacity-80 mb-1 flex items-center gap-1">
+                                <i data-lucide="target" class="w-3.5 h-3.5"></i> Punto Clave
+                            </div>
+                            <p class="text-sm font-semibold leading-snug">${escapeHtml(st.key_point)}</p>
+                        </div>` : '';
+
+                    const sanitizedMain = sanitizeBotHtml(st.main_response || msg.text || '');
+                    const shouldTruncate = getPlainTextLength(sanitizedMain) > TRUNCATION_CHAR_LIMIT;
+                    const mainBlockHtml = shouldTruncate
+                        ? `<div class="response-body-wrapper is-truncated">
+                               <div class="prose prose-sm max-w-none">${sanitizedMain}</div>
+                               <div class="response-fade-overlay"></div>
+                           </div>
+                           <button type="button" class="btn-toggle-truncate mt-2 inline-flex items-center gap-1 text-xs font-bold text-primary hover:text-secondary transition-colors">
+                               <span>Ver respuesta completa</span>
+                               <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                           </button>`
+                        : `<div class="prose prose-sm max-w-none">${sanitizedMain}</div>`;
+
+                    const practicalTipHtml = st.practical_tip ? `
+                        <div class="bot-practical-tip">
+                            <div class="text-[10px] font-black uppercase tracking-wider text-amber-800 mb-1 flex items-center gap-1">
+                                <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i> Consejo Práctico
+                            </div>
+                            <p class="text-xs leading-relaxed">${escapeHtml(st.practical_tip)}</p>
+                        </div>` : '';
+
+                    const liveBadge = st.usedLiveLLM ? `
+                        <div class="mt-3 pt-2 border-t border-slate-100 text-[11px] text-slate-500 italic flex items-center gap-1.5">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-secondary"></i>
+                            <span>Respuesta articulada con Google Gemini sobre grounding progresivo de Skills SAMGP.</span>
+                        </div>` : '';
+
+                    const escalationHtml = st.canEscalate ? `
+                        <div class="bot-escalation-box">
+                            <p class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                                <i data-lucide="user-round-search" class="w-4 h-4 text-amber-600 shrink-0"></i>
+                                ¿Esta información no fue suficiente? Puedes derivar tu consulta a un especialista de la UPP.
+                            </p>
+                            <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">
+                                Nota: Las respuestas del asistente son de orientación normativa referencial y no constituyen opinión técnica vinculante (DS N° 115-2025-PCM).
+                            </p>
+                            <a href="${escapeHtml(buildEscalationUrl(st.originalQuery))}" target="_blank" rel="noopener noreferrer"
+                                class="mt-2.5 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary hover:bg-secondary text-white text-xs font-bold transition-all shadow-sm whitespace-nowrap">
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                <span>Derivar consulta a la UPP</span>
+                            </a>
+                        </div>` : '';
+
+                    const retryHtml = st.status === 'error' ? `
+                        <div class="mt-3">
+                            <button type="button" class="btn-retry-query inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-all shadow-sm">
+                                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                                <span>Intentar de nuevo</span>
+                            </button>
+                        </div>` : '';
+
+                    bodyContentHtml = `
+                        ${fallbackBanner}
+                        ${contextPill}
+                        <div class="bot-epistemic-header ${statusClass}">
+                            <i data-lucide="${statusIcon}" class="w-4 h-4 shrink-0"></i>
+                            <span class="flex-grow">${escapeHtml(st.epistemicHeader || 'Información normativa oficial:')}</span>
+                            ${copyBtnHtml}
+                        </div>
+                        ${keyPointHtml}
+                        ${mainBlockHtml}
+                        ${practicalTipHtml}
+                        ${liveBadge}
+                        ${sourcesHtml}
+                        ${escalationHtml}
+                        ${retryHtml}`;
+                } else {
+                    const sanitizedLegacy = sanitizeBotHtml(msg.text || '');
+                    const shouldTruncateLegacy = !isWelcome && getPlainTextLength(sanitizedLegacy) > TRUNCATION_CHAR_LIMIT;
+                    const legacyMain = shouldTruncateLegacy
+                        ? `<div class="response-body-wrapper is-truncated">
+                               <div class="prose prose-sm max-w-none">${sanitizedLegacy}</div>
+                               <div class="response-fade-overlay"></div>
+                           </div>
+                           <button type="button" class="btn-toggle-truncate mt-2 inline-flex items-center gap-1 text-xs font-bold text-primary hover:text-secondary transition-colors">
+                               <span>Ver respuesta completa</span>
+                               <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                           </button>`
+                        : `<div class="prose prose-sm max-w-none">${sanitizedLegacy}</div>`;
+                    bodyContentHtml = `
+                        ${isWelcome ? '' : `<div class="flex justify-end mb-2">${copyBtnHtml}</div>`}
+                        ${legacyMain}
+                        ${sourcesHtml}`;
                 }
 
                 wrapper.innerHTML = `
                     ${avatar}
                     <div class="max-w-2xl w-full">
-                        <div class="flex items-center gap-2 mb-1 ${isUser ? 'justify-end' : 'justify-start'}">
-                            <span class="text-xs font-bold ${isUser ? 'text-blue-800' : 'text-slate-700'}">${isUser ? 'Tú (Consulta)' : 'Asistente SAMGP'}</span>
-                            <span class="text-[10px] text-slate-400">${msg.timestamp}</span>
+                        <div class="flex items-center gap-2 mb-1 justify-start">
+                            <span class="text-xs font-bold text-slate-700">Asistente SAMGP</span>
+                            <span class="text-[10px] text-slate-400">${escapeHtml(msg.timestamp || '')}</span>
                         </div>
-                        <div class="p-5 text-sm leading-relaxed ${isUser ? 'chat-bubble-user font-medium' : 'chat-bubble-ai text-slate-800'}">
-                            <div class="prose prose-sm max-w-none">${msg.text}</div>
-                            ${sourcesHtml}
+                        <div class="p-5 text-sm leading-relaxed chat-bubble-ai text-slate-800">
+                            ${bodyContentHtml}
                         </div>
                     </div>`;
+
+                // Wire up bubble interactive buttons
+                const copyBtn = wrapper.querySelector('.btn-copy-bubble');
+                if (copyBtn) {
+                    copyBtn.addEventListener('click', () => copyBubbleResponse(msg, copyBtn));
+                }
+
+                const toggleBtn = wrapper.querySelector('.btn-toggle-truncate');
+                if (toggleBtn) {
+                    const bodyWrap = wrapper.querySelector('.response-body-wrapper');
+                    const fadeOverlay = wrapper.querySelector('.response-fade-overlay');
+                    toggleBtn.addEventListener('click', () => {
+                        const expanded = !bodyWrap.classList.contains('is-truncated');
+                        if (expanded) {
+                            bodyWrap.classList.add('is-truncated');
+                            if (fadeOverlay) fadeOverlay.classList.remove('hidden');
+                            toggleBtn.innerHTML = `<span>Ver respuesta completa</span><i data-lucide="chevron-down" class="w-4 h-4"></i>`;
+                        } else {
+                            bodyWrap.classList.remove('is-truncated');
+                            if (fadeOverlay) fadeOverlay.classList.add('hidden');
+                            toggleBtn.innerHTML = `<span>Ver menos</span><i data-lucide="chevron-up" class="w-4 h-4"></i>`;
+                        }
+                        lucide.createIcons({ root: toggleBtn });
+                    });
+                }
+
+                const retryBtn = wrapper.querySelector('.btn-retry-query');
+                if (retryBtn) {
+                    retryBtn.addEventListener('click', () => retryLastMessage(msg.structured?.originalQuery || '', wrapper));
+                }
 
                 chatMessages.appendChild(wrapper);
                 lucide.createIcons({ root: wrapper });
@@ -529,60 +896,63 @@
                 }, 50);
             }
 
-            // 3. Envío de formulario y Procesamiento de la Consulta
-            chatForm.addEventListener('submit', async (e) => {
-                e.preventDefault();
-                const text = chatInput.value.trim();
+            // 3. Envío unificado y Procesamiento de la Consulta
+            async function submitQuery(rawText, options = {}) {
+                if (isProcessing) return;
+                const text = String(rawText || '').trim().slice(0, MAX_QUERY_CHARS);
                 if (!text) return;
 
                 chatInput.value = '';
                 chatInput.style.height = 'auto';
+                updateCharCounter();
 
-                // Mostrar mensaje de usuario inmediatamente
-                const userMsgPreview = {
-                    id: 'msg_u_preview_' + Date.now(),
-                    sender: 'user',
-                    text: text,
-                    timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-                };
-                appendMessageBubble(userMsgPreview);
-                scrollToBottom();
+                if (!options.skipUserPreview) {
+                    appendMessageBubble({
+                        id: 'msg_u_preview_' + Date.now(),
+                        sender: 'user',
+                        text,
+                        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                    });
+                }
 
-                // Mostrar indicador de tipeo
-                typingIndicator.classList.remove('hidden');
-                scrollToBottom();
-
-                // Simular pequeño retardo o llamar al motor
-                setTimeout(async () => {
+                setProcessingState(true);
+                try {
+                    await new Promise(resolve => setTimeout(resolve, 350));
                     const { aiMsg } = await window.SAMGPChatbot.processUserQuery(text);
-                    typingIndicator.classList.add('hidden');
                     appendMessageBubble(aiMsg);
-                    scrollToBottom();
-                }, 600);
+                } catch (err) {
+                    console.error('Error en submitQuery:', err);
+                } finally {
+                    setProcessingState(false);
+                    chatInput.focus();
+                }
+            }
+
+            chatForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                submitQuery(chatInput.value);
             });
 
-            // Autoajuste del textarea
+            // Autoajuste del textarea y contador de caracteres
             chatInput.addEventListener('input', function () {
                 this.style.height = 'auto';
                 this.style.height = (this.scrollHeight) + 'px';
+                updateCharCounter();
             });
 
             chatInput.addEventListener('keydown', function (e) {
                 if (e.key === 'Enter' && !e.shiftKey) {
                     e.preventDefault();
-                    chatForm.dispatchEvent(new Event('submit'));
+                    if (!isProcessing) submitQuery(chatInput.value);
                 }
             });
 
             // 4. Prompts Rápidos (Chips)
             quickPromptsContainer.addEventListener('click', (e) => {
                 const chip = e.target.closest('.quick-prompt-chip');
-                if (!chip) return;
+                if (!chip || isProcessing) return;
                 const query = chip.getAttribute('data-query');
-                if (query) {
-                    chatInput.value = query;
-                    chatForm.dispatchEvent(new Event('submit'));
-                }
+                if (query) submitQuery(query);
             });
 
             // 5. Filtros por Categoría en Sidebar
@@ -590,14 +960,12 @@
                 const btn = e.target.closest('.cat-btn');
                 if (!btn) return;
 
-                // Desmarcar todos
                 document.querySelectorAll('.cat-btn').forEach(b => {
                     b.className = 'cat-btn w-full text-left px-3.5 py-3 rounded-2xl font-semibold text-xs text-slate-600 hover:bg-slate-50 flex items-center justify-between transition-all';
                     const checkIcon = b.querySelector('[data-lucide="check"]');
                     if (checkIcon) checkIcon.remove();
                 });
 
-                // Marcar el seleccionado
                 btn.className = 'cat-btn w-full text-left px-3.5 py-3 rounded-2xl font-bold text-xs bg-primary text-white flex items-center justify-between transition-all shadow-md';
                 const iconCheck = document.createElement('i');
                 iconCheck.setAttribute('data-lucide', 'check');
@@ -609,11 +977,21 @@
                 window.SAMGPChatbot.setActiveCategory(catId);
             });
 
-            // 6. Botones de Acción Superior (Reiniciar, Ajustes, Exportar)
+            // 6. Botones de Acción (Nueva consulta, Reiniciar, Ajustes, Exportar)
+            function resetConversation() {
+                if (isProcessing) return;
+                window.SAMGPChatbot.clearHistory();
+                renderFullHistory();
+                chatInput.focus();
+            }
+
+            if (btnNewChat) {
+                btnNewChat.addEventListener('click', resetConversation);
+            }
+
             btnClearChat.addEventListener('click', () => {
-                if (confirm('¿Deseas limpiar el historial de conversaciones anteriores con el Asistente SAMGP?')) {
-                    window.SAMGPChatbot.clearHistory();
-                    renderFullHistory();
+                if (confirm('¿Deseas limpiar el historial de conversaciones anteriores y reiniciar el contexto con el Asistente SAMGP?')) {
+                    resetConversation();
                 }
             });
 
@@ -669,8 +1047,114 @@
                 URL.revokeObjectURL(url);
             });
 
-            // 8. Reconocimiento de Voz (Web Speech API si está disponible en navegador)
-            const btnVoice = document.getElementById('btn-voice');
+            // 8. Modal Buscable de Consultas Frecuentes (desde las 10 Skills)
+            function renderFaqGrid(term = '') {
+                const normTerm = window.SAMGPChatbot.normalizeText(term);
+                const filtered = cachedFaqs.filter(item => {
+                    if (!normTerm) return true;
+                    const haystack = window.SAMGPChatbot.normalizeText(
+                        `${item.question} ${item.title} ${item.summary} ${item.source} ${item.skill_title}`
+                    );
+                    return haystack.includes(normTerm);
+                });
+
+                faqCountBadge.textContent = `${filtered.length} ${filtered.length === 1 ? 'consulta' : 'consultas'}`;
+
+                if (filtered.length === 0) {
+                    faqGrid.innerHTML = `
+                        <div class="col-span-full text-center py-12 text-slate-500">
+                            <i data-lucide="search-x" class="w-10 h-10 mx-auto mb-2 text-slate-300"></i>
+                            <p class="text-sm font-bold text-slate-700">No se encontraron preguntas frecuentes coincidentes</p>
+                            <p class="text-xs mt-1">Prueba con otro término o escribe tu consulta directamente en el chat.</p>
+                        </div>`;
+                    lucide.createIcons({ root: faqGrid });
+                    return;
+                }
+
+                faqGrid.innerHTML = '';
+                filtered.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'faq-card';
+                    card.innerHTML = `
+                        <div>
+                            <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-primary bg-emerald-100/80 px-2 py-0.5 rounded-full mb-2">
+                                ${escapeHtml(item.skill_title)}
+                            </span>
+                            <h4 class="text-sm font-bold text-slate-900 leading-snug mb-1.5">${escapeHtml(item.question)}</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed mb-3">${escapeHtml(item.summary)}...</p>
+                            <div class="faq-detail hidden mt-2 mb-3 p-3 rounded-xl bg-white border border-emerald-200 text-xs text-slate-700 prose prose-sm max-w-none">
+                                ${sanitizeBotHtml(item.answer)}
+                                <p class="text-[10px] font-semibold text-slate-500 mt-2 mb-0">Fuente: ${escapeHtml(item.source)}${item.page ? ` (Pág. ${escapeHtml(item.page)})` : ''}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/70">
+                            <button type="button" class="btn-faq-detail text-xs font-bold text-slate-600 hover:text-primary flex items-center gap-1 transition-colors">
+                                <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                                <span>Ver detalle</span>
+                            </button>
+                            <button type="button" class="btn-faq-ask px-3 py-1.5 rounded-lg bg-primary hover:bg-secondary text-white text-xs font-bold flex items-center gap-1.5 transition-all whitespace-nowrap">
+                                <i data-lucide="send" class="w-3 h-3"></i>
+                                <span>Consultar en chat</span>
+                            </button>
+                        </div>`;
+
+                    const detailBtn = card.querySelector('.btn-faq-detail');
+                    const detailBox = card.querySelector('.faq-detail');
+                    detailBtn.addEventListener('click', () => {
+                        const isHidden = detailBox.classList.contains('hidden');
+                        detailBox.classList.toggle('hidden');
+                        detailBtn.innerHTML = isHidden
+                            ? `<i data-lucide="chevron-up" class="w-3.5 h-3.5"></i><span>Ocultar detalle</span>`
+                            : `<i data-lucide="chevron-down" class="w-3.5 h-3.5"></i><span>Ver detalle</span>`;
+                        lucide.createIcons({ root: detailBtn });
+                    });
+
+                    const askBtn = card.querySelector('.btn-faq-ask');
+                    askBtn.addEventListener('click', () => {
+                        faqModal.classList.add('hidden');
+                        submitQuery(item.question);
+                    });
+
+                    faqGrid.appendChild(card);
+                });
+                lucide.createIcons({ root: faqGrid });
+            }
+
+            if (btnOpenFaqs) {
+                btnOpenFaqs.addEventListener('click', () => {
+                    cachedFaqs = window.SAMGPChatbot.getCuratedFaqs();
+                    faqSearchInput.value = '';
+                    renderFaqGrid('');
+                    faqModal.classList.remove('hidden');
+                    setTimeout(() => faqSearchInput.focus(), 50);
+                });
+            }
+
+            document.querySelectorAll('.btn-close-faq').forEach(b => {
+                b.addEventListener('click', () => faqModal.classList.add('hidden'));
+            });
+
+            if (faqSearchInput) {
+                faqSearchInput.addEventListener('input', () => renderFaqGrid(faqSearchInput.value));
+            }
+
+            // Cerrar modales al hacer clic en backdrop o tecla Escape
+            [settingsModal, exportModal, faqModal].forEach(modal => {
+                if (!modal) return;
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) modal.classList.add('hidden');
+                });
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    [settingsModal, exportModal, faqModal].forEach(modal => {
+                        if (modal) modal.classList.add('hidden');
+                    });
+                }
+            });
+
+            // 9. Reconocimiento de Voz (Web Speech API si está disponible en navegador)
             const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
             if (SpeechRecognition) {
                 const recognition = new SpeechRecognition();
@@ -678,15 +1162,15 @@
                 recognition.continuous = false;
 
                 btnVoice.addEventListener('click', () => {
+                    if (isProcessing) return;
                     btnVoice.classList.add('text-red-600', 'animate-pulse');
                     recognition.start();
                 });
 
                 recognition.onresult = (event) => {
                     const transcript = event.results[0][0].transcript;
-                    chatInput.value = transcript;
                     btnVoice.classList.remove('text-red-600', 'animate-pulse');
-                    chatForm.dispatchEvent(new Event('submit'));
+                    submitQuery(transcript);
                 };
 
                 recognition.onerror = () => {

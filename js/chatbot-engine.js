@@ -28,6 +28,26 @@ const STOPWORDS = new Set([
     'preparar', 'ceviche', 'norteno', 'futbol', 'partido', 'pelicula', 'clima'
 ]);
 
+const MAX_HISTORY_TURNS = 10;
+const MAX_QUERY_CHARS = 1000;
+const GEMINI_TIMEOUT_MS = 25000;
+
+const FOLLOWUP_CONNECTORS_REGEX = /^(y\s+|pero\s+|ademas\s+|tambien\s+|cual(?:es)?\s+es\s+el\s+plazo|cual(?:es)?\s+son\s+(?:los\s+)?(?:requisitos|plazos|anexos|pasos)|que\s+(?:anexos|plazos|requisitos|norma)|dame\s+un\s+ejemplo|mas\s+detalle|profundiza|explicalo|como\s+se\s+aplica)/i;
+
+const CATEGORY_PRACTICAL_TIPS = {
+    marco_modernizacion: 'Al sustentar informes o directivas, vincula tu propuesta con la generación de Valor Público y optimización de recursos prevista en la Ley N° 27658.',
+    politica_2030: 'Alinea tus iniciativas internas con alguno de los 4 Objetivos Prioritarios (OP1–OP4) de la PNMGP al 2030 y sus enfoques transversales.',
+    reglamento_samgp: 'Ante dudas de alcance sistémico, verifica los lineamientos emitidos por la SGP-PCM como ente rector del SAMGP (DS N° 123-2018-PCM).',
+    gestion_procesos: 'Antes de actualizar un flujo o MAPRO, valida que corresponda a la NT N° 002-2025-PCM/SGP (deroga la NT N° 001-2018) y consulta el Anexo aplicable en el PDF.',
+    gestion_calidad: 'Documenta los estándares de atención y resultados de satisfacción ciudadana como insumo verificable para el plan de mejora continua.',
+    gestion_conocimiento: 'Sistematiza aprendizajes y saber hacer crítico mediante los instrumentos oficiales (FLA, FBP, GT-SH o TCO) para evitar la fuga de conocimiento.',
+    innovacion_publica: 'Valida prototipos en entornos controlados y utiliza los Anexos del Toolkit de Innovación (RSGP N° 007-2025) antes de escalar la solución.',
+    organizacion_estado: 'Recuerda que AGROIDEAS, al ser un Programa, se rige por su Manual de Operaciones (MOP) y no por un ROF; revisa siempre la no duplicidad de funciones.',
+    instructivos_agroideas: 'Verifica la cohorte normativa vigente (ej. RDE 114-2026 en Gestión Empresarial y diferenciación EEMRI 2024 vs 2023) antes de evaluar expedientes.',
+    inteligencia_artificial: 'Aplica supervisión humana obligatoria, verifica el nivel de riesgo (DS N° 115-2025-PCM) y nunca ingreses datos personales sensibles en APIs externas.',
+    default: 'Consulta siempre el documento PDF oficial enlazado en la fuente para confirmar el texto literal, anexos y página exacta antes de emitir opinión formal.'
+};
+
 class SAMGPChatbotEngine {
     constructor() {
         this.CURRENT_VERSION = '2026.9';
@@ -41,6 +61,7 @@ class SAMGPChatbotEngine {
         this.routerIndex = null;
         this.skillsCache = new Map();
         this.allSkillsLoaded = false;
+        this.lastTurnContext = null;
         this.history = [];
         this.settings = {
             useLiveLLM: false,
@@ -152,13 +173,316 @@ class SAMGPChatbotEngine {
     }
 
     clearHistory() {
+        this.lastTurnContext = null;
         this.history = [this.buildWelcomeMessage()];
         this.saveHistory();
         return this.history;
     }
 
     setActiveCategory(categoryId) {
+        this.lastTurnContext = null;
         this.saveSettings({ activeCategory: categoryId });
+    }
+
+    stripHtml(html) {
+        return String(html || '')
+            .replace(/<[^>]*>?/gm, ' ')
+            .replace(/&nbsp;/gi, ' ')
+            .replace(/&amp;/gi, '&')
+            .replace(/&lt;/gi, '<')
+            .replace(/&gt;/gi, '>')
+            .replace(/&quot;/gi, '"')
+            .replace(/&#39;/gi, "'")
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    isFollowUpQuery(query, semanticTokens, queryNormNumbers) {
+        if (!this.lastTurnContext) return false;
+        if (queryNormNumbers.length > 0) return false;
+        const normQ = this.normalizeText(query);
+        if (!normQ) return false;
+        return FOLLOWUP_CONNECTORS_REGEX.test(normQ) || semanticTokens.length <= 2;
+    }
+
+    buildContextualQuery(userText) {
+        const normalizedQuery = this.normalizeText(userText);
+        const queryTokens = this.tokenizeQuery(normalizedQuery);
+        const semanticTokens = this.splitSemanticTokens(queryTokens);
+        const queryNormNumbers = this.extractQueryNormNumbers(normalizedQuery);
+
+        if (!this.isFollowUpQuery(userText, semanticTokens, queryNormNumbers)) {
+            return { effectiveQuery: userText, continuedContextLabel: null };
+        }
+
+        const contextHints = [];
+        if (Array.isArray(this.lastTurnContext.normNumbers) && this.lastTurnContext.normNumbers.length > 0) {
+            contextHints.push(this.lastTurnContext.normNumbers.join(' '));
+        } else if (this.lastTurnContext.topicTitle) {
+            contextHints.push(this.lastTurnContext.topicTitle);
+        }
+
+        const hintText = contextHints.join(' ').trim();
+        if (!hintText) {
+            return { effectiveQuery: userText, continuedContextLabel: null };
+        }
+
+        const label = this.lastTurnContext.topicTitle || this.lastTurnContext.skillName || 'consulta previa';
+        return {
+            effectiveQuery: `${userText} ${hintText}`,
+            continuedContextLabel: label
+        };
+    }
+
+    buildStructuredResponse({
+        status = 'success',
+        epistemicHeader = 'Información normativa oficial:',
+        keyPoint = '',
+        mainResponse = '',
+        practicalTip = '',
+        originalQuery = '',
+        canEscalate = false,
+        usedLiveLLM = false,
+        fallbackTriggered = false,
+        continuedContextLabel = null
+    }) {
+        return {
+            status,
+            epistemicHeader,
+            key_point: String(keyPoint || '').trim(),
+            main_response: String(mainResponse || '').trim(),
+            practical_tip: String(practicalTip || '').trim(),
+            canEscalate: Boolean(canEscalate),
+            originalQuery: String(originalQuery || '').trim(),
+            usedLiveLLM: Boolean(usedLiveLLM),
+            fallbackTriggered: Boolean(fallbackTriggered),
+            continuedContextLabel: continuedContextLabel || null
+        };
+    }
+
+    buildOutOfScopeHtml() {
+        return `<p>Como Asistente Virtual institucional del <strong>SAMGP</strong>, mi especialización está delimitada a los <strong>10 módulos normativos</strong> indexados:</p>
+                <ul class="list-disc pl-5 mt-2 space-y-1 text-slate-700">
+                  <li><strong>Ley N° 27658 y DS N° 030-2002-PCM:</strong> Modernización del Estado y Valor Público.</li>
+                  <li><strong>Política Nacional al 2030:</strong> Enfoques y sus 4 Objetivos Prioritarios (DS N° 103-2022-PCM).</li>
+                  <li><strong>Reglamento SAMGP:</strong> Ente rector (SGP-PCM) y articulación sistémica (DS N° 123-2018-PCM).</li>
+                  <li><strong>Normas Técnicas 2025:</strong> Gestión por Procesos (NT N° 002-2025), Calidad de Servicios (GCS), Gestión del Conocimiento (RSGP N° 001-2025) e Innovación Pública (RSGP N° 007-2025).</li>
+                  <li><strong>Estructura del Estado:</strong> Ley N° 29158 (LOPE), DS N° 054-2018-PCM, ROF y MOP.</li>
+                  <li><strong>Instructivos Operativos AGROIDEAS:</strong> Asociatividad, Gestión Empresarial (RDE 114-2026), Formas Asociativas, EEMRI (2024 / 2023) y Adopción de Tecnología (RDE 260-2023).</li>
+                  <li><strong>Inteligencia Artificial en el Estado:</strong> Ley N° 31814, Reglamento DS N° 115-2025-PCM, ENIA 2026-2030 (RM N° 152-2026-PCM), ISO/IEC 42001 y Guías Metodológicas IA (SIPA / Gemini / NotebookLM / Antigravity).</li>
+                </ul>`;
+    }
+
+    buildLocalStructuredAnswer(userText, topCandidate, loadedSkills, glossaryMatches, options = {}) {
+        const {
+            hasValidNode = false,
+            hasStrongGlossary = false,
+            fallbackTriggered = false,
+            continuedContextLabel = null
+        } = options;
+
+        // Caso 1: Definición directa desde Glosario sin nodo fuerte
+        if (!hasValidNode && hasStrongGlossary) {
+            const g = glossaryMatches[0];
+            const tip = CATEGORY_PRACTICAL_TIPS[g.category] || CATEGORY_PRACTICAL_TIPS.default;
+            const structured = this.buildStructuredResponse({
+                status: 'success',
+                epistemicHeader: 'Definición normativa oficial (Glosario SAMGP):',
+                keyPoint: `${g.term}: ${g.definition}`,
+                mainResponse: `<p><strong>${g.term}</strong> <em>(${g.skill_name || 'Glosario SAMGP'})</em>:</p><p class="mt-1.5">${g.definition}</p>`,
+                practicalTip: tip,
+                originalQuery: userText,
+                canEscalate: false,
+                usedLiveLLM: false,
+                fallbackTriggered,
+                continuedContextLabel
+            });
+            return {
+                structured,
+                sources: [{
+                    title: `${g.source} (Glosario)`,
+                    category: g.category,
+                    page: g.page || null,
+                    pdf_path: ''
+                }]
+            };
+        }
+
+        // Caso 2: Fuera de alcance (Out-of-Scope)
+        if (!hasValidNode && !hasStrongGlossary) {
+            const structured = this.buildStructuredResponse({
+                status: 'no_data',
+                epistemicHeader: 'No encontré una regla explícita en los 10 módulos SAMGP:',
+                keyPoint: 'Tu consulta no presenta coincidencia normativa directa en el corpus indexado SAMGP 2026.',
+                mainResponse: this.buildOutOfScopeHtml(),
+                practicalTip: 'Reformula indicando la norma, proceso o instructivo específico, o deriva tu consulta a un especialista de la UPP.',
+                originalQuery: userText,
+                canEscalate: true,
+                usedLiveLLM: false,
+                fallbackTriggered,
+                continuedContextLabel
+            });
+            return { structured, sources: [] };
+        }
+
+        const primaryNode = topCandidate.node;
+        const category = primaryNode.category;
+        const primarySkill = loadedSkills.find(s => s.skill_meta?.category === category)
+            || loadedSkills.find(s => s.skill_meta?.skill_id === primaryNode.skill_id);
+        const categoryTip = CATEGORY_PRACTICAL_TIPS[category] || CATEGORY_PRACTICAL_TIPS.default;
+
+        const keyPoint = primaryNode.key_point
+            || (primarySkill?.decision_rules && primarySkill.decision_rules[0])
+            || primaryNode.title;
+
+        const glossaryTip = glossaryMatches && glossaryMatches[0]
+            ? `Concepto clave — ${glossaryMatches[0].term}: ${glossaryMatches[0].definition}`
+            : null;
+
+        const practicalTip = primaryNode.practical_tip
+            || glossaryTip
+            || (primarySkill?.decision_rules && primarySkill.decision_rules[1])
+            || categoryTip;
+
+        // Caso 3: Coincidencia parcial o débil en nodo extraído
+        const isPartialMatch = primaryNode.tier === 'extracted' && topCandidate.score < 6.0;
+
+        const structured = this.buildStructuredResponse({
+            status: isPartialMatch ? 'no_data' : 'success',
+            epistemicHeader: isPartialMatch
+                ? 'No encontré una regla explícita directa, pero aquí tienes la referencia más cercana:'
+                : 'Información normativa oficial:',
+            keyPoint,
+            mainResponse: primaryNode.answer,
+            practicalTip,
+            originalQuery: userText,
+            canEscalate: isPartialMatch,
+            usedLiveLLM: false,
+            fallbackTriggered,
+            continuedContextLabel
+        });
+
+        return { structured };
+    }
+
+    buildGeminiHistory() {
+        const priorMessages = this.history.slice(0, Math.max(0, this.history.length - 1));
+        const usable = priorMessages.filter(msg => {
+            if (!msg || !msg.sender) return false;
+            if (msg.id && String(msg.id).startsWith('msg_welcome_')) return false;
+            if (msg.structured && msg.structured.status === 'error') return false;
+            return true;
+        });
+        const recent = usable.slice(-MAX_HISTORY_TURNS);
+        return recent.map(msg => {
+            const rawText = msg.structured?.main_response || msg.text || '';
+            const cleanText = this.stripHtml(rawText).slice(0, 600);
+            return {
+                role: msg.sender === 'user' ? 'user' : 'model',
+                parts: [{ text: cleanText }]
+            };
+        }).filter(item => item.parts[0].text.length > 0);
+    }
+
+    parseGeminiStructuredOutput(rawText, originalQuery, fallbackKeyPoint, fallbackTip, continuedContextLabel = null) {
+        const cleaned = String(rawText || '')
+            .trim()
+            .replace(/^```(?:json)?\s*/i, '')
+            .replace(/\s*```$/i, '')
+            .trim();
+
+        try {
+            const parsed = JSON.parse(cleaned);
+            if (parsed && typeof parsed === 'object' && (parsed.main_response || parsed.key_point)) {
+                const status = parsed.status === 'no_data' ? 'no_data' : 'success';
+                return this.buildStructuredResponse({
+                    status,
+                    epistemicHeader: status === 'no_data'
+                        ? 'No encontré una regla explícita directa, pero aquí tienes el análisis:'
+                        : 'Información normativa oficial:',
+                    keyPoint: parsed.key_point || fallbackKeyPoint,
+                    mainResponse: parsed.main_response || `<p>${parsed.key_point || ''}</p>`,
+                    practicalTip: parsed.practical_tip || fallbackTip,
+                    originalQuery,
+                    canEscalate: status === 'no_data',
+                    usedLiveLLM: true,
+                    fallbackTriggered: false,
+                    continuedContextLabel
+                });
+            }
+        } catch (_) {
+            // Degradación elegante si el modelo no retornó JSON válido
+        }
+
+        return this.buildStructuredResponse({
+            status: 'success',
+            epistemicHeader: 'Información normativa oficial:',
+            keyPoint: fallbackKeyPoint,
+            mainResponse: String(rawText || '<p>No se obtuvo respuesta detallada del modelo en vivo.</p>'),
+            practicalTip: fallbackTip,
+            originalQuery,
+            canEscalate: false,
+            usedLiveLLM: true,
+            fallbackTriggered: false,
+            continuedContextLabel
+        });
+    }
+
+    formatMessageForClipboard(msg) {
+        if (!msg) return '';
+        const parts = [];
+        if (msg.structured) {
+            if (msg.structured.key_point) {
+                parts.push(`🎯 PUNTO CLAVE\n${this.stripHtml(msg.structured.key_point)}`);
+            }
+            if (msg.structured.main_response) {
+                parts.push(`📄 DESARROLLO NORMATIVO\n${this.stripHtml(msg.structured.main_response)}`);
+            }
+            if (msg.structured.practical_tip) {
+                parts.push(`💡 CONSEJO PRÁCTICO\n${this.stripHtml(msg.structured.practical_tip)}`);
+            }
+        } else {
+            parts.push(this.stripHtml(msg.text || ''));
+        }
+
+        if (Array.isArray(msg.sources) && msg.sources.length > 0) {
+            const sourceLines = msg.sources.map(src => {
+                const pageStr = src.page ? ` (Pág. ${src.page})` : '';
+                const pathStr = src.pdf_path ? ` — ${src.pdf_path}` : '';
+                return `- ${src.title}${pageStr}${pathStr}`;
+            });
+            parts.push(`📚 SUSTENTO NORMATIVO OFICIAL\n${sourceLines.join('\n')}`);
+        }
+
+        return parts.join('\n\n').trim();
+    }
+
+    getCuratedFaqs() {
+        const byId = new Map();
+        const collect = (nodes = []) => {
+            for (const n of nodes) {
+                if (n && n.quick_prompt) {
+                    byId.set(n.id, n);
+                }
+            }
+        };
+        collect(this.knowledgeBase?.knowledge_nodes || []);
+        for (const skill of this.skillsCache.values()) {
+            collect(skill?.knowledge_nodes || []);
+        }
+
+        return Array.from(byId.values()).map(n => ({
+            id: n.id,
+            category: n.category || '',
+            skill_title: n.skill_title || n.category || 'SAMGP 2026',
+            question: n.quick_prompt,
+            title: n.title || n.quick_prompt,
+            summary: this.stripHtml(n.answer || '').slice(0, 220),
+            answer: n.answer || '',
+            source: n.source || '',
+            pdf_path: this.formatPdfLink(n.pdf_path, n.page),
+            page: n.page || null
+        }));
     }
 
     normalizeText(text) {
@@ -484,150 +808,210 @@ class SAMGPChatbotEngine {
     }
 
     async processUserQuery(userText) {
+        const cleanUserText = String(userText || '').trim().slice(0, MAX_QUERY_CHARS);
         const userMsg = {
             id: 'msg_u_' + Date.now(),
             sender: 'user',
-            text: userText,
+            text: cleanUserText,
             timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
         };
         this.history.push(userMsg);
         this.saveHistory();
-
-        // Etapa 1: Enrutamiento progresivo y carga bajo demanda
-        const routedEntries = this.routeCandidateSkills(userText);
-        let loadedSkills = await this.ensureSkillsLoaded(routedEntries);
-        let candidateNodes = this.collectCandidateNodes(loadedSkills);
-        let retrieved = this.retrieveRelevantNodes(userText, candidateNodes);
-
-        // Fallback de exhaustividad: si no hubo coincidencia fuerte y aún faltan skills por cargar en modo 'all'
-        if (
-            this.settings.activeCategory === 'all' &&
-            !this.allSkillsLoaded &&
-            (!retrieved[0] || retrieved[0].score < 3.5) &&
-            this.routerIndex?.skills_directory?.length
-        ) {
-            const loadedIds = new Set(this.skillsCache.keys());
-            const missingEntries = this.routerIndex.skills_directory.filter(e => !loadedIds.has(e.skill_id));
-            if (missingEntries.length > 0) {
-                const extraSkills = await this.ensureSkillsLoaded(missingEntries);
-                loadedSkills = [...loadedSkills, ...extraSkills];
-                candidateNodes = this.collectCandidateNodes(loadedSkills);
-                retrieved = this.retrieveRelevantNodes(userText, candidateNodes);
-            }
-        }
-
-        const glossaryMatches = this.retrieveGlossaryMatches(userText, loadedSkills);
-        const topCandidate = retrieved[0];
 
         const aiMsg = {
             id: 'msg_ai_' + (Date.now() + 1),
             sender: 'ai',
             text: '',
             timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-            sources: []
+            sources: [],
+            structured: null
         };
 
-        // Guardrail Out-of-Scope
-        const hasValidNode = topCandidate && topCandidate.score >= 2.5;
-        const hasStrongGlossary = glossaryMatches.length > 0 && glossaryMatches[0].score >= 8.0;
+        try {
+            // Arrastre ligero de contexto en modo local para repreguntas cortas/anafóricas
+            const { effectiveQuery, continuedContextLabel } = this.buildContextualQuery(cleanUserText);
 
-        if (!hasValidNode && !hasStrongGlossary) {
-            aiMsg.text = `<p>⚖️ <strong>Consulta fuera del alcance de especialización (Out of Scope):</strong></p>
-                          <p class="mt-2">Como Asistente Virtual institucional del <strong>SAMGP</strong>, mi especialización está delimitada a los <strong>10 módulos normativos</strong> indexados:</p>
-                          <ul class="list-disc pl-5 mt-2 space-y-1 text-slate-700">
-                            <li><strong>Ley N° 27658 y DS N° 030-2002-PCM:</strong> Modernización del Estado y Valor Público.</li>
-                            <li><strong>Política Nacional al 2030:</strong> Enfoques y sus 4 Objetivos Prioritarios (DS N° 103-2022-PCM).</li>
-                            <li><strong>Reglamento SAMGP:</strong> Ente rector (SGP-PCM) y articulación sistémica (DS N° 123-2018-PCM).</li>
-                            <li><strong>Normas Técnicas 2025:</strong> Gestión por Procesos (NT N° 002-2025), Calidad de Servicios (GCS), Gestión del Conocimiento (RSGP N° 001-2025) e Innovación Pública (RSGP N° 007-2025).</li>
-                            <li><strong>Estructura del Estado:</strong> Ley N° 29158 (LOPE), DS N° 054-2018-PCM, ROF y MOP.</li>
-                            <li><strong>Instructivos Operativos AGROIDEAS:</strong> Asociatividad, Gestión Empresarial (RDE 114-2026), Formas Asociativas, EEMRI (2024 / 2023) y Adopción de Tecnología (RDE 260-2023).</li>
-                            <li><strong>Inteligencia Artificial en el Estado:</strong> Ley N° 31814, Reglamento DS N° 115-2025-PCM, ENIA 2026-2030 (RM N° 152-2026-PCM), ISO/IEC 42001 y Guías Metodológicas IA (SIPA / Gemini / NotebookLM / Antigravity).</li>
-                          </ul>
-                          <p class="mt-2 font-semibold text-blue-900">Por favor, reformula tu consulta en relación a las materias indicadas para brindarte el sustento documental exacto.</p>`;
-            this.history.push(aiMsg);
-            this.saveHistory();
-            return { userMsg, aiMsg };
-        }
+            // Etapa 1: Enrutamiento progresivo y carga bajo demanda
+            let routedEntries = this.routeCandidateSkills(effectiveQuery);
+            if (
+                continuedContextLabel &&
+                this.lastTurnContext?.skillId &&
+                this.routerIndex?.skills_directory?.length &&
+                !routedEntries.some(e => e.skill_id === this.lastTurnContext.skillId)
+            ) {
+                const ctxEntry = this.routerIndex.skills_directory.find(e => e.skill_id === this.lastTurnContext.skillId);
+                if (ctxEntry) routedEntries = [ctxEntry, ...routedEntries].slice(0, 3);
+            }
 
-        // Modo Gemini API en vivo con grounding progresivo (Decision Rules + Glossary + Top-4 Nodos)
-        let fallbackTriggered = false;
-        if (this.settings.useLiveLLM && this.settings.geminiApiKey && this.settings.geminiApiKey.trim() !== '') {
-            try {
-                const topNodes = retrieved.filter(r => r.score >= 2.0).slice(0, 4);
-                const llmResult = await this.callGeminiAPI(userText, topNodes, loadedSkills, glossaryMatches);
-                aiMsg.text = llmResult.text;
-                aiMsg.sources = llmResult.sources;
+            let loadedSkills = await this.ensureSkillsLoaded(routedEntries);
+            let candidateNodes = this.collectCandidateNodes(loadedSkills);
+            let retrieved = this.retrieveRelevantNodes(effectiveQuery, candidateNodes);
+
+            // Fallback de exhaustividad: si no hubo coincidencia fuerte y aún faltan skills por cargar en modo 'all'
+            if (
+                this.settings.activeCategory === 'all' &&
+                !this.allSkillsLoaded &&
+                (!retrieved[0] || retrieved[0].score < 3.5) &&
+                this.routerIndex?.skills_directory?.length
+            ) {
+                const loadedIds = new Set(this.skillsCache.keys());
+                const missingEntries = this.routerIndex.skills_directory.filter(e => !loadedIds.has(e.skill_id));
+                if (missingEntries.length > 0) {
+                    const extraSkills = await this.ensureSkillsLoaded(missingEntries);
+                    loadedSkills = [...loadedSkills, ...extraSkills];
+                    candidateNodes = this.collectCandidateNodes(loadedSkills);
+                    retrieved = this.retrieveRelevantNodes(effectiveQuery, candidateNodes);
+                }
+            }
+
+            const glossaryMatches = this.retrieveGlossaryMatches(effectiveQuery, loadedSkills);
+            const topCandidate = retrieved[0];
+
+            // Guardrail Out-of-Scope
+            const hasValidNode = Boolean(topCandidate && topCandidate.score >= 2.5);
+            const hasStrongGlossary = glossaryMatches.length > 0 && glossaryMatches[0].score >= 8.0;
+
+            if (hasValidNode) {
+                const pNode = topCandidate.node;
+                const matchedSkill = loadedSkills.find(s => s.skill_meta?.category === pNode.category)
+                    || loadedSkills.find(s => s.skill_meta?.skill_id === pNode.skill_id);
+                const detectedNorms = this.extractQueryNormNumbers(
+                    this.normalizeText(`${pNode.title || ''} ${pNode.source || ''}`)
+                );
+                this.lastTurnContext = {
+                    category: pNode.category,
+                    normNumbers: detectedNorms.slice(0, 3),
+                    skillId: pNode.skill_id || matchedSkill?.skill_meta?.skill_id || null,
+                    skillName: pNode.skill_title || matchedSkill?.skill_meta?.name || pNode.category,
+                    topicTitle: pNode.title || ''
+                };
+            }
+
+            if (!hasValidNode && !hasStrongGlossary) {
+                const localOut = this.buildLocalStructuredAnswer(
+                    cleanUserText,
+                    topCandidate,
+                    loadedSkills,
+                    glossaryMatches,
+                    { hasValidNode: false, hasStrongGlossary: false, fallbackTriggered: false, continuedContextLabel }
+                );
+                aiMsg.structured = localOut.structured;
+                aiMsg.text = localOut.structured.main_response;
+                aiMsg.sources = localOut.sources || [];
                 this.history.push(aiMsg);
                 this.saveHistory();
                 return { userMsg, aiMsg };
-            } catch (error) {
-                console.warn('Fallo al consultar Gemini en vivo, aplicando Fallback local:', error);
-                fallbackTriggered = true;
             }
-        }
 
-        // Respuesta local desde Glosario si es una pregunta directa de definición sin nodo fuerte
-        if (!hasValidNode && hasStrongGlossary) {
-            const g = glossaryMatches[0];
-            aiMsg.text = `<p><strong>${g.term}</strong> <em>(${g.skill_name})</em>:</p><p class="mt-1.5">${g.definition}</p>`;
-            aiMsg.sources = [{
-                title: `${g.source} (Glosario)`,
-                category: g.category,
-                page: g.page || null,
-                pdf_path: ''
-            }];
+            // Modo Gemini API en vivo con grounding progresivo + historial multi-turno stateless
+            let fallbackTriggered = false;
+            if (this.settings.useLiveLLM && this.settings.geminiApiKey && this.settings.geminiApiKey.trim() !== '') {
+                try {
+                    const topNodes = retrieved.filter(r => r.score >= 2.0).slice(0, 4);
+                    const llmResult = await this.callGeminiAPI(cleanUserText, topNodes, loadedSkills, glossaryMatches, continuedContextLabel);
+                    aiMsg.structured = llmResult.structured;
+                    aiMsg.text = llmResult.text;
+                    aiMsg.sources = llmResult.sources;
+                    this.history.push(aiMsg);
+                    this.saveHistory();
+                    return { userMsg, aiMsg };
+                } catch (error) {
+                    console.warn('Fallo al consultar Gemini en vivo, aplicando Fallback local:', error);
+                    fallbackTriggered = true;
+                }
+            }
+
+            // Respuesta local estructurada (4 bloques + calibración epistémica)
+            const localResult = this.buildLocalStructuredAnswer(
+                cleanUserText,
+                topCandidate,
+                loadedSkills,
+                glossaryMatches,
+                { hasValidNode, hasStrongGlossary, fallbackTriggered, continuedContextLabel }
+            );
+            aiMsg.structured = localResult.structured;
+            aiMsg.text = localResult.structured.main_response;
+
+            if (localResult.sources) {
+                aiMsg.sources = localResult.sources;
+            } else {
+                const primaryNode = topCandidate.node;
+                aiMsg.sources = [{
+                    title: primaryNode.source,
+                    category: primaryNode.category,
+                    page: primaryNode.page || null,
+                    skill_title: primaryNode.skill_title || null,
+                    pdf_path: this.formatPdfLink(primaryNode.pdf_path, primaryNode.page)
+                }];
+
+                if (
+                    retrieved.length > 1 &&
+                    retrieved[1].score > (topCandidate.score * 0.6) &&
+                    retrieved[1].node.id !== primaryNode.id
+                ) {
+                    const secondaryNode = retrieved[1].node;
+                    aiMsg.sources.push({
+                        title: secondaryNode.source,
+                        category: secondaryNode.category,
+                        page: secondaryNode.page || null,
+                        skill_title: secondaryNode.skill_title || null,
+                        pdf_path: this.formatPdfLink(secondaryNode.pdf_path, secondaryNode.page)
+                    });
+                }
+            }
+
+            this.history.push(aiMsg);
+            this.saveHistory();
+            return { userMsg, aiMsg };
+        } catch (unexpectedErr) {
+            console.error('[SAMGP Chatbot Engine] Error procesando consulta:', unexpectedErr);
+            aiMsg.structured = this.buildStructuredResponse({
+                status: 'error',
+                epistemicHeader: 'No pudimos procesar tu pregunta:',
+                keyPoint: 'Ocurrió un inconveniente técnico al analizar tu consulta.',
+                mainResponse: '<p>Por favor, intenta precisar mejor tu consulta o vuelve a intentarlo en unos segundos.</p>',
+                practicalTip: 'Si el problema persiste, puedes derivar tu consulta a la UPP desde el formulario de Contacto.',
+                originalQuery: cleanUserText,
+                canEscalate: true,
+                usedLiveLLM: false,
+                fallbackTriggered: false
+            });
+            aiMsg.text = aiMsg.structured.main_response;
             this.history.push(aiMsg);
             this.saveHistory();
             return { userMsg, aiMsg };
         }
-
-        // Respuesta estándar local de alta precisión
-        aiMsg.text = topCandidate.node.answer;
-        if (fallbackTriggered) {
-            aiMsg.text = `<div class="mb-3 p-3 bg-amber-50 border-l-4 border-amber-500 rounded-r-xl text-amber-900 text-xs flex items-start gap-2.5 shadow-sm">
-                            <span class="text-base leading-none shrink-0">⚠️</span>
-                            <div>
-                                <strong class="block font-bold">Mecanismo de Resiliencia Activado (Fallback Local)</strong>
-                                No se pudo conectar con Google Gemini en vivo. El sistema respondió automáticamente desde las Skills locales sin interrupción.
-                            </div>
-                          </div>` + aiMsg.text;
-        }
-
-        const primaryNode = topCandidate.node;
-        aiMsg.sources = [{
-            title: primaryNode.source,
-            category: primaryNode.category,
-            page: primaryNode.page || null,
-            skill_title: primaryNode.skill_title || null,
-            pdf_path: this.formatPdfLink(primaryNode.pdf_path, primaryNode.page)
-        }];
-
-        if (
-            retrieved.length > 1 &&
-            retrieved[1].score > (topCandidate.score * 0.6) &&
-            retrieved[1].node.id !== primaryNode.id
-        ) {
-            const secondaryNode = retrieved[1].node;
-            aiMsg.sources.push({
-                title: secondaryNode.source,
-                category: secondaryNode.category,
-                page: secondaryNode.page || null,
-                skill_title: secondaryNode.skill_title || null,
-                pdf_path: this.formatPdfLink(secondaryNode.pdf_path, secondaryNode.page)
-            });
-        }
-
-        this.history.push(aiMsg);
-        this.saveHistory();
-        return { userMsg, aiMsg };
     }
 
-    async callGeminiAPI(userPrompt, topNodes, loadedSkills = [], glossaryMatches = []) {
+    getGeminiEndpoints(apiKey) {
+        const encodedKey = encodeURIComponent(apiKey);
+        const candidates = [
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodedKey}`,
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${encodedKey}`
+        ];
+        if (apiKey.startsWith('AQ.')) {
+            candidates.push(
+                `https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=${encodedKey}`
+            );
+        }
+        return candidates;
+    }
+
+    async callGeminiAPI(userPrompt, topNodes, loadedSkills = [], glossaryMatches = [], continuedContextLabel = null) {
         const apiKey = this.settings.geminiApiKey.trim();
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${apiKey}`;
+        const endpoints = this.getGeminiEndpoints(apiKey);
 
         const primaryCategory = topNodes[0]?.node?.category;
         const primarySkill = loadedSkills.find(s => s.skill_meta?.category === primaryCategory);
+        const fallbackKeyPoint = topNodes[0]?.node?.key_point
+            || primarySkill?.decision_rules?.[0]
+            || topNodes[0]?.node?.title
+            || '';
+        const fallbackTip = topNodes[0]?.node?.practical_tip
+            || primarySkill?.decision_rules?.[1]
+            || CATEGORY_PRACTICAL_TIPS[primaryCategory]
+            || CATEGORY_PRACTICAL_TIPS.default;
+
         const rulesText = primarySkill?.decision_rules?.length
             ? `REGLAS DE DECISIÓN (${primarySkill.skill_meta.name}):\n- ${primarySkill.decision_rules.join('\n- ')}\n\n`
             : '';
@@ -637,46 +1021,98 @@ class SAMGPChatbotEngine {
             : '';
 
         const nodesText = topNodes.map((item, idx) => {
-            const cleanBody = (item.node.answer || '').replace(/<[^>]*>?/gm, ' ').replace(/\s+/g, ' ').trim();
+            const cleanBody = this.stripHtml(item.node.answer || '');
             const pageInfo = item.node.page ? ` [Pág. ${item.node.page}]` : '';
             return `--- FUENTE ${idx + 1}: ${item.node.source}${pageInfo} ---\n${cleanBody}\n`;
         }).join('\n');
 
         const systemPrompt = `Eres el Asistente Virtual Especializado del Sistema Administrativo de Modernización de la Gestión Pública (SAMGP), Instructivos Operativos AGROIDEAS y Marco de Inteligencia Artificial del Perú (AGROIDEAS - MIDAGRI).
-Responde en HTML limpio (<p>, <strong>, <ul>, <ol>, <li>), de forma rigurosa, concisa e institucional.
 Instrucción Innegociable: Responde EXCLUSIVAMENTE usando el contexto de Skills Normativas proporcionado, citando norma, artículo o página exacta. Si una referencia corresponde a la cohorte EEMRI 2023, acláralo explícitamente frente a EEMRI 2024.
+Si el contexto recuperado NO contiene una regla explícita para responder la pregunta, usa "status": "no_data" e indica qué referencia parcial existe.
+
+Devuelve ÚNICAMENTE un objeto JSON válido con esta estructura exacta (sin texto fuera del JSON):
+{
+  "status": "success" o "no_data",
+  "key_point": "Conclusión o regla directa en 1 a 2 líneas de texto plano.",
+  "main_response": "Desarrollo riguroso en HTML limpio (solo <p>, <strong>, <em>, <ul>, <ol>, <li>, <br>).",
+  "practical_tip": "Recomendación operativa concreta para el servidor público en 1 a 2 líneas de texto plano."
+}
 
 ${rulesText}${glossaryText}CONTEXTO RECUPERADO:
 ${nodesText}`;
 
+        const historyTurns = this.buildGeminiHistory();
+        const contents = [
+            ...historyTurns,
+            { role: 'user', parts: [{ text: userPrompt }] }
+        ];
+
         const payload = {
-            contents: [{
-                parts: [
-                    { text: systemPrompt },
-                    { text: `Pregunta del usuario: ${userPrompt}` }
-                ]
-            }],
+            systemInstruction: {
+                parts: [{ text: systemPrompt }]
+            },
+            contents,
             generationConfig: {
                 temperature: 0.2,
-                maxOutputTokens: 1024
+                maxOutputTokens: 1200,
+                responseMimeType: 'application/json'
             }
         };
 
-        const response = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-        });
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), GEMINI_TIMEOUT_MS);
 
-        if (!response.ok) {
-            throw new Error(`Gemini API HTTP status ${response.status}`);
+        let data;
+        try {
+            let lastStatus = null;
+            let lastErrorBody = '';
+            for (let i = 0; i < endpoints.length; i++) {
+                const url = endpoints[i];
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload),
+                    signal: controller.signal
+                });
+
+                if (response.ok) {
+                    data = await response.json();
+                    break;
+                }
+
+                lastStatus = response.status;
+                try {
+                    lastErrorBody = await response.text();
+                } catch (_) {
+                    lastErrorBody = '';
+                }
+
+                if ([403, 404, 429, 503].includes(response.status) && i < endpoints.length - 1) {
+                    continue;
+                }
+
+                throw new Error(`Gemini API HTTP status ${response.status}${lastErrorBody ? `: ${lastErrorBody.slice(0, 300)}` : ''}`);
+            }
+
+            if (!data) {
+                throw new Error(`Gemini API HTTP status ${lastStatus || 'unknown'}${lastErrorBody ? `: ${lastErrorBody.slice(0, 300)}` : ''}`);
+            }
+        } finally {
+            clearTimeout(timeoutId);
         }
 
-        const data = await response.json();
-        const generatedText = data.candidates?.[0]?.content?.parts?.[0]?.text || '<p>Lo siento, no pude procesar la respuesta con la API en vivo.</p>';
+        const generatedRaw = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        const structured = this.parseGeminiStructuredOutput(
+            generatedRaw,
+            userPrompt,
+            fallbackKeyPoint,
+            fallbackTip,
+            continuedContextLabel
+        );
 
         return {
-            text: generatedText + `<div class="mt-3 pt-2 border-t border-slate-200/60 text-xs text-slate-500 italic">✨ Respuesta generada en vivo por Google Gemini con grounding progresivo de Skills SAMGP.</div>`,
+            structured,
+            text: structured.main_response,
             sources: topNodes.map(i => ({
                 title: i.node.source,
                 category: i.node.category,
@@ -698,12 +1134,21 @@ ${nodesText}`;
 
         const body = this.history.map(msg => {
             const who = msg.sender === 'user' ? '👤 CONSULTA CIUDADANA/SERVIDOR' : '🤖 ASISTENTE SAMGP (RESPUESTA LEGAL)';
-            const cleanText = msg.text.replace(/<[^>]*>?/gm, ' ').replace(/\s+/g, ' ').trim();
+            let contentText = '';
+            if (msg.sender === 'ai' && msg.structured) {
+                const blocks = [];
+                if (msg.structured.key_point) blocks.push(`🎯 Punto Clave: ${this.stripHtml(msg.structured.key_point)}`);
+                if (msg.structured.main_response) blocks.push(this.stripHtml(msg.structured.main_response));
+                if (msg.structured.practical_tip) blocks.push(`💡 Consejo Práctico: ${this.stripHtml(msg.structured.practical_tip)}`);
+                contentText = blocks.join('\n   ');
+            } else {
+                contentText = this.stripHtml(msg.text || '');
+            }
             let sourcesInfo = '';
             if (msg.sources && msg.sources.length > 0) {
-                sourcesInfo = `\n   📚 Fuentes citadas:\n` + msg.sources.map(s => `      - ${s.title}`).join('\n');
+                sourcesInfo = `\n   📚 Fuentes citadas:\n` + msg.sources.map(s => `      - ${s.title}${s.page ? ` (Pág. ${s.page})` : ''}`).join('\n');
             }
-            return `[${msg.timestamp}] ${who}:\n   ${cleanText}${sourcesInfo}\n------------------------------------------------------------------------\n`;
+            return `[${msg.timestamp}] ${who}:\n   ${contentText}${sourcesInfo}\n------------------------------------------------------------------------\n`;
         }).join('\n');
 
         return header + body;

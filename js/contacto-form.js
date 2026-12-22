@@ -214,14 +214,53 @@ function contactoSetEndpointUrl(url) {
     CONTACTO_WEBAPP_URL = String(url || '').trim();
 }
 
+function contactoPrefillFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const origen = String(params.get('origen') || '').trim().toLowerCase();
+    const asunto = String(params.get('asunto') || '').trim().toLowerCase();
+    const consulta = String(params.get('consulta') || '').trim();
+
+    if (!origen && !asunto && !consulta) return;
+
+    const asuntoEl = document.getElementById('asunto');
+    if (asuntoEl && asunto && Object.prototype.hasOwnProperty.call(CONTACTO_ASUNTO_LABELS, asunto)) {
+        asuntoEl.value = asunto;
+    }
+
+    const mensajeEl = document.getElementById('mensaje');
+    if (mensajeEl && consulta) {
+        const clamped = consulta.slice(0, 2600);
+        const prefix = origen === 'chatbot'
+            ? `Consulta derivada desde el Asistente Virtual SAMGP:\n"${clamped}"\n\nDetalle adicional: `
+            : clamped;
+        mensajeEl.value = prefix.slice(0, 3000);
+    }
+
+    if (origen === 'chatbot') {
+        contactoShowStatus(
+            'warning',
+            'Consulta derivada desde el Asistente Virtual SAMGP',
+            'Hemos prellenado tu consulta en el formulario. Completa tus datos y envíala para que un especialista de la UPP te atienda.'
+        );
+        const nombreEl = document.getElementById('nombre');
+        if (nombreEl && typeof nombreEl.focus === 'function') nombreEl.focus();
+    }
+
+    if (window.history && typeof window.history.replaceState === 'function') {
+        window.history.replaceState({}, document.title, window.location.pathname);
+    }
+}
+
 function initContactoForm() {
     const form = document.getElementById('contactoForm');
     if (!form) return;
     form.addEventListener('submit', contactoSubmitHandler);
+    contactoPrefillFromUrl();
 }
 
 window.contactoValidatePayload = contactoValidatePayload;
 window.contactoSetEndpointUrl = contactoSetEndpointUrl;
 window.contactoSubmitHandler = contactoSubmitHandler;
+window.contactoPrefillFromUrl = contactoPrefillFromUrl;
 
 document.addEventListener('DOMContentLoaded', initContactoForm);

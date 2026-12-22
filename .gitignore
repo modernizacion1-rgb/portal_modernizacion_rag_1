@@ -52,3 +52,6 @@ Desktop.ini
 ~$*
 *.tmp
 *.bak
+
+# 7. Carpeta de prueba de Chatbot
+.Test_Chatbot/

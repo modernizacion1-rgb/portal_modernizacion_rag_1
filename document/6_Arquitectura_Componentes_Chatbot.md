@@ -1,6 +1,6 @@
 # Arquitectura de Componentes del Asistente Virtual (Chatbot SAMGP al 2030)
 
-> **Versión documentada:** `2026.11` (11 módulos / 49 nodos curados / 2,308 nodos progresivos — Perfil adaptativo `5W+2H` Ola 1 en M3, M4, M5, M6 y M10)  
+> **Versión documentada:** `2026.12` (11/11 módulos `5W+2H` / 56 nodos curados / 2,315 nodos progresivos — Ola 1 + Ola 2 completas)  
 > **Enfoque:** Explicación técnica e integral de cada componente que interviene en las respuestas del Asistente Virtual (`chatbot.html`), cómo se relacionan entre sí y cómo mantener actualizado el corpus normativo.  
 > **Documentos complementarios:** Para una reseña específica del paradigma y anatomía de las *Skills* en el proyecto, véase [`7_Resena_Skills_en_el_Proyecto.md`](./7_Resena_Skills_en_el_Proyecto.md). Para el **Proxy Serverless Seguro de Gemini** (`Google Apps Script + PropertiesService`), véase [`10_Proxy_Serverless_Gemini_Chatbot.md`](./10_Proxy_Serverless_Gemini_Chatbot.md).
 
@@ -70,9 +70,9 @@ Es la base de conocimiento estática que el servidor web entrega al navegador me
 
 | Archivo | Rol en el sistema | Contenido y tamaño |
 | :--- | :--- | :--- |
-| **`data/skills/index_router.json`** | Enrutador maestro ligero (Etapa 1) | Metadatos (`version: "2026.11"`), 12 categorías (`all` + `0..10`), palabras clave de enrutamiento, códigos normativos y vista previa de reglas. |
-| **`data/chatbot_knowledge.json`** | Corpus ejecutivo de arranque rápido | **49 nodos curados** de alta síntesis (Ley 27658, PNMGP 2030, GxP, GCS, Conocimiento, Innovación, ROF/MOP, Instructivos AGROIDEAS, IA, Estructura Funcional AGROIDEAS + **8 guías operativas `5W+2H` de Ola 1**). |
-| **`data/skills/skill_00_*.json` … `skill_10_*.json`** | 11 Skills modulares compactas (Etapa 2) | **2,308 nodos progresivos** (49 curados + 2,259 extraídos literales intactos), `decision_rules`, `glossary` y `normative_sources`. |
+| **`data/skills/index_router.json`** | Enrutador maestro ligero (Etapa 1) | Metadatos (`version: "2026.12"`), 12 categorías (`all` + `0..10`), palabras clave de enrutamiento, códigos normativos y vista previa de reglas. |
+| **`data/chatbot_knowledge.json`** | Corpus ejecutivo de arranque rápido | **56 nodos curados** de alta síntesis (Ley 27658, PNMGP 2030, SAMGP, GxP, GCS, Conocimiento, Innovación, ROF/MOP, Instructivos AGROIDEAS, IA, Estructura Funcional AGROIDEAS + **15 guías operativas `5W+2H` de Ola 1 y Ola 2**). |
+| **`data/skills/skill_00_*.json` … `skill_10_*.json`** | 11 Skills modulares compactas (Etapa 2) | **2,315 nodos progresivos** (56 curados + 2,259 extraídos literales intactos), `decision_rules`, `glossary` y `normative_sources`. |
 
 ---
 
@@ -81,9 +81,9 @@ Es la base de conocimiento estática que el servidor web entrega al navegador me
 Implementado en la clase **`SAMGPChatbotEngine`** y expuesto globalmente como **`window.SAMGPChatbot`**. Es el cerebro que recibe la consulta, decide qué cargar, puntúa los candidatos y construye la respuesta.
 
 #### A. Gestión de Estado y Almacenamiento
-- **`LocalStorage` versionado (`CURRENT_VERSION = "2026.11"`):** Almacena únicamente los datos ligeros:
-  - `samgp_knowledge_base` (49 nodos ejecutivos)
-  - `samgp_skills_router_v2026_11` (eliminando automáticamente claves obsoletas como `v2026_8`, `v2026_9` y `v2026_10`)
+- **`LocalStorage` versionado (`CURRENT_VERSION = "2026.12"`):** Almacena únicamente los datos ligeros:
+  - `samgp_knowledge_base` (56 nodos ejecutivos)
+  - `samgp_skills_router_v2026_12` (eliminando automáticamente claves obsoletas como `v2026_8`..`v2026_11`)
   - `samgp_chat_history` (conversación persistente del usuario)
   - `samgp_chatbot_settings` (`useLiveLLM`, `geminiApiKey`, `activeCategory`)
 - **Protección de cuota (`safeSetStorage`):** Captura `QuotaExceededError` sin romper la interfaz.

@@ -53,10 +53,10 @@ const CATEGORY_PRACTICAL_TIPS = {
 
 class SAMGPChatbotEngine {
     constructor() {
-        this.CURRENT_VERSION = '2026.11';
+        this.CURRENT_VERSION = '2026.12';
         this.STORAGE_KEYS = {
             KNOWLEDGE: 'samgp_knowledge_base',
-            ROUTER: 'samgp_skills_router_v2026_11',
+            ROUTER: 'samgp_skills_router_v2026_12',
             HISTORY: 'samgp_chat_history',
             SETTINGS: 'samgp_chatbot_settings'
         };
@@ -96,6 +96,7 @@ class SAMGPChatbotEngine {
                 localStorage.removeItem('samgp_skills_router_v2026_8');
                 localStorage.removeItem('samgp_skills_router_v2026_9');
                 localStorage.removeItem('samgp_skills_router_v2026_10');
+                localStorage.removeItem('samgp_skills_router_v2026_11');
             } catch (_) {}
 
             const [kbData, routerData] = await Promise.all([

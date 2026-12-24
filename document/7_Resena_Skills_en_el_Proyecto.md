@@ -144,7 +144,7 @@ Cada una de las **10 Macro-Skills** (`skill_00` a `skill_09`) replica lo mejor d
 
 ---
 
-## 7. Enriquecimiento Estratificado Flexible `5W+2H` (`v2026.11` — Ola 1)
+## 7. Enriquecimiento Estratificado Flexible `5W+2H` (`v2026.12` — 11/11 Skills Completas: Ola 1 + Ola 2)
 
 Para responder con rigor práctico a consultas de implementación sin alterar la evidencia literal de los documentos oficiales, se adoptó una **estrategia modular por olas**:
 
@@ -156,7 +156,13 @@ Para responder con rigor práctico a consultas de implementación sin alterar la
   - **M5 Gestión del Conocimiento (`NT N° 001-2025-PCM/SGP`):** `node_007` alineado a **6 fases oficiales** + `+2` nodos (`node_007_a` guía `5W+2H`, 6 criterios concurrentes, ≤15 días calendario; `node_007_b` 6 Anexos, Espacios Seguros 30–45 min ≤8 servidores).
   - **M6 Innovación Pública (`NT N° 003-2025-PCM-SGP`):** `node_008` alineado a **3 etapas** + `+2` nodos (`node_008_a` guía `5W+2H`, 15 días hábiles FIIP, rúbrica 3–12 pts, ciclos ≥3 sem./≥6 meses, reportes semestrales; `node_008_b` Facilitador Ágil/Ejecutores y Anexos 1–10).
   - **M10 Estructura Funcional AGROIDEAS (`MOP RM N° 0188-2025-MIDAGRI`):** `+1` matriz `5W+2H` (`node_028`) de articulación entre SAMGP, 13 procesos Nivel 0 y 25 Unidades Regionales.
-- **Ola 2 planificada:** Módulos restantes (`M0` Marco General, `M1` PNMGP 2030, `M2` Reglamento SAMGP, `M7` Organización del Estado, `M8` Instructivos Operativos y `M9` Inteligencia Artificial).
+- **Ola 2 completada (`v2026.12` — `56` nodos curados / `2,315` nodos totales):**
+  - **M0 Marco General (`Ley N° 27658` / `DS N° 030-2002-PCM`):** `+1` guía `5W+2H` (`node_001_a`: opinión SGP 15 días hábiles, convenios MEF 30 días, Art. 6-A).
+  - **M1 PNMGP 2030 (`DS N° 103-2022-PCM`):** `+1` guía `5W+2H` (`node_003_a`: componentes modelo conceptual, AIR, seguimiento y brechas).
+  - **M2 Reglamento SAMGP (`DS N° 123-2018-PCM`):** `node_004` corregido (`SGTD`) + `+1` guía `5W+2H` (`node_004_a`: medios del sistema y gobernanza interna).
+  - **M7 Organización del Estado (`DS N° 054-2018-PCM` / `OTV N° 001-2025`):** `+1` guía `5W+2H` (`node_009_a`: estructura MOP Art. 54, 3 niveles organizacionales aplicables a ROF/MOP, Art. 57).
+  - **M8 Instructivos Operativos (`RDE 114-2026` / `RDE 260-2023`):** **`node_012_b` corregido** a `80%/65%/50%` hasta `12 UIT/año` (`DS N° 011-2024-MIDAGRI`, reemplazando el valor legacy `70%/50%/30%`); **`node_015_b` corregido** a la **Tabla 3 oficial** (`<125 UIT: 80% / 100 UIT`; `125–286 UIT: 70% / 200 UIT`; `>286 UIT: 60% / 300 UIT`); `+2` guías `5W+2H` (`node_012_c` Gestión Empresarial y `node_015_c` PNT).
+  - **M9 Inteligencia Artificial (`DS N° 115-2025-PCM`):** `+1` guía `5W+2H` (`node_020_b`: **Cronograma obligatorio Primera DCF** ≤1/≤2/≤3 años, Ley 29733 y SGIA ISO/IEC 42001).
 
 ---
 

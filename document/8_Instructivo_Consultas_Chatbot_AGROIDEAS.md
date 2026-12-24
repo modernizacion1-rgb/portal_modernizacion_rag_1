@@ -37,7 +37,7 @@ El Asistente Virtual responde **estrictamente** con base en los **10 módulos no
 | **5** | `5. Gestión Conocimiento` | RSGP N° 001-2025-PCM/SGP y Alcances Web | Las 4 fases (Identificación, Captura, Organización y Transferencia), conocimiento tácito/explícito y buenas prácticas. |
 | **6** | `6. Innovación Pública` | RSGP N° 007-2025-PCM/SGP, Anexos 1–10, Toolkit y Lineamientos | Ciclo de innovación, empatía, co-creación, prototipado, pilotaje y escalamiento. |
 | **7** | `7. Organización Estado` | Ley N° 29158 (LOPE), DS N° 054-2018-PCM, Lineamientos 02-2020 (RSGP 005-2020), OV-08-08-2025 | Diferencia entre `ROF` y `MOP`, niveles organizacionales y diseño institucional. |
-| **8** | `8. Instructivos Operativos` | Asociatividad (`RDE 008-2020`), Gestión Empresarial (`RDE 114-2026`), Formas Asociativas (`RDE 015-2020`), `EEMRI 2024` / `2023`, Adopción de Tecnología (`RDE 260-2023`) | Elegibilidad, perfil y cofinanciamiento del gerente (70%/50%/30%), requisitos de OAM (70% mujeres), gastos elegibles y no elegibles PNT, porcentajes por UIT y anexos. |
+| **8** | `8. Instructivos Operativos` | Asociatividad (`RDE 008-2020`), Gestión Empresarial (`RDE 114-2026`), Formas Asociativas (`RDE 015-2020`), `EEMRI 2024` / `2023`, Adopción de Tecnología (`RDE 260-2023`) | Elegibilidad, perfil y cofinanciamiento del gerente (80%/65%/50% hasta 12 UIT/año por 3 años), requisitos de OAM (70% mujeres), gastos elegibles y escala oficial PNT (Tabla 3: <125 / 125–286 / >286 UIT) y anexos. |
 | **9** | `9. Inteligencia Artificial` | Ley N° 31814, DS N° 115-2025-PCM, ENIA 2026-2030 (`RM 152-2026-PCM`), ISO/IEC 42001, Marco SIPA y Guías IA (Documentos, Web, Gemini, NotebookLM, Antigravity) | Principios y Autoridad Nacional (SGTD), roles institucionales (CGTD y oficiales), clasificación de riesgos (Uso indebido, Riesgo alto, Riesgo aceptable), ejes ENIA, SGIA, prompting y fases SIPA. |
 
 > [!WARNING]
@@ -161,9 +161,9 @@ Todas las consultas siguientes están alineadas al corpus verificado **`v2026.9`
 
 ---
 
-## 8. Consultas Conceptuales Directas vs. Consultas Operativas `5W+2H` (`v2026.11` — Ola 1)
+## 8. Consultas Conceptuales Directas vs. Consultas Operativas `5W+2H` (`v2026.12` — 11/11 Skills Completas)
 
-A partir de la versión **`v2026.11`**, el Asistente Virtual (tanto en las **Skills de Ola 1** — M3, M4, M5, M6 y M10 — como en el *system prompt* adaptativo de Gemini) ajusta automáticamente el formato de la respuesta según tu pregunta:
+A partir de la versión **`v2026.12`**, las **11/11 Skills Normativas** (Ola 1 + Ola 2) y el *system prompt* adaptativo de Gemini ajustan automáticamente el formato de la respuesta según tu pregunta:
 
 | Tipo de consulta | Cómo detectarlo en tu pregunta | Estilo de respuesta esperado | Ejemplo listo para usar |
 | :--- | :--- | :--- | :--- |
@@ -176,6 +176,14 @@ A partir de la versión **`v2026.11`**, el Asistente Virtual (tanto en las **Ski
 - **M5 Conocimiento:** *"¿Cómo implementar las 6 fases de Gestión del Conocimiento (NT N° 001-2025)?"*
 - **M6 Innovación:** *"¿Cuál es el plazo y puntaje de evaluación de una Ficha de Iniciativa de Innovación Pública (FIIP)?"*
 - **M10 AGROIDEAS:** *"¿Cómo se articula el SAMGP en la estructura funcional de AGROIDEAS (MOP RM N° 0188-2025)?"*
+
+**Ejemplos operativos `5W+2H` habilitados en Ola 2:**
+- **M0 Marco General:** *"¿Cómo se aplica la Ley N° 27658 y qué plazos fija el DS N° 030-2002-PCM?"*
+- **M1 PNMGP 2030:** *"¿Cómo implementar y hacer seguimiento a la PNMGP al 2030 (DS N° 103-2022-PCM)?"*
+- **M2 Reglamento SAMGP:** *"¿Cómo se implementa y articula el SAMGP en una entidad pública?"*
+- **M7 Organización Estado:** *"¿Cómo elaborar y aprobar un ROF o MOP y determinar niveles organizacionales (DS N° 054-2018 y OTV 2025)?"*
+- **M8 Instructivos (GE y PNT):** *"¿Cómo tramitar paso a paso el incentivo de Gestión Empresarial (RDE N° 114-2026)?"* · *"¿Cuál es el proceso y escala de cofinanciamiento del PNT — Adopción de Tecnología (RDE N° 260-2023)?"*
+- **M9 Inteligencia Artificial:** *"¿Cuál es el cronograma obligatorio y pasos para implementar la IA en entidades públicas (DS N° 115-2025-PCM)?"*
 
 ---
 

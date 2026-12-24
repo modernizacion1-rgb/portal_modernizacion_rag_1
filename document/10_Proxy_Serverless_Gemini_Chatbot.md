@@ -2,7 +2,7 @@
 
 > **Alcance:** Arquitectura de seguridad, contrato JSON, código fuente completo de referencia y manual operativo del **Proxy Serverless Seguro en Google Apps Script (`PropertiesService`)** que conecta el Asistente Virtual SAMGP ([`chatbot.html`](../chatbot.html)) con Google Gemini sin exponer claves API en el navegador ni en GitHub.  
 > **Documentos complementarios:** [`6_Arquitectura_Componentes_Chatbot.md`](./6_Arquitectura_Componentes_Chatbot.md) · [`7_Resena_Skills_en_el_Proyecto.md`](./7_Resena_Skills_en_el_Proyecto.md) · [`9_Formulario_Contacto_Google_Apps_Script.md`](./9_Formulario_Contacto_Google_Apps_Script.md)  
-> **Última actualización:** 24/12/2026 | **Versión de motor:** `2026.11` | **Perfil de prompt:** `5W2H-adaptativo-v2026.11`
+> **Última actualización:** 24/12/2026 | **Versión de motor:** `2026.12` | **Perfil de prompt activo en v5:** `5W2H-adaptativo-v2026.11` *(compatible al 100% con `v2026.12`)*
 
 ---
 

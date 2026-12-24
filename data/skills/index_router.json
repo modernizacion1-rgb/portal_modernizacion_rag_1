@@ -1,14 +1,14 @@
 {
   "metadata": {
     "title": "Enrutador Progresivo de Skills Normativas SAMGP 2026",
-    "version": "2026.11",
+    "version": "2026.12",
     "last_updated": "2026-12-24",
     "total_modules": 11,
     "pdfs_on_disk": 95,
     "unique_pdfs": 94,
     "deduplicated_pdfs": 1,
     "scanned_metadata_pdfs": 11,
-    "total_nodes": 2308
+    "total_nodes": 2315
   },
   "categories": [
     {
@@ -97,7 +97,7 @@
         "al servicio del ciudadano"
       ],
       "sources_count": 2,
-      "total_nodes": 56,
+      "total_nodes": 57,
       "decision_rules_preview": [
         "La finalidad de la Ley N° 27658 es elevar la eficiencia del Estado y mejorar la atención ciudadana optimizando recursos públicos.",
         "Toda decisión administrativa y rediseño de procesos debe orientarse a la generación de Valor Público para las personas."
@@ -134,7 +134,7 @@
         "version amigable"
       ],
       "sources_count": 5,
-      "total_nodes": 550,
+      "total_nodes": 551,
       "decision_rules_preview": [
         "La PNMGP al 2030 (DS N° 103-2022-PCM) articula 4 Objetivos Prioritarios: OP1 Políticas públicas, OP2 Gestión interna eficiente, OP3 Servicios de calidad y OP4 Estado abierto e innovador.",
         "Aplicar transversalmente los enfoques Territorial, Gobierno Abierto/Gobernanza y Derechos Humanos/Inclusión."
@@ -166,7 +166,7 @@
         "servir"
       ],
       "sources_count": 1,
-      "total_nodes": 2,
+      "total_nodes": 3,
       "decision_rules_preview": [
         "La Secretaría de Gestión Pública (SGP) de la PCM es el ente rector técnico-normativo del SAMGP a nivel nacional.",
         "El Reglamento (DS N° 123-2018-PCM) aplica obligatoriamente a todos los poderes del Estado, organismos públicos y gobiernos regionales/locales."
@@ -342,10 +342,10 @@
         "ov-08-08-2025"
       ],
       "sources_count": 5,
-      "total_nodes": 292,
+      "total_nodes": 293,
       "decision_rules_preview": [
-        "El ROF formaliza la estructura orgánica de entidades; el MOP regula programas (como AGROIDEAS), proyectos especiales y unidades desconcentradas.",
-        "Aplicar la Ley N° 29158 (LOPE), el DS N° 054-2018-PCM y los Lineamientos N° 02-2020-SGP (RSGP N° 005-2020) para evitar duplicidad de funciones."
+        "El ROF formaliza la estructura orgánica de entidades; el MOP regula programas (como AGROIDEAS), proyectos especiales y unidades desconcentradas (DS N° 054-2018-PCM, Art. 53).",
+        "Aplicar la Ley N° 29158 (LOPE), el DS N° 054-2018-PCM (mod. DS N° 064-2021-PCM) y los Lineamientos N° 02-2020-SGP (RSGP N° 005-2020) para evitar duplicidad de funciones."
       ]
     },
     {
@@ -404,10 +404,10 @@
         "plan de negocio"
       ],
       "sources_count": 23,
-      "total_nodes": 255,
+      "total_nodes": 257,
       "decision_rules_preview": [
-        "Gestión Empresarial: rige la RDE N° 114-2026 (reemplaza a la derogada RDE N° 013-2020); cofinanciamiento degresivo de hasta 36 meses (70%/50%/30%).",
-        "Adopción de Tecnología (PNT): rige la RDE N° 260-2023; cofinanciamiento según UIT (80%/20% hasta 15 UIT; 70%/30% de 15 a 50 UIT; 60%/40% más de 50 UIT con topes)."
+        "Gestión Empresarial: rige la RDE N° 114-2026 / IN N° 001-2026 (bajo DS N° 011-2024-MIDAGRI, reemplazando a la derogada RDE N° 013-2020); cofinanciamiento degresivo de hasta 3 años (36 meses) y hasta 12 UIT/año: Año 1 80%/20%, Año 2 65%/35%, Año 3 50%/50%. Subsanación SDA en máx. 10 días calendario; informe mensual/No Objeción en máx. 5 días calendario.",
+        "Adopción de Tecnología (PNT): rige la RDE N° 260-2023 (Tabla 3, pág. 12); 2 macroprocesos (7 procedimientos de formulación/evaluación + 4 de ejecución/monitoreo). Cofinanciamiento por tramos: <125 UIT hasta 80% (100 UIT AGROIDEAS / 20% OA); 125–286 UIT hasta 70% (200 UIT / 30% OA); >286 UIT hasta 60% (300 UIT / 40% OA). Reevaluación de subsanación de elegibilidad UR en máx. 10 días calendario (pág. 18)."
       ]
     },
     {
@@ -455,7 +455,7 @@
         "kit antigravity"
       ],
       "sources_count": 13,
-      "total_nodes": 568,
+      "total_nodes": 569,
       "decision_rules_preview": [
         "Autoridad Nacional en IA: PCM a través de la Secretaría de Gobierno y Transformación Digital (SGTD) — Ley N° 31814, Art. 4.",
         "Clasificación de riesgos (DS N° 115-2025-PCM, Arts. 22–24): Uso indebido (prohibido), Uso de riesgo alto (controles estrictos y supervisión humana) y Riesgo aceptable."

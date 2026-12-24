@@ -1,11 +1,11 @@
 {
   "metadata": {
     "title": "Corpus Normativo del Sistema Administrativo de Modernización de la Gestión Pública (SAMGP) al 2030",
-    "version": "2026.11",
+    "version": "2026.12",
     "last_updated": "2026-12-24",
     "total_modules": 11,
     "unique_pdfs": 94,
-    "total_nodes_indexed": 2308,
+    "total_nodes_indexed": 2315,
     "skills_router": "data/skills/index_router.json"
   },
   "categories": [
@@ -182,7 +182,7 @@
         "¿Cuáles son las materias del Sistema Administrativo de Modernización?",
         "¿Qué es el SAMGP y quién es su ente rector?"
       ],
-      "answer": "<p>El <strong>Decreto Supremo N° 123-2018-PCM</strong> aprueba el Reglamento del Sistema Administrativo de Modernización de la Gestión Pública (SAMGP). Este sistema es el conjunto de principios, normas, métodos y procedimientos que ordenan las actividades de modernización en todo el aparato estatal.</p><p><strong>Ente Rector y Ámbito de Competencia:</strong></p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Ente Rector:</strong> La <strong>Secretaría de Gestión Pública (SGP)</strong> de la Presidencia del Consejo de Ministros (PCM) ejerce la rectoría técnico-normativa del SAMGP a nivel nacional.</li><li><strong>Ámbito de Aplicación:</strong> Obligatorio para todos los poderes del Estado, ministerios, organismos públicos, gobiernos regionales y gobiernos locales.</li><li><strong>Materias que comprende el SAMGP:</strong><br>1. Estructura, organización y funcionamiento del Estado.<br>2. Gestión por Procesos.<br>3. Simplificación Administrativa y Calidad de Servicios.<br>4. Gestión del Conocimiento.<br>5. Innovación Pública y Gobierno Digital (articulado con Marcol).</li></ul>",
+      "answer": "<p>El <strong>Decreto Supremo N° 123-2018-PCM</strong> aprueba el Reglamento del Sistema Administrativo de Modernización de la Gestión Pública (SAMGP). Este sistema es el conjunto de principios, normas, métodos y procedimientos que ordenan las actividades de modernización en todo el aparato estatal.</p><p><strong>Ente Rector y Ámbito de Competencia:</strong></p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Ente Rector:</strong> La <strong>Secretaría de Gestión Pública (SGP)</strong> de la Presidencia del Consejo de Ministros (PCM) ejerce la rectoría técnico-normativa del SAMGP a nivel nacional.</li><li><strong>Ámbito de Aplicación:</strong> Obligatorio para todos los poderes del Estado, ministerios, organismos públicos, gobiernos regionales y gobiernos locales.</li><li><strong>Materias que comprende el SAMGP:</strong><br>1. Estructura, organización y funcionamiento del Estado.<br>2. Gestión por Procesos.<br>3. Simplificación Administrativa y Calidad de Servicios.<br>4. Gestión del Conocimiento.<br>5. Innovación Pública y Gobierno Digital (articulado con la Secretaría de Gobierno y Transformación Digital (SGTD)).</li></ul>",
       "quick_prompt": "¿Qué establece el Reglamento del SAMGP (DS N° 123-2018-PCM)?",
       "tier": "curated",
       "page": 1,
@@ -534,8 +534,8 @@
     {
       "id": "node_012_b",
       "category": "instructivos_agroideas",
-      "title": "Cofinanciamiento y Plazos (Gestión Empresarial)",
-      "source": "RDE N° 114-2026 - Montos y Plazos",
+      "title": "Cofinanciamiento y Plazos (Gestión Empresarial — RDE N° 114-2026 / DS N° 011-2024-MIDAGRI)",
+      "source": "RDE N° 114-2026 (IN N° 001-2026) y DS N° 011-2024-MIDAGRI, Art. 22 Cuadro N° 01",
       "pdf_path": "MARCO NORMATIVO SAMGP 2026/8. Instructivos/2. Instructivo Gestión Empresarial/RDE 114-2026/RDE_114_2026_INstructivo-para-incentivo-de-gestion-empresarial.pdf",
       "keywords": [
         "cofinanciamiento gerente",
@@ -555,7 +555,7 @@
         "¿Agroideas paga el sueldo del gerente?",
         "¿Cómo pido un gerente para mi asociacion?"
       ],
-      "answer": "<p>El cofinanciamiento de la plaza de gerencia dura hasta un máximo de <strong>3 años (36 meses)</strong> y se otorga de forma degresiva:</p><ul class='list-disc pl-5 mt-2 space-y-1'><li><strong>Año 1:</strong> AGROIDEAS cofinancia hasta el 70% del sueldo (máximo mensual topado).</li><li><strong>Año 2:</strong> AGROIDEAS cofinancia hasta el 50%.</li><li><strong>Año 3:</strong> AGROIDEAS cofinancia hasta el 30%.</li></ul><p>La organización agraria debe asumir el porcentaje restante como contrapartida líquida.</p>",
+      "answer": "<p>Conforme al <strong>DS N° 011-2024-MIDAGRI (Art. 22, Cuadro N° 01)</strong> y al instructivo vigente <strong>RDE N° 114-2026 (IN N° 001-2026)</strong>, el cofinanciamiento de la plaza de gerencia dura hasta un máximo de <strong>3 años (36 meses)</strong> y hasta <strong>12 UIT por año</strong>, de forma degresiva:</p><ul class='list-disc pl-5 mt-2 space-y-1'><li><strong>Año 1:</strong> AGROIDEAS cofinancia hasta el <strong>80%</strong> / OA aporta el <strong>20%</strong>.</li><li><strong>Año 2:</strong> AGROIDEAS cofinancia hasta el <strong>65%</strong> / OA aporta el <strong>35%</strong>.</li><li><strong>Año 3:</strong> AGROIDEAS cofinancia hasta el <strong>50%</strong> / OA aporta el <strong>50%</strong>.</li></ul><p class='mt-1.5'>La organización agraria asume el porcentaje restante como contrapartida.</p>",
       "quick_prompt": "¿Cuánto aporta AGROIDEAS para el gerente?",
       "tier": "curated",
       "page": 1,
@@ -788,8 +788,8 @@
     {
       "id": "node_015_b",
       "category": "instructivos_agroideas",
-      "title": "Porcentajes de Cofinanciamiento PNT",
-      "source": "RDE N° 260-2023 - Financiamiento PNT",
+      "title": "Porcentajes de Cofinanciamiento PNT (Tabla 3 — RDE N° 260-2023)",
+      "source": "RDE N° 260-2023 — Instructivo PNT, Tabla 3 (Pág. 12)",
       "pdf_path": "MARCO NORMATIVO SAMGP 2026/8. Instructivos/5. Instructivo para la Adopción de Tecnología/RDE 260-2023/4987670-instructivo-pnt.pdf",
       "keywords": [
         "porcentaje de cofinanciamiento pnt",
@@ -809,10 +809,10 @@
         "¿Cuánto debe aportar la organizacion agraria como contrapartida en PNT?",
         "¿Cuánto dinero tengo que poner yo para tecnologia?"
       ],
-      "answer": "<p>El porcentaje de cofinanciamiento se define según el monto del plan de negocio expresado en UIT:</p><ul class='list-disc pl-5 mt-2 space-y-1'><li><strong>Hasta 15 UIT:</strong> AGROIDEAS cofinancia hasta el 80%, y la organización aporta el 20%.</li><li><strong>De 15 a 50 UIT:</strong> AGROIDEAS cofinancia hasta el 70%, y la organización aporta el 30%.</li><li><strong>Más de 50 UIT:</strong> AGROIDEAS cofinancia hasta el 60% (con topes máximos por UIT establecidos anualmente), y la organización aporta el 40%.</li></ul>",
+      "answer": "<p>Según la <strong>Tabla 3 (Pág. 12) del Instructivo PNT (RDE N° 260-2023)</strong>, existen tres categorías de cofinanciamiento expresadas en UIT:</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Categoría 1 — Menor a 125 UIT:</strong> AGROIDEAS aporta hasta el <strong>80% (100 UIT)</strong> y la OA el <strong>20% (25 UIT)</strong>.</li><li><strong>Categoría 2 — Entre 125 y 286 UIT:</strong> AGROIDEAS aporta hasta el <strong>70% (200 UIT)</strong> y la OA el <strong>30% (86 UIT)</strong>.</li><li><strong>Categoría 3 — Mayor a 286 UIT:</strong> AGROIDEAS aporta hasta el <strong>60% (300 UIT)</strong> y la OA el <strong>40%</strong>.</li></ul><p class='mt-1.5'><em>Nota (DS N° 011-2024-MIDAGRI, Arts. 24–26):</em> el aporte máximo de AGROIDEAS es de hasta <strong>4 UIT por productor</strong> y hasta <strong>300 UIT por organización agraria</strong>.</p>",
       "quick_prompt": "¿Cuál es el porcentaje de cofinanciamiento del PNT?",
       "tier": "curated",
-      "page": 1,
+      "page": 12,
       "skill_id": "skill_08_instructivos_agroideas",
       "skill_title": "8. Instructivos Operativos"
     },
@@ -1113,6 +1113,212 @@
       "quick_prompt": "¿Cómo se articula el SAMGP en la estructura funcional de AGROIDEAS (MOP RM N° 0188-2025)?",
       "skill_id": "skill_10_estructura_agroideas",
       "skill_title": "10. Estructura Funcional AGROIDEAS"
+    },
+    {
+      "id": "node_001_a",
+      "category": "marco_modernizacion",
+      "tier": "curated",
+      "page": 2,
+      "title": "Guía Operativa 5W+2H: Aplicación Práctica de la Ley N° 27658 y su Reglamento (DS N° 030-2002-PCM)",
+      "source": "Ley N° 27658 (Arts. 2–6-A, mod. DL N° 1446) y DS N° 030-2002-PCM (Págs. 2–4)",
+      "pdf_path": "MARCO NORMATIVO SAMGP 2026/0. MARCO MODERNIZACION DE LA GESTION PUBLICA/LEY N°27658.pdf",
+      "keywords": [
+        "aplicar ley 27658",
+        "implementar modernizacion",
+        "ds 030-2002-pcm",
+        "plazo sgp 15 dias habiles",
+        "convenio de gestion mef",
+        "30 dias",
+        "fortalecimiento organizacional 6-a",
+        "duplicidad de funciones",
+        "5w2h ley 27658"
+      ],
+      "question_patterns": [
+        "¿Cómo se aplica en la práctica la Ley N° 27658 y su Reglamento (DS N° 030-2002-PCM)?",
+        "¿Qué plazos fija el DS N° 030-2002-PCM para opinión de la SGP y convenios de gestión?"
+      ],
+      "answer": "<p>Síntesis operativa <strong>5W+2H</strong> para aplicar la <strong>Ley N° 27658</strong> y su Reglamento (<strong>DS N° 030-2002-PCM</strong>):</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Qué:</strong> Establecer los principios, base legal, eliminación de duplicidades y mecanismos (incluido el <em>fortalecimiento organizacional</em>, Art. 6-A) para modernizar la gestión pública.</li><li><strong>Por qué:</strong> Obtener mayores niveles de eficiencia estatal, mejor atención a la ciudadanía y optimización de los recursos públicos (<em>Valor Público</em>).</li><li><strong>Quién:</strong> Todas las dependencias de la Administración Pública; la <strong>PCM/SGP</strong> evalúa y emite opinión técnica; el <strong>MEF</strong> participa conjuntamente en convenios de gestión; el Titular puede aprobar cambios bajo declaratoria de fortalecimiento organizacional.</li><li><strong>Dónde:</strong> De alcance nacional en todas las instituciones e instancias de la Administración Pública (Art. 3).</li><li><strong>Cuándo (DS N° 030-2002-PCM, págs. 3–4):</strong> La SGP emite opinión sobre creación de entidades en <strong>15 días hábiles</strong> (desde la documentación completa) y resuelve peticiones de convenios de gestión en un plazo no mayor a <strong>30 días</strong>.</li><li><strong>Cómo:</strong> Orientando funciones y procesos al servicio de la persona, eliminando superposición de competencias, revalorizando la carrera pública y tramitando modificaciones estructurales con opinión favorable previa de la SGP.</li></ul>",
+      "quick_prompt": "¿Cómo se aplica la Ley N° 27658 y qué plazos fija el DS N° 030-2002-PCM?",
+      "skill_id": "skill_00_marco_modernizacion",
+      "skill_title": "0. Marco General y Ley 27658"
+    },
+    {
+      "id": "node_003_a",
+      "category": "politica_2030",
+      "tier": "curated",
+      "page": 7,
+      "title": "Guía Operativa 5W+2H: Implementación, Componentes y Seguimiento de la PNMGP al 2030 (DS N° 103-2022-PCM)",
+      "source": "PNMGP al 2030 — Resumen Ejecutivo (DS N° 103-2022-PCM), Págs. 4 y 7–8",
+      "pdf_path": "MARCO NORMATIVO SAMGP 2026/1 POLITICA NACIONAL DE MODERNIZACIÓN/PNM_2 - Resumen Ejecutivo.pdf",
+      "keywords": [
+        "implementar pnmgp 2030",
+        "componentes modelo conceptual",
+        "politica publica air",
+        "seguimiento evaluacion mejora continua",
+        "brechas pnmgp",
+        "indicadores satisfaccion",
+        "rsgp 001-2023",
+        "5w2h pnmgp",
+        "ds 103-2022"
+      ],
+      "question_patterns": [
+        "¿Cómo implementar y hacer seguimiento a la PNMGP al 2030 (DS N° 103-2022-PCM)?",
+        "¿Cuáles son los componentes del modelo conceptual de la Política Nacional de Modernización al 2030?"
+      ],
+      "answer": "<p>Síntesis operativa <strong>5W+2H</strong> de la <strong>PNMGP al 2030 (DS N° 103-2022-PCM)</strong>:</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Qué:</strong> Alinear la gestión institucional a <strong>4 Objetivos Prioritarios (OP1–OP4)</strong> y a los componentes del modelo conceptual: <em>(i) Política pública y regulación</em> (con AIR), <em>Estrategia</em>, <em>Bienes y servicios</em>, <em>Gestión interna</em>, <em>Resultados</em> y <em>(vi) Seguimiento, evaluación y mejora continua</em>.</li><li><strong>Por qué:</strong> Cerrar brechas de cantidad/calidad en bienes y servicios y situar a las personas en el centro de las intervenciones estatales.</li><li><strong>Quién:</strong> Todas las entidades de los tres niveles de gobierno, en articulación con los entes rectores de sistemas administrativos y los servicios administrativos aprobados mediante <strong>RSGP N° 001-2023</strong>.</li><li><strong>Dónde:</strong> Ámbito nacional con <strong>enfoque territorial</strong>, adaptando las intervenciones a realidades regionales, provinciales y distritales.</li><li><strong>Cuándo:</strong> Horizonte de implementación al <strong>2030</strong>, con seguimiento, evaluación y mejora continua de carácter <strong>permanente y transversal</strong>.</li><li><strong>Cómo:</strong> Diseñando políticas basadas en evidencia y datos ciertos (iniciando por la persona), simplificando cadenas de trámites, optimizando procesos internos y midiendo desempeño, brechas e índice de satisfacción ciudadana.</li></ul>",
+      "quick_prompt": "¿Cómo implementar y hacer seguimiento a la PNMGP al 2030?",
+      "skill_id": "skill_01_politica_2030",
+      "skill_title": "1. Política Nacional (PNMGP 2030)"
+    },
+    {
+      "id": "node_004_a",
+      "category": "reglamento_samgp",
+      "tier": "curated",
+      "page": 1,
+      "title": "Guía Operativa 5W+2H: Gobernanza, Medios y Articulación del SAMGP (DS N° 123-2018-PCM)",
+      "source": "Reglamento del SAMGP (DS N° 123-2018-PCM), Pág. 1",
+      "pdf_path": "MARCO NORMATIVO SAMGP 2026/2. REGLAMENTO SAMGP/R_SAMGP_DS_N__123-2018-PCM Reglamento SAMGP.pdf",
+      "keywords": [
+        "implementar samgp",
+        "medios del samgp",
+        "gobernanza samgp",
+        "oficina de modernizacion samgp",
+        "sgp ente rector",
+        "articulacion sistemas",
+        "5w2h samgp",
+        "ds 123-2018-pcm"
+      ],
+      "question_patterns": [
+        "¿Cómo se implementa y articula el SAMGP en una entidad pública (DS N° 123-2018-PCM)?",
+        "¿Qué medios comprende el Sistema Administrativo de Modernización de la Gestión Pública?"
+      ],
+      "answer": "<p>Síntesis operativa <strong>5W+2H</strong> del <strong>Reglamento del SAMGP (DS N° 123-2018-PCM)</strong>:</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Qué (Medios del SAMGP):</strong> Estructura, organización y funcionamiento del Estado · Gestión por procesos · Calidad de bienes y servicios · Simplificación administrativa · Calidad regulatoria · Gestión del conocimiento · Evaluación de riesgos de gestión · Innovación pública · Gestión de reclamos.</li><li><strong>Por qué:</strong> Ordenar de forma sistémica las actividades de modernización en el aparato estatal para generar mayor valor público.</li><li><strong>Quién:</strong> <em>Ente rector:</em> <strong>Secretaría de Gestión Pública (SGP-PCM)</strong>. <em>En cada entidad:</em> Titular, Máxima Autoridad Administrativa y Oficina de Modernización (o la que haga sus veces, como la UPP en AGROIDEAS).</li><li><strong>Dónde:</strong> De cumplimiento obligatorio en todos los poderes del Estado, ministerios, organismos públicos, gobiernos regionales y gobiernos locales.</li><li><strong>Cómo:</strong> Aplicando los principios, normas técnicas y métodos dictados por la SGP en articulación con <em>SINAPLAN (CEPLAN)</em>, <em>Presupuesto por Resultados (MEF)</em>, <em>SERVIR</em> y la <em>Secretaría de Gobierno y Transformación Digital (SGTD)</em>.</li></ul>",
+      "quick_prompt": "¿Cómo se implementa y articula el SAMGP en una entidad pública?",
+      "skill_id": "skill_02_reglamento_samgp",
+      "skill_title": "2. Reglamento del SAMGP"
+    },
+    {
+      "id": "node_009_a",
+      "category": "organizacion_estado",
+      "tier": "curated",
+      "page": 32,
+      "title": "Guía Operativa 5W+2H: Cómo Elaborar y Aprobar un ROF o MOP y Determinar Niveles Organizacionales (DS N° 054-2018-PCM y OTV N° 001-2025)",
+      "source": "DS N° 054-2018-PCM (Arts. 9, 45, 53–57, mod. DS N° 064-2021-PCM) y OTV N° 001-2025-PCM-SGP-SSAP (08/08/2025)",
+      "pdf_path": "MARCO NORMATIVO SAMGP 2026/7. Normativo Organizacion Estado/DECRETO SUPREMO Nº 054-2018-PCM.pdf",
+      "keywords": [
+        "elaborar rof",
+        "elaborar mop",
+        "aprobar mop",
+        "estructura mop",
+        "articulo 54 ds 054",
+        "niveles organizacionales",
+        "otv 001-2025",
+        "opinion tecnica vinculante 2025",
+        "fortalecimiento organizacional 1500",
+        "5w2h organizacion",
+        "ds 064-2021"
+      ],
+      "question_patterns": [
+        "¿Cómo elaborar y aprobar un ROF o MOP y determinar niveles organizacionales (DS N° 054-2018 y OTV 2025)?",
+        "¿Qué estructura exige el artículo 54 del DS N° 054-2018-PCM para el Manual de Operaciones (MOP)?",
+        "¿Qué precisa la Opinión Técnica Vinculante N° 001-2025-PCM-SGP-SSAP sobre niveles organizacionales?"
+      ],
+      "answer": "<p>Síntesis operativa <strong>5W+2H</strong> para estructurar y formalizar entidades y programas (<strong>DS N° 054-2018-PCM</strong>, <strong>RSGP N° 005-2020</strong> y <strong>OTV N° 001-2025-PCM-SGP-SSAP</strong>):</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Qué:</strong> <em>ROF</em> para la estructura orgánica de entidades; <em>MOP</em> para la estructura funcional de programas (como AGROIDEAS), proyectos especiales y entidades sin personería jurídica (Art. 53).</li><li><strong>Por qué:</strong> Alinear la organización al resultado ciudadano bajo principios de legalidad, especialidad, jerarquía y <strong>no duplicidad de funciones</strong>.</li><li><strong>Quién:</strong> La entidad formula la propuesta sustentada con Informe Técnico; la <strong>SGP-PCM</strong> emite normativa, lineamientos y opinión vinculante; la aprobación del ROF recae según nivel (ej. Resolución del Titular en Poder Judicial/OCA/Universidades y Ordenanza Regional en GORE, Art. 45.3).</li><li><strong>Dónde (3 niveles organizacionales, Art. 9 y OTV N° 001-2025 del 08/08/2025):</strong> Aplicable a estructura <em>orgánica</em> y <em>funcional</em>: (a) <strong>1er nivel:</strong> Alta Dirección, resolutivos/consultivos; (b) <strong>2do nivel:</strong> órganos/unidades de línea y administración interna; (c) <strong>3er nivel:</strong> unidades orgánicas.</li><li><strong>Cómo (Estructura oficial del MOP, Art. 54 mod. DS N° 064-2021-PCM):</strong> <em>Título I</em> Disposiciones generales (base legal/funciones) · <em>Título II</em> Estructura funcional · <em>Título III</em> Bienes, servicios y procesos (incluyendo Mapa de Procesos con interacciones) · <em>Anexo</em> Organigrama.</li><li><strong>Cuánto / Criterios (Art. 57):</strong> Una declaratoria de fortalecimiento organizacional aplica, entre otros supuestos, si la entidad tiene <strong>más de 1,500 servidores</strong> con contratos/posiciones presupuestadas, requiere uso intensivo de TIC con impacto estructural, o atraviesa un cambio/fusión de gran magnitud.</li></ul>",
+      "quick_prompt": "¿Cómo elaborar y aprobar un ROF o MOP y determinar niveles organizacionales (DS N° 054-2018 y OTV 2025)?",
+      "skill_id": "skill_07_organizacion_estado",
+      "skill_title": "7. Organización del Estado"
+    },
+    {
+      "id": "node_012_c",
+      "category": "instructivos_agroideas",
+      "tier": "curated",
+      "page": 8,
+      "title": "Guía Operativa 5W+2H: Procedimiento Paso a Paso del Incentivo de Gestión Empresarial (RDE N° 114-2026 / IN N° 001-2026)",
+      "source": "IN N° 001-2026-MIDAGRI-AGROIDEAS/DE-UPDC (RDE N° 114-2026), Págs. 4–15",
+      "pdf_path": "MARCO NORMATIVO SAMGP 2026/8. Instructivos/2. Instructivo Gestión Empresarial/RDE 114-2026/RDE_114_2026_INstructivo-para-incentivo-de-gestion-empresarial.pdf",
+      "keywords": [
+        "tramitar gestion empresarial",
+        "procedimiento gerente rde 114-2026",
+        "sda gestion empresarial",
+        "pge anexo 5",
+        "no objecion gerente",
+        "subsanacion 10 dias",
+        "5 dias calendario gerente",
+        "anexo 10 anexo 14",
+        "cierre pge anexo 15",
+        "5w2h gestion empresarial",
+        "in 001-2026"
+      ],
+      "question_patterns": [
+        "¿Cómo tramitar paso a paso el incentivo de Gestión Empresarial según la RDE N° 114-2026?",
+        "¿Qué plazos de subsanación y anexos exige el IN N° 001-2026 (Gestión Empresarial)?"
+      ],
+      "answer": "<p>Síntesis operativa <strong>5W+2H</strong> del <strong>IN N° 001-2026 (RDE N° 114-2026)</strong> para el Incentivo de Gestión Empresarial:</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Qué:</strong> Cofinanciamiento de la contratación de un/a gerente mediante un <em>Plan de Gestión Empresarial (PGE, Anexo N° 5)</em> con metas a 3 años.</li><li><strong>Por qué:</strong> Fortalecer la gestión, administración y conducción estratégica de las organizaciones agrarias (OA) para su competitividad y sostenibilidad.</li><li><strong>Quién:</strong> <em>OA</em> (personería jurídica, RUC activo/habido sin deuda coactiva SUNAT, socios en PPA y RNCA si es cooperativa), <em>UR</em> (elegibilidad y mesa de partes), <em>UN</em> (evalúa SDA, otorga No Objeción y autoriza pagos/cierre) y <em>DE</em> (aprobación).</li><li><strong>Dónde:</strong> Expediente foliado en Mesa de Partes de la UR más cercana, Sede Central (Lima) o virtualmente vía <em>tramitedocumentario@agroideas.gob.pe</em>, con seguimiento en el <strong>SEL</strong>.</li><li><strong>Cuándo:</strong> Horizonte de hasta <strong>3 años (36 meses)</strong>; subsanación de observaciones a la SDA en hasta <strong>10 días calendario</strong> (pág. 9); nuevo expediente tras denegatoria de No Objeción o subsanación del informe mensual del gerente en hasta <strong>5 días calendario</strong> (págs. 11 y 14).</li><li><strong>Cómo:</strong> (1) Elegibilidad de OA → (2) Presentación de SDA (Anexos N° 4 y 5) → (3) Evaluación técnica UN → (4) Puesta en marcha y capacitación → (5) Selección y <em>No Objeción</em> del gerente → (6) Desembolsos mensuales (<em>Anexo N° 10</em> + contrato legalizado + POA + estado de cuenta + informe mensual <em>Anexo N° 14</em>) → (7) Cierre del convenio (<em>Anexos N° 15 y 16</em>).</li><li><strong>Cuánto (DS N° 011-2024-MIDAGRI, Art. 22):</strong> Hasta <strong>12 UIT/año</strong> de cofinanciamiento degresivo: <strong>Año 1: 80%/20%</strong> · <strong>Año 2: 65%/35%</strong> · <strong>Año 3: 50%/50%</strong>.</li></ul>",
+      "quick_prompt": "¿Cómo tramitar paso a paso el incentivo de Gestión Empresarial (RDE N° 114-2026)?",
+      "skill_id": "skill_08_instructivos_agroideas",
+      "skill_title": "8. Instructivos Operativos"
+    },
+    {
+      "id": "node_015_c",
+      "category": "instructivos_agroideas",
+      "tier": "curated",
+      "page": 9,
+      "title": "Guía Operativa 5W+2H: Proceso Completo y Escala de Cofinanciamiento del PNT — Adopción de Tecnología (RDE N° 260-2023)",
+      "source": "Instructivo PNT (RDE N° 260-2023), Numerales 5.1–5.8 y Tabla 3 (Págs. 9–18)",
+      "pdf_path": "MARCO NORMATIVO SAMGP 2026/8. Instructivos/5. Instructivo para la Adopción de Tecnología/RDE 260-2023/4987670-instructivo-pnt.pdf",
+      "keywords": [
+        "proceso pnt",
+        "escala cofinanciamiento pnt",
+        "tabla 3 pnt",
+        "125 uit",
+        "286 uit",
+        "300 uit",
+        "7 procedimientos pnt",
+        "4 procedimientos ejecucion",
+        "reevaluacion elegibilidad 10 dias",
+        "gastos elegibles tabla 5",
+        "ppa sunarp pnt",
+        "5w2h pnt",
+        "adopcion tecnologia proceso"
+      ],
+      "question_patterns": [
+        "¿Cuál es el proceso y escala de cofinanciamiento del PNT — Adopción de Tecnología (RDE N° 260-2023)?",
+        "¿Cuántos procedimientos tiene el PNT y cuáles son los tramos exactos de la Tabla 3?"
+      ],
+      "answer": "<p>Síntesis operativa <strong>5W+2H</strong> del <strong>Instructivo de Adopción de Tecnología — PNT (RDE N° 260-2023)</strong>:</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Qué:</strong> Dos (2) procesos oficiales: <strong>(a) Formulación y Evaluación</strong> (7 procedimientos: difusión, presentación y evaluación de elegibilidad, formulación y evaluación de SDA, aprobación del PNT y convenio) y <strong>(b) Ejecución y Monitoreo</strong> (4 procedimientos: inicio/planificación, ejecución, monitoreo/supervisión y cierre).</li><li><strong>Por qué:</strong> Facilitar el acceso eficiente a inversiones tecnológicas con viabilidad económica y ambiental, incremento de productividad y facilidad de verificación de campo (Tabla 5).</li><li><strong>Quién:</strong> <em>OA</em> (RUC activo/habido sin deuda coactiva, socios en PPA con título SUNARP o constancia de posesión), <em>UR</em> (elegibilidad y campo), <em>UN</em> (evaluación PNT), <em>UAJ</em> (convenio), <em>DE</em> (aprobación) y <em>UM</em> (ejecución y monitoreo).</li><li><strong>Dónde:</strong> A nivel nacional en las Unidades Regionales y Sede Central, con seguimiento del Expediente Único en el <strong>SEL</strong>.</li><li><strong>Cuándo:</strong> Tras subsanar observaciones de elegibilidad, la UR dispone de un plazo máximo de <strong>10 días calendario</strong> para reevaluar e informar vía SEL (pág. 18). El horizonte del incentivo es de hasta 3 años según DS N° 011-2024-MIDAGRI.</li><li><strong>Cuánto (Tabla 3 oficial, pág. 12):</strong> Categoría 1 (<strong>&lt;125 UIT</strong>): AGROIDEAS hasta <strong>80% (100 UIT)</strong> / OA 20% (25 UIT) · Categoría 2 (<strong>125–286 UIT</strong>): hasta <strong>70% (200 UIT)</strong> / OA 30% (86 UIT) · Categoría 3 (<strong>&gt;286 UIT</strong>): hasta <strong>60% (300 UIT)</strong> / OA 40%. <em>(Límite por productor: hasta 4 UIT según DS N° 011-2024-MIDAGRI).</em></li></ul>",
+      "quick_prompt": "¿Cuál es el proceso y escala de cofinanciamiento del PNT — Adopción de Tecnología (RDE N° 260-2023)?",
+      "skill_id": "skill_08_instructivos_agroideas",
+      "skill_title": "8. Instructivos Operativos"
+    },
+    {
+      "id": "node_020_b",
+      "category": "inteligencia_artificial",
+      "tier": "curated",
+      "page": 10,
+      "title": "Guía Operativa 5W+2H: Implementación, Gobernanza y Cronograma Obligatorio de IA en Entidades Públicas (DS N° 115-2025-PCM)",
+      "source": "DS N° 115-2025-PCM (Arts. 9, 17, 22–24, 26.2, 31 y Primera DCF, Págs. 6–10) y ENIA / ISO 42001",
+      "pdf_path": "MARCO NORMATIVO SAMGP 2026/9. Ingeligencia Artificial/DS-N-115-2025-pcm.pdf",
+      "keywords": [
+        "cronograma obligatorio ia",
+        "cronograma implementacion ia",
+        "primera dcf ds 115",
+        "plazo 1 ano ia",
+        "plazo 2 anos gore",
+        "plazo 3 anos municipalidades",
+        "implementar gobernanza ia",
+        "ley 29733 ia",
+        "sancion datos personales ia",
+        "5w2h ia",
+        "pasos implementar ia sector publico"
+      ],
+      "question_patterns": [
+        "¿Cuál es el cronograma obligatorio y pasos para implementar la IA en entidades públicas (DS N° 115-2025-PCM)?",
+        "¿Qué plazo tienen los ministerios, gobiernos regionales y municipalidades para implementar el Reglamento de IA?"
+      ],
+      "answer": "<p>Síntesis operativa <strong>5W+2H</strong> para implementar la <strong>Ley N° 31814</strong> y el <strong>DS N° 115-2025-PCM</strong> (publicado el 09/09/2025):</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Qué:</strong> Gobernar proyectos de IA bajo enfoque basado en riesgos (<em>Uso indebido prohibido</em>, <em>Riesgo alto condicionado</em>, <em>Riesgo aceptable</em>), transparencia, supervisión humana y alineamiento a la <strong>ENIA 2026-2030</strong> e <strong>ISO/IEC 42001</strong>.</li><li><strong>Por qué:</strong> Garantizar respeto a derechos fundamentales, privacidad de datos personales (<em>Ley N° 29733</em>), mitigación de sesgos algorítmicos y creación de valor público seguro.</li><li><strong>Quién:</strong> <em>Rector nacional:</em> <strong>SGTD-PCM</strong> (y CNIDIA). <em>En cada entidad (Art. 9):</em> <strong>CGTD</strong>, Oficial de Seguridad y Confianza Digital, Oficial de Gobierno de Datos y Oficial de Datos Personales. <em>Supervisión/sanción datos:</em> ANPDP/INDECOPI según competencias (Art. 26.2).</li><li><strong>Dónde:</strong> Entidades de la Administración Pública, empresas públicas y entorno controlado de validación (<strong>Sandbox de IA</strong>, Art. 17) antes del despliegue masivo.</li><li><strong>Cuándo — Cronograma oficial (Primera DCF, pág. 10, desde 10/09/2025):</strong> <strong>≤1 año:</strong> Poder Ejecutivo, Legislativo, Judicial y OCA · <strong>≤2 años:</strong> EsSalud, Gobiernos Regionales, Universidades Públicas, empresas FONAFE/GORE/GOLO y demás entidades Ley 27444 · <strong>≤3 años:</strong> Gobiernos Locales Tipo A, B y C · <strong>Facultativo:</strong> Gobiernos Locales Tipo D–G.</li><li><strong>Cómo:</strong> (1) Designar y activar los 4 roles internos; (2) Clasificar riesgo de cada sistema (Arts. 22–24); (3) Para riesgo alto, mantener registro actualizado, controles, trazabilidad y supervisión humana (Art. 31); (4) Validar en Sandbox / metodología <strong>SIPA</strong> antes de producción; (5) Auditar mejora continua (SGIA ISO/IEC 42001).</li></ul>",
+      "quick_prompt": "¿Cuál es el cronograma obligatorio y pasos para implementar la IA en entidades públicas (DS N° 115-2025-PCM)?",
+      "skill_id": "skill_09_inteligencia_artificial",
+      "skill_title": "9. Inteligencia Artificial"
     },
     {
       "id": "node_016",

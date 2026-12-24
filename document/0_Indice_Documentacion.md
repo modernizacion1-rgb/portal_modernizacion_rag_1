@@ -44,6 +44,10 @@ Este conjunto de documentos está redactado tanto para **profesionales de Tecnol
    - **Enfoque:** Documentación técnica, código fuente completo y manual operativo del formulario de contacto ([`contacto.html`](../contacto.html)) conectado a **Google Apps Script + Google Sheets + Gmail** bajo arquitectura *Backend-Less* (S/. 0.00).  
    - **Contenido clave:** Decisión arquitectónica frente a servicios externos (Ley N° 29733), diagrama de secuencia Mermaid, explicación y código completo de las 3 capas (`contacto.html`, `js/contacto-form.js` y `tools/google_apps_script_contacto.gs`), por qué se usa `text/plain;charset=utf-8` para evitar preflight CORS, guía de despliegue/actualización conservando la misma URL `/exec`, ubicación de la pestaña `Mensajes_Contacto`, cuotas diarias y solución de incidencias.
 
+10. **[`10_Proxy_Serverless_Gemini_Chatbot.md`](./10_Proxy_Serverless_Gemini_Chatbot.md)**  
+    - **Enfoque:** Arquitectura de seguridad, contrato JSON, código fuente de referencia y manual operativo del **Proxy Serverless Seguro** en **Google Apps Script + `PropertiesService`** para habilitar Gemini por defecto en el Asistente Virtual SAMGP ([`chatbot.html`](../chatbot.html)) sin exponer la clave API.  
+    - **Contenido clave:** Controles OWASP (secreto en `ScriptProperties`, validación estricta, *system prompt* fijado en servidor, *rate-limiting* con `CacheService`, cascada `gemini-3.5-flash-lite` → `gemini-flash-latest`), respaldo automático `topNodes[0].node.answer` ante candidato vacío, diagrama de secuencia Mermaid, código completo de `tools/google_apps_script_gemini_proxy.gs`, rotación de claves sin tocar GitHub y guía de diagnóstico.
+
 ---
 
 ## 🧠 Guía Rápida para Agentes de Inteligencia Artificial (AI Agents)

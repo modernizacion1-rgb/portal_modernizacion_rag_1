@@ -2,7 +2,7 @@
 
 > **Versión documentada:** `2026.9`  
 > **Enfoque:** Explicación técnica e integral de cada componente que interviene en las respuestas del Asistente Virtual (`chatbot.html`), cómo se relacionan entre sí y cómo mantener actualizado el corpus normativo.  
-> **Documento complementario:** Para una reseña específica del paradigma y anatomía de las *Skills* en el proyecto, véase [`7_Resena_Skills_en_el_Proyecto.md`](./7_Resena_Skills_en_el_Proyecto.md).
+> **Documentos complementarios:** Para una reseña específica del paradigma y anatomía de las *Skills* en el proyecto, véase [`7_Resena_Skills_en_el_Proyecto.md`](./7_Resena_Skills_en_el_Proyecto.md). Para el **Proxy Serverless Seguro de Gemini** (`Google Apps Script + PropertiesService`), véase [`10_Proxy_Serverless_Gemini_Chatbot.md`](./10_Proxy_Serverless_Gemini_Chatbot.md).
 
 ---
 
@@ -109,8 +109,9 @@ La puntuación de cada nodo combina 6 señales diseñadas para evitar falsos pos
 - **Guardrail *Out-of-Scope*:** Si ningún nodo alcanza `score >= 2.5` (ni glosario `>= 8.0`), responde delimitando los **10 módulos SAMGP 2026** y evita inventar información.
 
 #### D. Generación Dual y Resiliencia (`processUserQuery` y `callGeminiAPI`)
-- **Modo Local (por defecto):** 100% determinístico, sin conexión externa, sin costo por token, latencia mínima. Devuelve el HTML del nodo ganador más una segunda fuente si supera el `60%` del puntaje del primero.
-- **Modo Live LLM (opcional, Google Gemini `gemini-flash-latest`):** Envía al modelo un prompt de *grounding* estricto (`temperature: 0.2`, `maxOutputTokens: 1024`) compuesto únicamente por las **`decision_rules`**, el **glosario relevante** y el **Top-4 de nodos** de las Skills activas. Ante cualquier fallo de red o API Key inválida, activa un **Fallback automático** hacia la respuesta local con aviso ámbar.
+- **Modo Gemini vía Proxy Institucional Seguro (por defecto cuando `DEFAULT_GEMINI_PROXY_URL` está configurada):** Ejecuta `buildGroundingPacket()` con solo las **`decision_rules`**, el **glosario relevante** y el **Top-4 de nodos** (`<= 2,200` chars c/u) más la ventana deslizante de hasta `10` turnos, enviándolos vía `POST text/plain;charset=utf-8` (evita preflight CORS) al **Proxy en Google Apps Script + `PropertiesService`** ([`10_Proxy_Serverless_Gemini_Chatbot.md`](./10_Proxy_Serverless_Gemini_Chatbot.md)). El servidor oculta `GEMINI_API_KEY`, fija `systemInstruction` y aplica la cascada `gemini-3.5-flash-lite` → `gemini-flash-latest` (o Vertex `AQ.` si aplica). Si el modelo devuelve un candidato vacío, `parseGeminiStructuredOutput()` rescata automáticamente `topNodes[0].node.answer` (`rescuedFromLocalNode: true`).
+- **Modo Local / Fallback Automático:** 100% determinístico, sin conexión externa y sin costo por token. Se activa si el usuario desactiva `useLiveLLM` en *Ajustes IA*, si aún no se configura la URL del Proxy o ante cualquier fallo/timeout de red (en cuyo caso muestra banner ámbar). Devuelve la respuesta estructurada en 4 bloques sanitizada con **DOMPurify**, más una segunda fuente si supera el `60%` del puntaje del primero.
+- **Modo Clave API Personal (opcional avanzado):** Si el usuario ingresa su propia clave en *Ajustes IA*, `callGeminiDirectAPI()` consulta directamente la cascada Gemini guardando la clave únicamente en su `LocalStorage`.
 
 ---
 
@@ -148,7 +149,8 @@ flowchart TD
         ROUTER --> ENGINE
         KB --> ENGINE
         SKILLS -. "Lazy-fetch bajo demanda" .-> ENGINE
-        ENGINE -. "Groundings opcionales" .-> GEMINI["Google Gemini API (gemini-flash-latest)"]
+        ENGINE -. "POST text/plain (sin API Key)" .-> PROXY["Proxy Apps Script (PropertiesService)"]
+        PROXY -. "Cascada 3.5-flash-lite / flash-latest" .-> GEMINI["Google Gemini API"]
         UI --> PDFVIEW["Visor PDF del Navegador (ruta.pdf#page=N)"]
         PDFVIEW -. "Abre archivo fisico" .-> PDFS
     end
@@ -163,7 +165,8 @@ sequenceDiagram
     participant E as SAMGPChatbotEngine
     participant R as index_router.json
     participant S as skill_XX_*.json
-    participant G as Gemini API (Opcional)
+    participant P as Proxy Apps Script (PropertiesService)
+    participant G as Gemini API (Cascada)
 
     U->>UI: Escribe, dicta o pulsa un chip de consulta
     UI->>E: processUserQuery(userText)
@@ -173,13 +176,15 @@ sequenceDiagram
     S-->>E: decision_rules + glossary + knowledge_nodes
     E->>E: Etapa 2 - Scoring (quick_prompt, citacion acotada, stemming, cohorte)
     alt Score < 2.5 y sin glosario fuerte
-        E-->>UI: Respuesta Guardrail Out-of-Scope (10 modulos)
-    else Modo Live LLM activo con API Key
-        E->>G: POST contexto compacto (Reglas + Glosario + Top-4 nodos)
-        G-->>E: Respuesta HTML fundamentada (o fallback local)
-        E-->>UI: Burbuja IA + tarjetas de sustento (#page=N)
-    else Modo Local por defecto
-        E-->>UI: HTML del mejor nodo + cita exacta (#page=N)
+        E-->>UI: Respuesta Guardrail Out-of-Scope (10 modulos) + derivacion UPP
+    else Modo Gemini activo con Proxy Institucional
+        E->>P: POST text/plain contexto compacto (Reglas + Glosario + Top-4 nodos)
+        P->>G: Cascada gemini-3.5-flash-lite -> flash-latest
+        G-->>P: JSON estructurado 4 bloques (o candidato vacio)
+        P-->>E: Respuesta (si vacio -> rescata topNodes[0].node.answer; si fallo -> fallback local)
+        E-->>UI: Burbuja IA (DOMPurify) + tarjetas de sustento (#page=N)
+    else Modo Local offline
+        E-->>UI: Respuesta 4 bloques del mejor nodo + cita exacta (#page=N)
     end
     UI->>U: Muestra respuesta y boton "Ver PDF (Pag. N)"
 ```

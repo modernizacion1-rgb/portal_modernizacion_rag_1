@@ -161,9 +161,9 @@ Todas las consultas siguientes están alineadas al corpus verificado **`v2026.9`
 
 ---
 
-## 8. Consultas Conceptuales Directas vs. Consultas Operativas `5W+2H` (`v2026.12` — 11/11 Skills Completas)
+## 8. Preguntas bajo `5W+2H` y Respuestas Ejecutivas Directas (`v2026.13`)
 
-A partir de la versión **`v2026.12`**, las **11/11 Skills Normativas** (Ola 1 + Ola 2) y el *system prompt* adaptativo de Gemini ajustan automáticamente el formato de la respuesta según tu pregunta:
+A partir de la versión **`v2026.13`**, las **11/11 Skills Normativas** reconocen consultas formuladas desde cualquiera de las 7 dimensiones **`5W+2H`** (*Qué, Por qué/Para qué, Quién, Dónde, Cuándo, Cómo, Cuánto*) gracias al enriquecimiento de `question_patterns`, pero el Asistente Virtual responde **siempre en estilo ejecutivo, directo y natural** (párrafos claros y viñetas temáticas, sin etiquetas mecánicas tipo formulario salvo que pidas explícitamente formato `5W+2H`).
 
 | Tipo de consulta | Cómo detectarlo en tu pregunta | Estilo de respuesta esperado | Ejemplo listo para usar |
 | :--- | :--- | :--- | :--- |

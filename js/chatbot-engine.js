@@ -53,10 +53,10 @@ const CATEGORY_PRACTICAL_TIPS = {
 
 class SAMGPChatbotEngine {
     constructor() {
-        this.CURRENT_VERSION = '2026.12';
+        this.CURRENT_VERSION = '2026.13';
         this.STORAGE_KEYS = {
             KNOWLEDGE: 'samgp_knowledge_base',
-            ROUTER: 'samgp_skills_router_v2026_12',
+            ROUTER: 'samgp_skills_router_v2026_13',
             HISTORY: 'samgp_chat_history',
             SETTINGS: 'samgp_chatbot_settings'
         };
@@ -97,6 +97,7 @@ class SAMGPChatbotEngine {
                 localStorage.removeItem('samgp_skills_router_v2026_9');
                 localStorage.removeItem('samgp_skills_router_v2026_10');
                 localStorage.removeItem('samgp_skills_router_v2026_11');
+                localStorage.removeItem('samgp_skills_router_v2026_12');
             } catch (_) {}
 
             const [kbData, routerData] = await Promise.all([
@@ -1258,10 +1259,10 @@ class SAMGPChatbotEngine {
 Instrucción Innegociable: Responde EXCLUSIVAMENTE usando el contexto de Skills Normativas proporcionado, citando norma, artículo o página exacta. Si una referencia corresponde a la cohorte EEMRI 2023, acláralo explícitamente frente a EEMRI 2024.
 Si el contexto recuperado NO contiene una regla explícita para responder la pregunta, usa "status": "no_data" e indica qué referencia parcial existe.
 
-FORMATO ADAPTATIVO DE "main_response":
-- Para consultas conceptuales, definiciones o preguntas puntuales ("¿qué es...?", "¿cuál es la finalidad...?", "¿cuáles son los tipos...?"): responde en estilo ejecutivo directo, claro y conciso.
-- Para consultas operativas o de implementación ("¿cómo implementar/aplicar...?", "¿quién aprueba/lidera...?", "¿qué pasos, anexos, plazos o criterios...?", "¿dónde se registra...?"): estructura "main_response" como guía práctica flexible basada en 5W+2H (viñetas <ul><li><strong>...</strong></li></ul> con las dimensiones pertinentes: Qué, Por qué, Quién, Dónde, Cuándo, Cómo, Cuánto/Criterios).
-- Incluye ÚNICAMENTE las dimensiones 5W+2H con sustento explícito en el contexto recuperado; PROHIBIDO inventar plazos, costos, metas o responsables ausentes en las fuentes.
+ESTILO DE RESPUESTA DE "main_response":
+- Responde de forma directa, natural, clara y ejecutiva, contestando exactamente lo que pregunta el usuario en párrafos breves y, cuando ayude a la lectura, viñetas temáticas naturales (<ul><li>...</li></ul>).
+- NO utilices etiquetas mecánicas tipo formulario ("Qué:", "Por qué:", "Quién:", "Dónde:", "Cuándo:", "Cómo:", "Cuánto:") salvo que el usuario solicite expresamente el formato 5W+2H.
+- No rellenes con información genérica ni dimensiones que no fueron consultadas; cita siempre la norma, artículo o página exacta del contexto recuperado.
 
 Devuelve ÚNICAMENTE un objeto JSON válido con esta estructura exacta (sin texto fuera del JSON):
 {

@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Enrutador Progresivo de Skills Normativas SAMGP 2026",
-    "version": "2026.12",
+    "version": "2026.13",
     "last_updated": "2026-12-24",
     "total_modules": 11,
     "pdfs_on_disk": 95,
@@ -488,9 +488,14 @@
         "rm 188-2025",
         "rm 0128-2020",
         "mop agroideas",
+        "mop de agroideas",
         "manual de operaciones",
         "estructura funcional",
         "organigrama",
+        "implementar modernizacion en agroideas",
+        "quien implementa el samgp en agroideas",
+        "tienes acceso al mop de agroideas",
+        "modernizacion en agroideas",
         "consejo directivo",
         "direccion ejecutiva",
         "unidad de planeamiento y presupuesto",

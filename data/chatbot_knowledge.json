@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Corpus Normativo del Sistema Administrativo de Modernización de la Gestión Pública (SAMGP) al 2030",
-    "version": "2026.12",
+    "version": "2026.13",
     "last_updated": "2026-12-24",
     "total_modules": 11,
     "unique_pdfs": 94,
@@ -92,7 +92,11 @@
         "¿Cuál es la finalidad de la Ley N° 27658?",
         "¿Qué es la modernización de la gestión del Estado?",
         "¿Qué es el valor público según la Ley 27658?",
-        "¿Cuál es el objetivo primordial del proceso de modernización?"
+        "¿Cuál es el objetivo primordial del proceso de modernización?",
+        "¿Qué es y para qué sirve la Ley N° 27658?",
+        "¿Por qué se moderniza la gestión del Estado según la Ley N° 27658?",
+        "¿A quiénes aplica la Ley Marco de Modernización del Estado?",
+        "¿Dónde aplica la Ley N° 27658?"
       ],
       "answer": "<p>Según la <strong>Ley N° 27658 (Ley Marco de Modernización de la Gestión del Estado)</strong>, el proceso de modernización tiene como finalidad fundamental la obtención de mayores niveles de eficiencia del aparato estatal, de manera que se logre una mejor atención a la ciudadanía, priorizando y optimizando el uso de los recursos públicos.</p><p><strong>Principales objetivos y criterios:</strong></p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Al servicio del ciudadano:</strong> Todas las entidades públicas deben estructurar sus funciones y procesos enfocándose en satisfacer las necesidades reales y expectativas de las personas.</li><li><strong>Canales eficientes y transparentes:</strong> Simplificación de trámites y rendición permanente de cuentas sobre la gestión de recursos.</li><li><strong>Generación de Valor Público:</strong> Es el resultado que las entidades públicas generan al dar respuesta efectiva y de calidad a los problemas de la sociedad, mejorando el bienestar de la población.</li></ul>",
       "quick_prompt": "¿Cuál es la finalidad de la Ley N° 27658?",
@@ -124,7 +128,10 @@
         "¿Cuáles son los objetivos prioritarios de la Política Nacional de Modernización al 2030?",
         "¿Cuántos objetivos tiene la PNMGP al 2030?",
         "¿Qué establece el Decreto Supremo N° 103-2022-PCM?",
-        "¿Cuáles son los 4 pilares u objetivos al 2030?"
+        "¿Cuáles son los 4 pilares u objetivos al 2030?",
+        "¿Qué son los objetivos prioritarios de la PNMGP al 2030?",
+        "¿Para qué sirve el DS N° 103-2022-PCM?",
+        "¿Cuándo vence el horizonte de la Política Nacional de Modernización?"
       ],
       "answer": "<p>La <strong>Política Nacional de Modernización de la Gestión Pública al 2030 (PNMGP)</strong>, aprobada mediante el <strong>Decreto Supremo N° 103-2022-PCM</strong>, orienta las acciones del Estado bajo el principio de que las personas están en el centro de las intervenciones públicas. Define <strong>4 Objetivos Prioritarios (OP)</strong> interconectados:</p><ul class='list-disc pl-5 mt-2 space-y-2'><li><strong>OP 1: Políticas públicas que responden a las necesidades de las personas.</strong> Garantiza intervenciones públicas diseñadas con base en evidencia y adaptadas a las realidades y particularidades territoriales.</li><li><strong>OP 2: Gestión interna de las entidades basada en procesos eficientes.</strong> Optimiza las operaciones de soporte y misionales para eliminar burocracia innecesaria y lograr alta productividad en las entidades públicas.</li><li><strong>OP 3: Servicios públicos de calidad orientados al ciudadano.</strong> Asegura que las prestaciones gubernamentales cumplan estándares de oportunidad, accesibilidad, empatía y efectividad.</li><li><strong>OP 4: Estado abierto, transparente e innovador.</strong> Promueve la participación ciudadana, la rendición de cuentas, el gobierno digital y la co-creación de soluciones (innovación pública).</li></ul>",
       "quick_prompt": "¿Cuáles son los 4 objetivos prioritarios de la PNMGP al 2030?",
@@ -151,7 +158,10 @@
       "question_patterns": [
         "¿Cuáles son los enfoques transversales de la Política al 2030?",
         "¿Qué enfoques guían la modernización de la gestión pública?",
-        "¿En qué consiste el enfoque territorial y de gobierno abierto?"
+        "¿En qué consiste el enfoque territorial y de gobierno abierto?",
+        "¿Cómo se aplican los enfoques territorial y de gobierno abierto?",
+        "¿Por qué se incluyen los enfoques de derechos humanos e inclusión en la PNMGP?",
+        "¿Dónde se aplica el enfoque territorial?"
       ],
       "answer": "<p>La PNMGP al 2030 incorpora <strong>enfoques transversales</strong> esenciales para asegurar una transformación inclusiva y sostenible en todas las entidades de la administración pública:</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Enfoque Territorial:</strong> Considera la diversidad geográfica, cultural, socioeconómica y ambiental del Perú, adaptando la gestión y los servicios a las realidades de cada región, provincia y distrito.</li><li><strong>Enfoque de Gobierno Abierto y Gobernanza Pública:</strong> Promueve la transparencia, la integridad pública, la colaboración interinstitucional y el diálogo continuo con actores privados, academia y sociedad civil.</li><li><strong>Enfoque de Derechos Humanos e Inclusión:</strong> Garantiza que la modernización elimine barreras y brechas de desigualdad para poblaciones en situación de vulnerabilidad o exclusión (interculturalidad, género, discapacidad).</li></ul>",
       "quick_prompt": "¿Cuáles son los enfoques transversales de la PNMGP al 2030?",
@@ -180,7 +190,11 @@
         "¿Qué establece el Reglamento del SAMGP (DS 123-2018-PCM)?",
         "¿Cuál es el rol de la Secretaría de Gestión Pública (SGP)?",
         "¿Cuáles son las materias del Sistema Administrativo de Modernización?",
-        "¿Qué es el SAMGP y quién es su ente rector?"
+        "¿Qué es el SAMGP y quién es su ente rector?",
+        "¿Quién ejerce la rectoría del SAMGP?",
+        "¿Dónde y a quiénes es obligatorio el DS N° 123-2018-PCM?",
+        "¿Por qué existe el Sistema Administrativo de Modernización de la Gestión Pública?",
+        "¿Cómo se articula el Reglamento del SAMGP con la Ley N° 27658 y la NT 002-2025?"
       ],
       "answer": "<p>El <strong>Decreto Supremo N° 123-2018-PCM</strong> aprueba el Reglamento del Sistema Administrativo de Modernización de la Gestión Pública (SAMGP). Este sistema es el conjunto de principios, normas, métodos y procedimientos que ordenan las actividades de modernización en todo el aparato estatal.</p><p><strong>Ente Rector y Ámbito de Competencia:</strong></p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Ente Rector:</strong> La <strong>Secretaría de Gestión Pública (SGP)</strong> de la Presidencia del Consejo de Ministros (PCM) ejerce la rectoría técnico-normativa del SAMGP a nivel nacional.</li><li><strong>Ámbito de Aplicación:</strong> Obligatorio para todos los poderes del Estado, ministerios, organismos públicos, gobiernos regionales y gobiernos locales.</li><li><strong>Materias que comprende el SAMGP:</strong><br>1. Estructura, organización y funcionamiento del Estado.<br>2. Gestión por Procesos.<br>3. Simplificación Administrativa y Calidad de Servicios.<br>4. Gestión del Conocimiento.<br>5. Innovación Pública y Gobierno Digital (articulado con la Secretaría de Gobierno y Transformación Digital (SGTD)).</li></ul>",
       "quick_prompt": "¿Qué establece el Reglamento del SAMGP (DS N° 123-2018-PCM)?",
@@ -219,7 +233,11 @@
         "¿Cómo se clasifican los procesos según la NT N° 002-2025-PCM/SGP?",
         "¿Cómo se clasifican los procesos en una entidad pública?",
         "¿Cuáles son los tipos de procesos según la Norma Técnica 002-2025?",
-        "¿Qué procesos obedecen a las normas sustantivas, sistemas administrativos y sistemas funcionales?"
+        "¿Qué procesos obedecen a las normas sustantivas, sistemas administrativos y sistemas funcionales?",
+        "¿Qué tipos de procesos existen en una entidad pública?",
+        "¿Por qué se dividen los procesos en estratégicos, misionales y de soporte?",
+        "¿Dónde encajan los procesos de TIC dentro de la clasificación NT 002-2025?",
+        "¿Cómo se desagregan los procesos de Nivel 0 a Nivel n?"
       ],
       "answer": "<p>Según la <strong>Norma Técnica N° 002-2025-PCM/SGP</strong> (Numeral 6.1.2, Págs. 10–11, y Glosario, Págs. 22–23), los procesos en una entidad pública se clasifican en <strong>dos ejes</strong>: por <strong>tipo de proceso</strong> y por <strong>nivel de desagregación</strong>.</p><p class='mt-2'><strong>1. Clasificación por Tipo de Proceso (Nivel 0 — Mapa de Procesos e Inventario de Productos y Procesos):</strong></p><ul class='list-disc pl-5 mt-1.5 space-y-2'><li><strong>Procesos Operativos o Misionales (de Línea):</strong> Elaboran los productos (<em>bienes, servicios o regulaciones</em>) previstos por la entidad, con relación directa con las personas y la creación de valor público. <strong>Obedecen a las normas sustantivas de la entidad</strong> (norma de creación, leyes que asignan competencias y funciones sustantivas, ROF o MOP; en AGROIDEAS corresponden a los procesos de línea de elegibilidad, planes de negocio e incentivos). Solo varían si cambian dichas normas sustantivas o se reciben nuevos encargos por ley.</li><li><strong>Procesos Estratégicos:</strong> Definen las políticas, el planeamiento institucional, las estrategias, los objetivos y metas de la entidad, aseguran la provisión de recursos y conducen el seguimiento, evaluación y mejora institucional. Se determinan considerando la normativa de los entes rectores de los <strong>Sistemas Administrativos</strong> (CEPLAN, MEF, SGP, Control Interno) y sistemas funcionales aplicables.</li><li><strong>Procesos de Apoyo o de Soporte:</strong> Proporcionan los recursos humanos, tecnológicos, logísticos, financieros y jurídicos para elaborar los productos de la entidad. <strong>Obedecen principalmente a la normativa de los entes rectores de los Sistemas Administrativos</strong> (Abastecimiento, Tesorería, Contabilidad, Recursos Humanos - SERVIR, Gestión Documental, etc.) <strong>y, en los casos que corresponda, a Sistemas Funcionales</strong> (como el Sistema Nacional de Transformación Digital, aplicable al equipo de <strong>TIC / Informática</strong> en AGROIDEAS).</li></ul><p class='mt-2'><strong>2. Clasificación por Nivel de Desagregación (Págs. 11 y 22):</strong> <strong>Nivel 0 (Macroprocesos)</strong> → desagregados progresivamente en <strong>Nivel 1</strong>, <strong>Nivel 2</strong> hasta el <strong>Nivel <em>n</em></strong>, documentados en <em>Fichas de Producto y Proceso</em> (Anexo 2).</p>",
       "quick_prompt": "¿Cómo se clasifican los procesos según la NT N° 002-2025-PCM/SGP?",
@@ -247,7 +265,10 @@
       ],
       "question_patterns": [
         "¿Qué establece la Norma Técnica de Gestión de la Calidad de Servicios?",
-        "¿Cuál es el objetivo y las fases de la NT N° 001-2022-PCM-SGP?"
+        "¿Cuál es el objetivo y las fases de la NT N° 001-2022-PCM-SGP?",
+        "¿Qué objetivo y finalidad tiene la NT N° 001-2022-PCM-SGP?",
+        "¿Por qué se evalúan los bienes y servicios públicos?",
+        "¿Cuántas fases contempla la Gestión de la Calidad de Servicios?"
       ],
       "answer": "<p>La <strong>Norma Técnica N° 001-2022-PCM-SGP</strong> (aprobada por <strong>RSGP N° 011-2022-PCM/SGP</strong>) establece disposiciones técnicas para evaluar y mejorar continuamente los bienes y servicios que las entidades públicas proveen a las personas, con el fin de elevar su calidad y generar valor público.</p><p class='mt-2'><strong>Estructura en 2 Fases Oficiales (periodicidad anual):</strong></p><ol class='list-decimal pl-5 mt-1.5 space-y-1.5'><li><strong>Fase 7.1 — Evaluación de los bienes o servicios (4 pasos):</strong> Identificar y priorizar el bien/servicio (<em>Cuadro N° 1</em>), evaluar y calificar con evidencias objetivas (<em>Anexo 1</em>), identificar oportunidades de mejora y elaborar el Informe de Evaluación (<em>Anexo 2</em>).</li><li><strong>Fase 7.2 — Mejora de los bienes o servicios (4 pasos):</strong> Definir acciones de mejora, priorizarlas con 6 criterios, elaborar el Informe de Mejora (con conformidad de Modernización, aprobación de la Máxima Autoridad y conformidad de la SGP) e implementar con verificación concurrente.</li></ol>",
       "quick_prompt": "¿Qué establece la Norma Técnica de Gestión de la Calidad de Servicios (NT N° 001-2022)?",
@@ -280,7 +301,10 @@
       ],
       "question_patterns": [
         "¿Cuáles son las fases de la Gestión del Conocimiento (RSGP N° 001-2025)?",
-        "¿Qué establece la Norma Técnica para la Gestión del Conocimiento en el Sector Público?"
+        "¿Qué establece la Norma Técnica para la Gestión del Conocimiento en el Sector Público?",
+        "¿Qué es el conocimiento tácito y explícito en el sector público?",
+        "¿Por qué implementar la Gestión del Conocimiento?",
+        "¿Cuántas fases tiene la NT N° 001-2025-PCM/SGP?"
       ],
       "answer": "<p>La <strong>Norma Técnica N° 001-2025-PCM/SGP</strong> (aprobada mediante <strong>RSGP N° 001-2025-PCM/SGP</strong>, febrero de 2025) regula la gestión del conocimiento <strong>tácito</strong> (experiencia, habilidades y saber práctico) y <strong>explícito</strong> (documentos, manuales y datos) para mejorar el funcionamiento institucional y generar valor público.</p><p class='mt-2'><strong>Las 6 Fases Oficiales del Procedimiento (Numeral 9.2, Págs. 13–17):</strong></p><ol class='list-decimal pl-5 mt-1.5 space-y-1'><li><strong>Acciones preparatorias:</strong> Autodiagnóstico (<em>Anexo 1</em>), Plan (<em>Anexo 2</em>), Comunidades de Práctica (<em>Anexo 4</em>), Documento Normativo (<em>Anexo 5</em>), plataformas, buzón y reconocimiento.</li><li><strong>Producción:</strong> Transformación del conocimiento tácito en explícito (<em>Espacios Seguros</em>) e identificación de otras fuentes oficiales.</li><li><strong>Calificación:</strong> Evaluación por Equipo Multidisciplinario bajo <strong>6 criterios concurrentes</strong> (incluido no incurrir en recursos adicionales).</li><li><strong>Almacenamiento:</strong> Formalización y actualización documental (plazo máximo de <strong>15 días calendario</strong> para documentos existentes).</li><li><strong>Difusión:</strong> Publicación y transferencia institucional por medios físicos o virtuales.</li><li><strong>Medición:</strong> Indicadores sobre mejora de procesos/bienes/servicios y del <em>clima laboral</em>.</li></ol>",
       "quick_prompt": "¿Cuáles son las fases de la Gestión del Conocimiento (RSGP N° 001-2025)?",
@@ -310,7 +334,10 @@
       ],
       "question_patterns": [
         "¿Qué establece la Norma Técnica de Innovación Pública (RSGP N° 007-2025)?",
-        "¿Cuáles son las etapas del proceso de innovación pública según la NT N° 003-2025-PCM-SGP?"
+        "¿Cuáles son las etapas del proceso de innovación pública según la NT N° 003-2025-PCM-SGP?",
+        "¿Qué tipos de innovación o etapas regula la NT N° 003-2025-PCM-SGP?",
+        "¿Por qué aplicar experimentación ágil en el Estado?",
+        "¿Dónde se registran las iniciativas de innovación pública?"
       ],
       "answer": "<p>La <strong>Norma Técnica N° 003-2025-PCM-SGP</strong> (aprobada mediante <strong>RSGP N° 007-2025-PCM/SGP</strong>) orienta a las entidades del Estado a gestionar proyectos de innovación pública centrados en las personas, con experimentación ágil en espacios seguros y generación de valor público.</p><p class='mt-2'><strong>Las 3 Etapas Oficiales de Implementación (Numeral 8.2, Págs. 19–30):</strong></p><ol class='list-decimal pl-5 mt-1.5 space-y-1.5'><li><strong>Presentación de iniciativas (8.2.1):</strong> Entrega de la Ficha FIIP (<em>Anexo 1</em>), evaluación por Modernización en máximo <strong>15 días hábiles</strong> (rúbrica <em>Anexo 2</em>, 3–12 pts), aprobación o archivo y registro en el Portafolio Institucional (<em>Anexo 5</em>).</li><li><strong>Ejecución ágil de proyectos (8.2.2):</strong> Planificación recomendada ≥6 meses en ciclos cortos ≥3 semanas hasta entregar un <em>Prototipo conceptualizado</em> o una <em>Solución funcional (PMV)</em> e informe de cierre.</li><li><strong>Evaluación (8.2.3):</strong> Medición de resultados del proyecto e indicadores de la gestión de innovación institucional (<em>Anexo 10</em>).</li></ol>",
       "quick_prompt": "¿Qué establece la Norma Técnica de Innovación Pública (RSGP N° 007-2025)?",
@@ -340,7 +367,10 @@
       "question_patterns": [
         "¿Qué regulan los Lineamientos de Organización del Estado (ROF y MOP)?",
         "¿Cuál es la diferencia entre un ROF y un MOP en las entidades públicas?",
-        "¿Qué establece la Ley N° 29158 (LOPE) y el DS N° 054-2018-PCM sobre diseño organizacional?"
+        "¿Qué establece la Ley N° 29158 (LOPE) y el DS N° 054-2018-PCM sobre diseño organizacional?",
+        "¿Qué entidad utiliza ROF y qué entidad utiliza MOP?",
+        "¿Por qué se diferencian el ROF y el MOP?",
+        "¿Qué norma aprueba los Lineamientos de Organización del Estado?"
       ],
       "answer": "<p>El diseño organizacional del Estado se rige por la <strong>Ley N° 29158 (Ley Orgánica del Poder Ejecutivo - LOPE)</strong> y los <strong>Lineamientos de Organización del Estado (DS N° 054-2018-PCM y RSGP N° 005-2020-PCM/SGP)</strong>, los cuales evitan la duplicidad de funciones y garantizan coherencia funcional.</p><p><strong>Instrumentos Básicos de Estructuración:</strong></p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Reglamento de Organización y Funciones (ROF):</strong> Documento técnico normativo de gestión institucional que formaliza la estructura orgánica, funciones generales, unidades de organización y relaciones de coordinación hasta el tercer nivel organizacional.</li><li><strong>Manual de Operaciones (MOP):</strong> Documento normativo que regula la organización y funcionamiento de Programas (como AGROIDEAS), Proyectos Especiales y unidades desconcentradas, especificando procesos, subprocesos y responsabilidades operativas.</li></ul>",
       "quick_prompt": "¿Cuál es la diferencia entre el ROF y el MOP según los lineamientos de organización?",
@@ -370,7 +400,10 @@
       "question_patterns": [
         "¿Cómo se articula el SAMGP con los demás sistemas administrativos del Estado?",
         "¿Cuál es la relación entre el Sistema de Modernización, Planeamiento (CEPLAN) y Presupuesto (MEF)?",
-        "¿Por qué la modernización es transversal a toda la gestión pública?"
+        "¿Por qué la modernización es transversal a toda la gestión pública?",
+        "¿Qué sistemas administrativos se articulan con el SAMGP?",
+        "¿Cómo se relaciona modernización con CEPLAN, MEF, SERVIR y SGTD?",
+        "¿Por qué el SAMGP es transversal a la gestión pública?"
       ],
       "answer": "<p>El <strong>Sistema Administrativo de Modernización de la Gestión Pública (SAMGP)</strong> no opera de manera aislada; actúa como un sistema integrador que articula las herramientas técnicas de los demás sistemas administrativos transversales:</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Con Planeamiento Estratégico (SINAPLAN - CEPLAN):</strong> Los objetivos prioritarios y los procesos misionales deben estar perfectamente alineados con el Plan Estratégico Institucional (PEI) y el Plan Operativo Institucional (POI).</li><li><strong>Con Presupuesto Público (MEF):</strong> Los procesos mejorados y orientados a resultados fundamentan la asignación y ejecución del Presupuesto por Resultados (PpR).</li><li><strong>Con Gestión de Recursos Humanos (SERVIR):</strong> La optimización de procesos y el MOP determinan los perfiles de puestos, competencias y planes de desarrollo del personal.</li><li><strong>Con Gobierno Digital e Informática (SEGDI):</strong> La simplificación y digitalización se apalancan en la interoperabilidad y el gobierno de datos para servicios ciudadanos 100% en línea.</li></ul>",
       "quick_prompt": "¿Cómo se articula el SAMGP con el Planeamiento (CEPLAN) y Presupuesto (MEF)?",
@@ -403,7 +436,9 @@
         "¿Qué establece el Instructivo de Asociatividad?",
         "¿De qué trata el instructivo de asociatividad?",
         "¿Cómo me asocio en Agroideas?",
-        "¿Qué se necesita para armar una asociacion?"
+        "¿Qué se necesita para armar una asociacion?",
+        "¿Qué es el incentivo de Asociatividad de AGROIDEAS?",
+        "¿Por qué se promueve la asociatividad agraria?"
       ],
       "answer": "<p>El <strong>Instructivo de Asociatividad</strong> establece las disposiciones y procedimientos operativos para que las organizaciones agrarias puedan acceder a los incentivos de AGROIDEAS mediante el fortalecimiento de sus bases asociativas.</p>",
       "quick_prompt": "¿Qué establece el Instructivo de Asociatividad?",
@@ -433,7 +468,9 @@
         "¿Cuáles son los requisitos para la asociatividad en AGROIDEAS?",
         "¿Cómo se evalúa la idoneidad de los productores en asociatividad?",
         "¿Cuál es el flujo para postular a asociatividad?",
-        "¿Quiénes pueden postular a asociatividad?"
+        "¿Quiénes pueden postular a asociatividad?",
+        "¿Quiénes pueden calificar al incentivo de Asociatividad?",
+        "¿Cómo se evalúa la idoneidad en Asociatividad?"
       ],
       "answer": "<p>Para acceder al incentivo de asociatividad, se evalúa la <strong>idoneidad de los productores</strong> (que sean pequeños o medianos agricultores familiares) y la formalización jurídica de la asociación. El flujo comprende la presentación del expediente de elegibilidad, la constatación de campo y la aprobación final por el comité técnico.</p>",
       "quick_prompt": "¿Cuáles son los requisitos para asociatividad?",
@@ -464,7 +501,9 @@
         "¿Cuáles son los anexos de asociatividad?",
         "¿Qué formatos debo presentar para asociatividad en AGROIDEAS?",
         "¿Qué papeles debo presentar para asociarme?",
-        "¿Qué formatos pide Agroideas para asociarse?"
+        "¿Qué formatos pide Agroideas para asociarse?",
+        "¿Dónde se presentan los anexos de Asociatividad?",
+        "¿Cuántos anexos oficiales se presentan en Asociatividad?"
       ],
       "answer": "<p>La postulación requiere la entrega de los siguientes anexos oficiales digitalizados:</p><ul class='list-disc pl-5 mt-2 space-y-1'><li><strong>Anexo 1:</strong> Solicitud de apoyo y declaración jurada.</li><li><strong>Anexo 2:</strong> Padrón oficial de socios activos de la organización agraria.</li><li><strong>Anexo 3:</strong> Acta de asamblea general aprobando la postulación.</li><li><strong>Anexo 4:</strong> Ficha técnica informativa de la organización.</li></ul>",
       "quick_prompt": "¿Cuáles son los anexos de asociatividad?",
@@ -493,7 +532,9 @@
       "question_patterns": [
         "¿De qué trata el Instructivo de Gestión Empresarial?",
         "¿Qué establece la RDE 114-2026 sobre Gestión Empresarial?",
-        "¿Cómo funciona el incentivo de gerente?"
+        "¿Cómo funciona el incentivo de gerente?",
+        "¿Qué es el incentivo de Gestión Empresarial?",
+        "¿Para qué sirve la RDE N° 114-2026?"
       ],
       "answer": "<p>Aprobado mediante la <strong>RDE N° 114-2026</strong>, este instructivo regula el otorgamiento del incentivo de <strong>Gestión Empresarial</strong>, cuyo fin es cofinanciar la contratación de gerentes o profesionales calificados para mejorar la administración y sostenibilidad de las organizaciones agrarias.</p>",
       "quick_prompt": "¿De qué trata el Instructivo de Gestión Empresarial?",
@@ -522,7 +563,9 @@
       "question_patterns": [
         "¿Qué requisitos debe cumplir el gerente en Gestión Empresarial?",
         "¿Cuál es el perfil del gerente para AGROIDEAS?",
-        "¿Qué debe haber estudiado el gerente de Agroideas?"
+        "¿Qué debe haber estudiado el gerente de Agroideas?",
+        "¿Quién puede postular como gerente en Gestión Empresarial?",
+        "¿Qué experiencia y título necesita el gerente?"
       ],
       "answer": "<p>El gerente a contratar bajo el incentivo de Gestión Empresarial debe poseer título profesional (en administración, ingeniería agronómica, economía o afines), acreditar experiencia mínima en gestión de negocios agrícolas o proyectos de desarrollo rural, y no contar con antecedentes penales ni deudas pendientes con el Estado.</p>",
       "quick_prompt": "¿Qué requisitos debe cumplir el gerente?",
@@ -553,7 +596,10 @@
         "¿Cómo funciona el cofinanciamiento de Gestión Empresarial?",
         "¿Cuánto aporta AGROIDEAS para el sueldo del gerente y por cuánto tiempo?",
         "¿Agroideas paga el sueldo del gerente?",
-        "¿Cómo pido un gerente para mi asociacion?"
+        "¿Cómo pido un gerente para mi asociacion?",
+        "¿Cuánto cofinancia AGROIDEAS por año para el gerente?",
+        "¿Por cuántos meses o años se financia la gerencia?",
+        "¿Cómo es el porcentaje degresivo Año 1, Año 2 y Año 3 en Gestión Empresarial?"
       ],
       "answer": "<p>Conforme al <strong>DS N° 011-2024-MIDAGRI (Art. 22, Cuadro N° 01)</strong> y al instructivo vigente <strong>RDE N° 114-2026 (IN N° 001-2026)</strong>, el cofinanciamiento de la plaza de gerencia dura hasta un máximo de <strong>3 años (36 meses)</strong> y hasta <strong>12 UIT por año</strong>, de forma degresiva:</p><ul class='list-disc pl-5 mt-2 space-y-1'><li><strong>Año 1:</strong> AGROIDEAS cofinancia hasta el <strong>80%</strong> / OA aporta el <strong>20%</strong>.</li><li><strong>Año 2:</strong> AGROIDEAS cofinancia hasta el <strong>65%</strong> / OA aporta el <strong>35%</strong>.</li><li><strong>Año 3:</strong> AGROIDEAS cofinancia hasta el <strong>50%</strong> / OA aporta el <strong>50%</strong>.</li></ul><p class='mt-1.5'>La organización agraria asume el porcentaje restante como contrapartida.</p>",
       "quick_prompt": "¿Cuánto aporta AGROIDEAS para el gerente?",
@@ -581,7 +627,9 @@
       "question_patterns": [
         "¿Qué es el Instructivo de Formas Asociativas?",
         "¿De qué trata el documento de Fortalecimiento de Formas Asociativas?",
-        "¿Cómo se fortalecen las cooperativas?"
+        "¿Cómo se fortalecen las cooperativas?",
+        "¿Qué organizaciones acceden al Fortalecimiento de Formas Asociativas?",
+        "¿Para qué sirve la RDE N° 015-2020?"
       ],
       "answer": "<p>El <strong>Instructivo para el Fortalecimiento de Formas Asociativas</strong> define los lineamientos para apoyar la consolidación técnica, legal y comercial de cooperativas, comunidades y otras redes empresariales del sector agrario.</p>",
       "quick_prompt": "¿De qué trata el Instructivo de Formas Asociativas?",
@@ -608,7 +656,9 @@
       "question_patterns": [
         "¿Cuáles son los requisitos de Formas Asociativas?",
         "¿Qué es el diagnóstico organizacional en Formas Asociativas?",
-        "¿Qué requisitos piden para fortalecer cooperativas?"
+        "¿Qué requisitos piden para fortalecer cooperativas?",
+        "¿Cómo se aplica el diagnóstico organizacional en Formas Asociativas?",
+        "¿Qué requisitos previos exige AGROIDEAS a las cooperativas?"
       ],
       "answer": "<p>Las cooperativas o asociaciones elegibles deben contar con personería jurídica activa y un padrón de socios formalizado. Antes del desembolso de los incentivos de fortalecimiento, AGROIDEAS exige la realización de un <strong>diagnóstico organizacional previo</strong> para identificar las brechas operativas y los puntos clave a optimizar.</p>",
       "quick_prompt": "¿Cuáles son los requisitos de Formas Asociativas?",
@@ -640,7 +690,9 @@
       "question_patterns": [
         "¿Qué es el EEMRI y cuáles son sus lineamientos?",
         "¿De qué trata el Instructivo EEMRI (Mujeres Rurales e Indígenas)?",
-        "¿Cómo postular al programa de mujeres de Agroideas?"
+        "¿Cómo postular al programa de mujeres de Agroideas?",
+        "¿Qué es EEMRI y a quién está dirigido?",
+        "¿Cuándo se aplica EEMRI 2024 frente a EEMRI 2023?"
       ],
       "answer": "<p>El <strong>Instructivo de la Estrategia de Emprendimiento de Mujeres Rurales e Indígenas (EEMRI)</strong> regula el acceso a las subvenciones económicas destinadas exclusivamente a Organizaciones Agrarias de Mujeres (OAM).</p>",
       "quick_prompt": "¿Qué es la Estrategia EEMRI para Mujeres Rurales?",
@@ -676,7 +728,9 @@
       "question_patterns": [
         "¿Qué requisitos debe cumplir una organización para calificar a EEMRI?",
         "¿Qué es una OAM y cómo califica en AGROIDEAS?",
-        "¿Qué requisitos piden a las mujeres rurales?"
+        "¿Qué requisitos piden a las mujeres rurales?",
+        "¿Quién califica como OAM en EEMRI?",
+        "¿Cuánto porcentaje mínimo de mujeres socias exige EEMRI?"
       ],
       "answer": "<p>Para calificar como una <strong>Organización Agraria de Mujeres (OAM)</strong> elegible para la estrategia EEMRI, la entidad debe estar conformada por un mínimo de <strong>70% de socias mujeres</strong> en su padrón general y contar con al menos una mujer ocupando un cargo directivo principal.</p>",
       "quick_prompt": "¿Qué requisitos debe cumplir la OAM?",
@@ -709,7 +763,9 @@
       "question_patterns": [
         "¿Cuánto es el monto máximo de subvención en EEMRI?",
         "¿Qué ideas de negocio financia la estrategia de mujeres?",
-        "¿Cuánto dinero le dan a las organizaciones de mujeres?"
+        "¿Cuánto dinero le dan a las organizaciones de mujeres?",
+        "¿Qué cadenas productivas prioriza EEMRI?",
+        "¿Cómo se financia un emprendimiento bajo EEMRI?"
       ],
       "answer": "<p>La estrategia otorga subvenciones directas no reembolsables con topes anuales regulados por la UIT vigente. Se priorizan planes orientados a la transformación de materias primas, comercialización conjunta y adopción de tecnologías ecológicas en cadenas productivas agrícolas, pecuarias y forestales.</p>",
       "quick_prompt": "¿Cuánto financia la estrategia EEMRI?",
@@ -743,7 +799,9 @@
       "question_patterns": [
         "¿De qué trata el Instructivo para la Adopción de Tecnología?",
         "¿Qué establece la RDE 260-2023 sobre el PNT?",
-        "¿Cómo postular a adopcion de tecnologia?"
+        "¿Cómo postular a adopcion de tecnologia?",
+        "¿Qué es el incentivo de Adopción de Tecnología (PNT)?",
+        "¿Para qué sirve el PNT en AGROIDEAS?"
       ],
       "answer": "<p>Aprobado mediante la <strong>RDE N° 260-2023</strong>, este documento normativo es el <strong>Instructivo para el Incentivo de Adopción de Tecnología (PNT)</strong>. Establece las reglas y criterios de evaluación para el cofinanciamiento de Planes de Negocio enfocados en innovación tecnológica.</p>",
       "quick_prompt": "¿De qué trata el Instructivo de Adopción de Tecnología?",
@@ -807,7 +865,9 @@
       "question_patterns": [
         "¿Cuánto es el porcentaje de cofinanciamiento en Adopción de Tecnología (PNT)?",
         "¿Cuánto debe aportar la organizacion agraria como contrapartida en PNT?",
-        "¿Cuánto dinero tengo que poner yo para tecnologia?"
+        "¿Cuánto dinero tengo que poner yo para tecnologia?",
+        "¿Cuánto aporta AGROIDEAS y la OA en cada tramo de la Tabla 3 del PNT?",
+        "¿Cuál es el tope en UIT por productor y por OA en Adopción de Tecnología?"
       ],
       "answer": "<p>Según la <strong>Tabla 3 (Pág. 12) del Instructivo PNT (RDE N° 260-2023)</strong>, existen tres categorías de cofinanciamiento expresadas en UIT:</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Categoría 1 — Menor a 125 UIT:</strong> AGROIDEAS aporta hasta el <strong>80% (100 UIT)</strong> y la OA el <strong>20% (25 UIT)</strong>.</li><li><strong>Categoría 2 — Entre 125 y 286 UIT:</strong> AGROIDEAS aporta hasta el <strong>70% (200 UIT)</strong> y la OA el <strong>30% (86 UIT)</strong>.</li><li><strong>Categoría 3 — Mayor a 286 UIT:</strong> AGROIDEAS aporta hasta el <strong>60% (300 UIT)</strong> y la OA el <strong>40%</strong>.</li></ul><p class='mt-1.5'><em>Nota (DS N° 011-2024-MIDAGRI, Arts. 24–26):</em> el aporte máximo de AGROIDEAS es de hasta <strong>4 UIT por productor</strong> y hasta <strong>300 UIT por organización agraria</strong>.</p>",
       "quick_prompt": "¿Cuál es el porcentaje de cofinanciamiento del PNT?",
@@ -841,7 +901,10 @@
       "question_patterns": [
         "¿Cuáles son las fases de la Gestión por Procesos según la NT 002-2025?",
         "¿Cuáles son las 4 fases del ciclo de la gestión por procesos?",
-        "¿De qué trata la Norma Técnica N° 002-2025-PCM/SGP y cuál es su plazo de adecuación?"
+        "¿De qué trata la Norma Técnica N° 002-2025-PCM/SGP y cuál es su plazo de adecuación?",
+        "¿Qué norma derogó la NT N° 002-2025-PCM/SGP?",
+        "¿Cuándo vence el plazo de adecuación de la NT N° 002-2025-PCM/SGP?",
+        "¿Cuántas fases tiene el ciclo de gestión por procesos?"
       ],
       "answer": "<p>La <strong>Norma Técnica N° 002-2025-PCM/SGP</strong> (aprobada mediante <strong>RSGP N° 002-2025-PCM/SGP</strong> y actualizada con <strong>RSGP N° 009-2025-PCM/SGP</strong>) deroga la NT N° 001-2018-PCM/SGP y otorga un plazo máximo de <strong>180 días hábiles</strong> para la adecuación de las entidades públicas.</p><p class='mt-2'><strong>Las 4 Fases Continuas del Ciclo de la Gestión por Procesos (Numeral 5.4, Pág. 7):</strong></p><ol class='list-decimal pl-5 mt-1.5 space-y-1'><li><strong>Fase 1 — Identificación de productos y procesos:</strong> Identificar productos, determinar procesos (Nivel 0 a Nivel <em>n</em>), documentarlos y aprobarlos.</li><li><strong>Fase 2 — Implementación de procesos:</strong> Ejecutar y operar los procesos conforme a su documentación aprobada.</li><li><strong>Fase 3 — Evaluación de productos y procesos:</strong> Medir y analizar atributos del producto y desempeño mediante indicadores.</li><li><strong>Fase 4 — Mejora de productos y procesos:</strong> Rediseñar, optimizar o innovar para cerrar brechas y generar mayor valor público.</li></ol><p class='mt-2'><strong>Documentos obligatorios de caracterización (Numeral 6.1.3):</strong> <em>Ficha de producto y proceso</em> con diagrama (Anexo 2 y 3), <em>Ficha de indicador</em> (Anexo 4), <em>Mapa de Procesos Institucional</em> y <em>Procedimiento</em> (Anexo 7 y 8).</p>",
       "quick_prompt": "¿Cuáles son las 4 fases de la Gestión por Procesos (NT N° 002-2025)?",
@@ -867,7 +930,10 @@
       ],
       "question_patterns": [
         "¿Cuáles son los roles de gobernanza en la Gestión por Procesos?",
-        "¿Qué responsabilidades tiene el Dueño del Proceso y quién aprueba el Mapa de Procesos?"
+        "¿Qué responsabilidades tiene el Dueño del Proceso y quién aprueba el Mapa de Procesos?",
+        "¿Quién aprueba el Mapa de Procesos Institucional?",
+        "¿Quién aprueba las Fichas de Procesos y Procedimientos?",
+        "¿Qué función cumple la Oficina de Modernización o UPP en procesos?"
       ],
       "answer": "<p>Según el <strong>Numeral 5.2 de la NT N° 002-2025-PCM/SGP</strong>, la gobernanza de procesos comprende <strong>4 roles clave</strong>:</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Titular de la entidad:</strong> Brinda respaldo estratégico, garantiza la implementación y toma decisiones basadas en resultados de los procesos.</li><li><strong>Máxima Autoridad Administrativa:</strong> Representa a la Alta Dirección, <strong>aprueba el Mapa de Procesos Institucional</strong> y supervisa la gestión por procesos.</li><li><strong>Unidad de Modernización (UPP o la que haga sus veces):</strong> Propone el Mapa de Procesos, emite <strong>opinión técnica previa</strong> sobre la documentación, brinda asistencia técnica y custodia los documentos aprobados.</li><li><strong>Dueño del Proceso:</strong> Responsable de la unidad que ejecuta el proceso; diseña, implementa, controla y mejora sus procesos, define indicadores y riesgos, y <strong>revisa y aprueba las Fichas y Procedimientos</strong> a su cargo.</li></ul>",
       "quick_prompt": "¿Qué responsabilidades tiene el Dueño del Proceso (NT N° 002-2025)?",
@@ -879,7 +945,7 @@
       "category": "gestion_procesos",
       "tier": "curated",
       "page": 15,
-      "title": "Guía Operativa 5W+2H: Implementación, Anexos 1–8 y Actualización de Procesos (NT N° 002-2025-PCM/SGP)",
+      "title": "Implementación, Anexos 1–8 y Actualización de Procesos (NT N° 002-2025-PCM/SGP)",
       "source": "NT N° 002-2025-PCM/SGP, Numerales 6.2–6.4 y Sección IX Anexos (Págs. 15–21 y 24)",
       "pdf_path": "MARCO NORMATIVO SAMGP 2026/3. NT GESTIÓN POR PROCESOS/GxP_3 - NT-N-002-2025-pcm-sgp-f-f.pdf",
       "keywords": [
@@ -893,15 +959,19 @@
         "ejecucion de procesos",
         "doble diamante",
         "simplificacion del proceso",
-        "5w2h procesos",
         "tercerizacion procesos"
       ],
       "question_patterns": [
         "¿Cómo implementar y actualizar la Gestión por Procesos según la NT N° 002-2025-PCM/SGP?",
         "¿Qué anexos exige la NT N° 002-2025-PCM/SGP y cada cuánto se revisan los procesos?",
-        "¿Cómo se difunden, ejecutan y mejoran los procesos bajo la NT 002-2025?"
+        "¿Cómo se difunden, ejecutan y mejoran los procesos bajo la NT 002-2025?",
+        "¿Cuántos anexos tiene la NT N° 002-2025-PCM/SGP?",
+        "¿Cuándo se debe revisar y actualizar la documentación de procesos?",
+        "¿Dónde se difunden los documentos de procesos aprobados?",
+        "¿Cómo se aplica el modelo Doble Diamante en la mejora de procesos?",
+        "¿Qué pasa con los procesos tercerizados según la NT N° 002-2025?"
       ],
-      "answer": "<p>Síntesis operativa <strong>5W+2H</strong> para implementar y mantener procesos conforme a la <strong>NT N° 002-2025-PCM/SGP</strong> (págs. 15–21 y 24):</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Qué (Objetos y Anexos):</strong> Inventario de Productos y Procesos (<em>Anexo 1</em>), Ficha de Producto y Proceso (<em>Anexo 2</em>), Diagrama de Proceso (<em>Anexo 3</em>), Ficha de Indicador (<em>Anexo 4</em>), Diagrama y Estructura del Mapa de Procesos (<em>Anexos 5 y 6</em>), Formato de Procedimiento (<em>Anexo 7</em>) y Diagrama de Flujo del Procedimiento (<em>Anexo 8</em>), complementados con los <em>Anexos A–C</em> (RSGP N° 009-2025).</li><li><strong>Por qué:</strong> Estandarizar la entrega de productos, tomar decisiones basadas en evidencia (<em>\"no se puede mejorar lo que no se puede medir\"</em>) y generar valor público para las personas.</li><li><strong>Quién:</strong> <em>Titular</em> (respaldo estratégico), <em>Máxima Autoridad Administrativa</em> (aprueba el Mapa de Procesos), <em>Unidad de Modernización/UPP</em> (propone el mapa, emite opinión técnica previa y custodia la documentación) y <em>Dueño del Proceso</em> (conduce ejecución, mide indicadores y aprueba fichas/procedimientos).</li><li><strong>Dónde:</strong> Aplicable a todos los procesos de Nivel 0 a Nivel <em>n</em>, incluso aquellos con actividades tercerizadas (sin inhibir la responsabilidad de la entidad). La difusión se realiza por medios escritos, murales, correo, portales web, charlas o talleres.</li><li><strong>Cuándo:</strong> Plazo máximo de adecuación de <strong>180 días hábiles</strong>; revisión obligatoria de la documentación por el Dueño del Proceso con periodicidad <strong>no mayor a un (1) año</strong> o ante modificaciones normativas.</li><li><strong>Cómo:</strong> (1) <em>Difundir</em> documentos aprobados y brindar asistencia técnica; (2) <em>Ejecutar</em> registrando evidencias y oportunidades de mejora; (3) <em>Medir</em> atributos y desempeño en Fichas de Indicador (Anexo 4); (4) <em>Mejorar</em> mediante mejora de producto, mejora/simplificación de procesos o innovación pública (adoptando el modelo <strong>Doble Diamante</strong> cuando sea proyecto de innovación).</li><li><strong>Cuánto / Criterios:</strong> La norma exige <strong>planificar y presupuestar periódicamente</strong> las acciones de difusión y asignar recursos cuando las mejoras lo requieran (sin fijar un monto único obligatorio).</li></ul>",
+      "answer": "<p>Para implementar y mantener la gestión por procesos bajo la <strong>NT N° 002-2025-PCM/SGP</strong> (págs. 15–21 y 24), las entidades ejecutan un ciclo continuo orientado a estandarizar la entrega de productos, tomar decisiones basadas en evidencia (<em>\"no se puede mejorar lo que no se puede medir\"</em>) y generar valor público, aplicable de Nivel 0 a Nivel <em>n</em> incluso en actividades tercerizadas:</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Anexos oficiales (1–8 y A–C):</strong> Inventario de Productos y Procesos (<em>Anexo 1</em>), Ficha de Producto y Proceso (<em>Anexo 2</em>), Diagrama de Proceso (<em>Anexo 3</em>), Ficha de Indicador (<em>Anexo 4</em>), Diagrama y Estructura del Mapa de Procesos (<em>Anexos 5 y 6</em>), Formato de Procedimiento (<em>Anexo 7</em>) y Diagrama de Flujo (<em>Anexo 8</em>), complementados por los <em>Anexos A–C</em> (RSGP N° 009-2025).</li><li><strong>Roles responsables:</strong> el <em>Titular</em> brinda respaldo estratégico; la <em>Máxima Autoridad Administrativa</em> aprueba el Mapa de Procesos; la <em>Unidad de Modernización/UPP</em> lo propone, emite opinión técnica previa y custodia la documentación; y el <em>Dueño del Proceso</em> conduce ejecución, mide indicadores y aprueba fichas y procedimientos.</li><li><strong>Flujo operativo:</strong> (1) <em>Difundir</em> los documentos aprobados (medios escritos, murales, correo, portal web, charlas o talleres) y dar asistencia técnica; (2) <em>Ejecutar</em> registrando evidencias y oportunidades de mejora; (3) <em>Medir</em> atributos y desempeño en Fichas de Indicador (Anexo 4); y (4) <em>Mejorar</em> mediante mejora de producto, simplificación de procesos o innovación pública (modelo <strong>Doble Diamante</strong>).</li><li><strong>Plazos y recursos:</strong> plazo máximo de adecuación de <strong>180 días hábiles</strong> y revisión obligatoria por el Dueño del Proceso con periodicidad <strong>no mayor a un (1) año</strong> o ante cambios normativos. La entidad debe <strong>planificar y presupuestar periódicamente</strong> la difusión y asignar recursos cuando las mejoras lo requieran.</li></ul>",
       "quick_prompt": "¿Cómo implementar y actualizar la Gestión por Procesos (NT N° 002-2025)?",
       "skill_id": "skill_03_gestion_procesos",
       "skill_title": "3. Gestión por Procesos (GxP)"
@@ -927,7 +997,10 @@
       ],
       "question_patterns": [
         "¿Qué roles y responsabilidades establece la Norma Técnica de Calidad de Servicios (NT N° 001-2022-PCM-SGP)?",
-        "¿Quién integra el Equipo Evaluador y quién aprueba las mejoras de calidad?"
+        "¿Quién integra el Equipo Evaluador y quién aprueba las mejoras de calidad?",
+        "¿Quién designa al Equipo Evaluador de Calidad de Servicios?",
+        "¿Quién otorga conformidad al Informe de Mejora en GCS?",
+        "¿Qué unidad ejecuta las mejoras del bien o servicio?"
       ],
       "answer": "<p>Los <strong>Numerales 6.1 al 6.6 y Sección IX</strong> de la <strong>NT N° 001-2022-PCM-SGP</strong> distribuyen la gobernanza de la calidad en <strong>6 actores</strong>:</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Titular de la entidad (6.1):</strong> Garantiza la disponibilidad de recursos para implementar y cumplir la norma.</li><li><strong>Máxima Autoridad Administrativa (6.2):</strong> Prioriza el bien o servicio a evaluar, designa al Equipo Evaluador y su responsable, y aprueba el Informe de Mejora.</li><li><strong>Unidad de Modernización / UPP (6.3):</strong> Sensibiliza, brinda asistencia técnica, acompaña las mejoras, da conformidad al Informe de Mejora y verifica concurrentemente su eficacia.</li><li><strong>Equipo Evaluador (6.4):</strong> Actúa con independencia respecto al servicio evaluado; califica su estado actual con evidencias objetivas, identifica oportunidades de mejora y elabora el Informe de Evaluación (<em>Anexo 2</em>).</li><li><strong>Responsable de Mejoras (6.5):</strong> Unidad competente en la prestación del bien o servicio; planifica, prioriza e implementa las mejoras y elabora el Informe de Mejora en coordinación con Modernización.</li><li><strong>SGP — Subsecretaría de Calidad de Servicios (6.6 y 9.1–9.2):</strong> Asiste técnicamente, revisa y otorga conformidad a los Informes de Mejora, realiza seguimiento y supervisa de forma aleatoria e inopinada.</li></ul>",
       "quick_prompt": "¿Qué roles establece la NT de Calidad de Servicios (NT N° 001-2022)?",
@@ -939,7 +1012,7 @@
       "category": "gestion_calidad",
       "tier": "curated",
       "page": 8,
-      "title": "Guía Operativa 5W+2H: Cómo Implementar la Evaluación y Mejora de Calidad de Servicios (NT N° 001-2022-PCM-SGP)",
+      "title": "Cómo Implementar la Evaluación y Mejora de Calidad de Servicios (NT N° 001-2022-PCM-SGP)",
       "source": "NT N° 001-2022-PCM-SGP, Numerales 7.1–7.2 y Sección X (Págs. 8–16)",
       "pdf_path": "MARCO NORMATIVO SAMGP 2026/4. NT GESTION DE CALIDAD DE SERVICIOS/GCS_Norma Tecnica - GCS.pdf",
       "keywords": [
@@ -952,15 +1025,18 @@
         "informe de mejora calidad",
         "anexo 1 gcs",
         "anexo 2 gcs",
-        "periodicidad anual calidad",
-        "5w2h calidad"
+        "periodicidad anual calidad"
       ],
       "question_patterns": [
         "¿Cómo implementar la Evaluación y Mejora de Calidad de Servicios según la NT N° 001-2022-PCM-SGP?",
         "¿Cuáles son los pasos y criterios de priorización de la Norma Técnica de Calidad de Servicios?",
-        "¿Cada cuánto tiempo se evalúan los bienes y servicios según la NT 001-2022?"
+        "¿Cada cuánto tiempo se evalúan los bienes y servicios según la NT 001-2022?",
+        "¿Cuándo se deben evaluar los bienes y servicios bajo la NT N° 001-2022?",
+        "¿Dónde se aplica la Norma Técnica de Calidad de Servicios?",
+        "¿Cómo se prioriza un bien o servicio para evaluar su calidad?",
+        "¿Qué criterio de satisfacción se usa en el Cuadro N° 1 de GCS?"
       ],
-      "answer": "<p>Síntesis operativa <strong>5W+2H</strong> para aplicar la <strong>NT N° 001-2022-PCM-SGP</strong> (<em>RSGP N° 011-2022-PCM/SGP</em>, págs. 8–16):</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Qué:</strong> Dos (2) fases continuas de <strong>4 pasos cada una</strong> — <em>Fase 7.1 Evaluación</em> y <em>Fase 7.2 Mejora</em> — usando el <strong>Anexo 1</strong> (Cuestionario) y el <strong>Anexo 2</strong> (Modelo de Informe de Evaluación).</li><li><strong>Por qué:</strong> Cerrar brechas de calidad en los bienes y servicios que entrega la entidad, responder a necesidades y expectativas ciudadanas y generar valor público.</li><li><strong>Quién:</strong> Máxima Autoridad Administrativa (prioriza y aprueba), Equipo Evaluador independiente (evalúa), Responsable de Mejoras (planifica e implementa), Modernización/UPP (acompaña y verifica) y SGP-PCM (da conformidad y supervisa).</li><li><strong>Dónde:</strong> Bienes, servicios finales, servicios administrativos y servicios integrados prestados por la entidad en sus distintos canales (presencial, virtual o multicanal).</li><li><strong>Cuándo:</strong> Con <strong>periodicidad anual obligatoria</strong> de evaluación y mejora continua (pág. 16); los avances se reportan según la periodicidad y medios que defina la SGP.</li><li><strong>Cómo:</strong> <em>Evaluación (7.1):</em> (1) Identificar y priorizar el bien/servicio; (2) Evaluar y calificar con evidencias objetivas; (3) Identificar oportunidades de mejora; (4) Elaborar Informe de Evaluación (Anexo 2). <em>Mejora (7.2):</em> (1) Definir acciones de mejora; (2) Priorizarlas con los <strong>6 criterios</strong> de la norma; (3) Elaborar Informe de Mejora con cronograma → conformidad de Modernización → aprobación de Máxima Autoridad → <strong>conformidad de la SGP</strong>; (4) Implementar con verificación concurrente.</li><li><strong>Cuánto / Criterios:</strong> En el <em>Cuadro N° 1</em> (pág. 9), se priorizan los bienes/servicios con <strong>menores puntajes</strong> (ej. satisfacción ciudadana ≤80% como criterio de brecha). Las mejoras se priorizan eligiendo los <strong>mayores puntajes</strong> de los 6 criterios previstos.</li></ul>",
+      "answer": "<p>La <strong>NT N° 001-2022-PCM-SGP</strong> (<em>RSGP N° 011-2022-PCM/SGP</em>, págs. 8–16) regula el cierre de brechas de calidad en bienes, servicios finales, administrativos e integrados (presenciales, virtuales o multicanal) mediante <strong>2 fases anuales de 4 pasos cada una</strong>:</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Fase 7.1 — Evaluación:</strong> (1) identificar y priorizar el bien o servicio según el <em>Cuadro N° 1</em> (eligiendo los de <strong>menor puntaje</strong>, p. ej. satisfacción ciudadana ≤80%); (2) evaluar y calificar con evidencias objetivas aplicando el <strong>Anexo 1</strong> (Cuestionario); (3) identificar oportunidades de mejora; y (4) elaborar el Informe de Evaluación (<strong>Anexo 2</strong>).</li><li><strong>Fase 7.2 — Mejora:</strong> (1) definir acciones de mejora; (2) priorizarlas eligiendo los <strong>mayores puntajes</strong> bajo los 6 criterios de la norma; (3) elaborar el Informe de Mejora con cronograma, que requiere conformidad de Modernización, aprobación de la Máxima Autoridad y <strong>conformidad de la SGP</strong>; y (4) implementar con verificación concurrente.</li><li><strong>Responsables y periodicidad:</strong> intervienen la Máxima Autoridad Administrativa, el Equipo Evaluador independiente, el Responsable de Mejoras, Modernización/UPP y la SGP-PCM. La evaluación y mejora continua es de <strong>periodicidad anual obligatoria</strong> (pág. 16), reportando avances según disponga la SGP.</li></ul>",
       "quick_prompt": "¿Cómo implementar la Evaluación y Mejora de Calidad de Servicios (NT N° 001-2022)?",
       "skill_id": "skill_04_gestion_calidad",
       "skill_title": "4. Calidad de Servicios (GCS)"
@@ -970,7 +1046,7 @@
       "category": "gestion_conocimiento",
       "tier": "curated",
       "page": 13,
-      "title": "Guía Operativa 5W+2H: Procedimiento en 6 Fases para Implementar la Gestión del Conocimiento (NT N° 001-2025-PCM/SGP)",
+      "title": "Procedimiento en 6 Fases para Implementar la Gestión del Conocimiento (NT N° 001-2025-PCM/SGP)",
       "source": "NT N° 001-2025-PCM/SGP (RSGP N° 001-2025-PCM/SGP), Numeral 9.2 y Cuadro Resumen (Págs. 13–17)",
       "pdf_path": "MARCO NORMATIVO SAMGP 2026/5. NT GESTION DEL CONOCIMIENTO/BL_GC-norma-tecnica-para-la-gestion-del-conocimiento-21-02-25-f-f.pdf",
       "keywords": [
@@ -982,15 +1058,19 @@
         "6 criterios concurrentes",
         "15 dias calendario",
         "sin recursos adicionales",
-        "almacenamiento difusion medicion",
-        "5w2h conocimiento"
+        "almacenamiento difusion medicion"
       ],
       "question_patterns": [
         "¿Cómo implementar las 6 fases de Gestión del Conocimiento según la NT N° 001-2025-PCM/SGP?",
         "¿Qué criterios debe cumplir una propuesta para calificarse como conocimiento organizacional?",
-        "¿Cuál es el plazo máximo para actualizar documentos en Gestión del Conocimiento?"
+        "¿Cuál es el plazo máximo para actualizar documentos en Gestión del Conocimiento?",
+        "¿Quién califica el conocimiento organizacional en la entidad?",
+        "¿Cuándo se deben culminar las acciones preparatorias en GESCO?",
+        "¿Cuánto plazo máximo existe para actualizar documentos en Gestión del Conocimiento?",
+        "¿Qué se debe medir como mínimo en Gestión del Conocimiento?",
+        "¿Puede una propuesta de conocimiento organizacional exigir presupuesto adicional?"
       ],
-      "answer": "<p>Síntesis operativa <strong>5W+2H</strong> del procedimiento oficial en <strong>6 fases</strong> de la <strong>NT N° 001-2025-PCM/SGP</strong> (págs. 13–17):</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Qué:</strong> Transformar el conocimiento tácito y explícito en activo organizacional mediante <strong>6 fases secuenciales</strong>: (1) <em>Acciones preparatorias</em>, (2) <em>Producción</em>, (3) <em>Calificación</em>, (4) <em>Almacenamiento</em>, (5) <em>Difusión</em> y (6) <em>Medición</em>.</li><li><strong>Por qué:</strong> Mitigar la pérdida de saber por alta rotación o débil comunicación, dar predictibilidad a las decisiones y mejorar procesos, bienes, servicios y regulaciones.</li><li><strong>Quién:</strong> <em>Modernización/UPP</em> + <em>RR.HH.</em> (Autodiagnóstico, Plan, plataformas, reconocimiento), <em>Máxima Autoridad</em> (aprueba documento normativo institucional), <em>Órganos de Línea</em> (Espacios Seguros y fuentes), <em>Equipo Multidisciplinario</em> (Calificación) y <em>TI</em> (plataformas digitales).</li><li><strong>Dónde:</strong> En toda entidad obligada según el Art. 3 del DS N° 054-2018-PCM, mediante medios físicos o virtuales (plataformas/repositorios institucionales y buzón de sugerencias).</li><li><strong>Cuándo:</strong> Las <em>Acciones preparatorias</em> deben culminar antes de iniciar <em>Producción</em>. Para actualizar documentos existentes, el plazo máximo institucional <strong>no debe exceder los 15 días calendario</strong> (pág. 15).</li><li><strong>Cómo:</strong> (1) Aplicar Autodiagnóstico (<em>Anexo 1</em>) y elaborar Plan (<em>Anexo 2</em>); (2) Mapear fuentes, abrir Espacios Seguros y relevar estudios/lecciones; (3) Calificar propuestas con los 6 criterios; (4) Formalizar/actualizar documentos o bases de datos; (5) Publicar y difundir; (6) Medir con fichas de indicadores (integrándolos a GxP si aplica).</li><li><strong>Cuánto / Criterios (6 concurrentes, pág. 15):</strong> (a) beneficio medible en la persona; (b) en tácito→explícito, resultado repetitivo y sostenible; (c) no contravenir normativa; (d) mejorar procesos/servicios o cerrar brechas; (e) no complejizar procesos; y (f) <strong>no incurrir en recursos adicionales</strong>. Además, medir como mínimo la mejora de procesos/servicios y del <em>clima laboral</em>.</li></ul>",
+      "answer": "<p>La <strong>NT N° 001-2025-PCM/SGP</strong> (págs. 13–17) aplica a toda entidad obligada por el Art. 3 del DS N° 054-2018-PCM para evitar la pérdida de saber institucional por alta rotación y mejorar decisiones mediante <strong>6 fases secuenciales</strong> (en medios físicos o virtuales):</p><ol class='list-decimal pl-5 mt-2 space-y-1.5'><li><strong>Acciones preparatorias:</strong> <em>Modernización/UPP</em> y <em>RR.HH.</em> aplican el Autodiagnóstico (<em>Anexo 1</em>), elaboran el Plan (<em>Anexo 2</em>) y aseguran Comunidades de Práctica (<em>Anexo 4</em>), Documento Normativo aprobado por Máxima Autoridad (<em>Anexo 5</em>), plataformas (con <em>TI</em>), buzón y reconocimiento. Deben culminar antes de iniciar Producción.</li><li><strong>Producción:</strong> los <em>Órganos de Línea</em> mapean fuentes, habilitan <em>Espacios Seguros</em> para convertir conocimiento tácito en explícito y relevan estudios o lecciones oficiales.</li><li><strong>Calificación:</strong> el <em>Equipo Multidisciplinario</em> evalúa cada propuesta bajo <strong>6 criterios concurrentes</strong> (pág. 15): beneficio medible en la persona; resultado repetitivo y sostenible (tácito→explícito); apego normativo; mejora o cierre de brechas; no complejizar procesos; y <strong>no incurrir en recursos adicionales</strong>.</li><li><strong>Almacenamiento:</strong> formaliza o actualiza documentos y bases de datos, con plazo máximo de <strong>15 días calendario</strong> para actualizar documentos existentes.</li><li><strong>Difusión:</strong> publicación y transferencia institucional por canales físicos o virtuales.</li><li><strong>Medición:</strong> fichas de indicadores (integradas a GxP si aplica), midiendo como mínimo si mejoraron los procesos/servicios y el <em>clima laboral</em>.</li></ol>",
       "quick_prompt": "¿Cómo implementar las 6 fases de Gestión del Conocimiento (NT N° 001-2025)?",
       "skill_id": "skill_05_gestion_conocimiento",
       "skill_title": "5. Gestión del Conocimiento"
@@ -1018,7 +1098,11 @@
       ],
       "question_patterns": [
         "¿Cuáles son los 6 anexos de la Norma Técnica de Gestión del Conocimiento (NT N° 001-2025-PCM/SGP)?",
-        "¿Cómo deben funcionar los Espacios Seguros y las Comunidades de Práctica?"
+        "¿Cómo deben funcionar los Espacios Seguros y las Comunidades de Práctica?",
+        "¿Dónde se desarrollan los Espacios Seguros?",
+        "¿Cuánto duran las reuniones de Espacios Seguros y cuántos servidores participan?",
+        "¿Quién conforma una Comunidad de Práctica?",
+        "¿Para qué sirven los Anexos 1 al 6 de la NT N° 001-2025-PCM/SGP?"
       ],
       "answer": "<p>La <strong>NT N° 001-2025-PCM/SGP</strong> incluye <strong>6 anexos operativos</strong> (págs. 19–32):</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Anexo 1 — Autodiagnóstico (pág. 20):</strong> Instructivo y formato para medir el punto de partida organizacional (ej. calificación <em>0–9 Deficiente</em> y escalas superiores).</li><li><strong>Anexo 2 — Plan para la Gestión del Conocimiento (pág. 24):</strong> Elaborado por la oficina de Modernización sobre los resultados del autodiagnóstico.</li><li><strong>Anexo 3 — Caja de Herramientas (pág. 26):</strong> Incluye mapeo de fuentes, buzón de sugerencias y <strong>Espacios Seguros</strong> con reglas precisas: duración de <strong>30 a 45 minutos</strong>, tema publicado con antelación, reuniones que <strong>no se postergan</strong>, grupos de <strong>no más de 8 servidores</strong> y ambiente libre de juicios.</li><li><strong>Anexo 4 — Comunidad de Práctica (pág. 28):</strong> Mecanismo formal de coordinación permanente entre el ente rector y los actores de los tres niveles de gobierno para intercambiar buenas prácticas y lecciones aprendidas.</li><li><strong>Anexo 5 — Documento Normativo Institucional (pág. 30):</strong> Modelo aprobado por Resolución de la Máxima Autoridad Administrativa que regula los documentos internos.</li><li><strong>Anexo 6 — Ficha de Buena Práctica (pág. 32):</strong> Estructura mínima (título, información inicial, problema, territorio, servicio, proceso, entre otros).</li></ul>",
       "quick_prompt": "¿Qué son los Espacios Seguros y los 6 anexos de Gestión del Conocimiento?",
@@ -1030,7 +1114,7 @@
       "category": "innovacion_publica",
       "tier": "curated",
       "page": 20,
-      "title": "Guía Operativa 5W+2H: Cómo Presentar, Evaluar y Ejecutar Proyectos de Innovación Pública (NT N° 003-2025-PCM-SGP)",
+      "title": "Cómo Presentar, Evaluar y Ejecutar Proyectos de Innovación Pública (NT N° 003-2025-PCM-SGP)",
       "source": "NT N° 003-2025-PCM-SGP (RSGP N° 007-2025-PCM/SGP), Numeral 8.2 (Págs. 19–30)",
       "pdf_path": "MARCO NORMATIVO SAMGP 2026/6. NT GESTION INNOVACIÓN PUBLICA/GIP_NT_innovacion_publicaf.pdf",
       "keywords": [
@@ -1045,15 +1129,19 @@
         "portafolio anexo 5",
         "solucion funcional pmv",
         "reportes semestrales",
-        "5w2h innovacion",
         "nt 003-2025"
       ],
       "question_patterns": [
         "¿Cómo presentar, evaluar y ejecutar un proyecto de Innovación Pública según la NT N° 003-2025-PCM-SGP?",
         "¿Cuál es el plazo y puntaje de evaluación de una Ficha de Iniciativa de Innovación Pública (FIIP)?",
-        "¿Cuánto duran los ciclos ágiles y el reporte del Portafolio de Innovación Pública?"
+        "¿Cuánto duran los ciclos ágiles y el reporte del Portafolio de Innovación Pública?",
+        "¿Quién puede presentar una Ficha de Iniciativa de Innovación Pública (FIIP)?",
+        "¿Cuándo vence el plazo para evaluar una FIIP?",
+        "¿Cuánto dura un ciclo ágil y la planificación general de un proyecto de innovación?",
+        "¿Cómo se interpreta el puntaje de la rúbrica del Anexo 2?",
+        "¿Cada cuánto se reporta el Portafolio Institucional de Innovación Pública?"
       ],
-      "answer": "<p>Síntesis operativa <strong>5W+2H</strong> de las <strong>3 etapas oficiales</strong> de la <strong>NT N° 003-2025-PCM-SGP</strong> (págs. 19–30):</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Qué:</strong> Gestionar iniciativas de tipo <em>\"solución potencial o adaptable\"</em> o <em>\"por definir\"</em> hacia dos productos finales posibles: <strong>Prototipo de solución conceptualizada</strong> o <strong>Solución funcional (mínimo PMV)</strong>, registrados en el Portafolio Institucional (<em>Anexo 5</em>).</li><li><strong>Por qué:</strong> Resolver problemas públicos complejos mediante experimentación iterativa, evidencia y flexibilidad ágil orientada a las personas (PNMGP al 2030).</li><li><strong>Quién:</strong> Cualquier servidor, grupo o unidad presenta la FIIP; <em>Modernización/UPP</em> evalúa, emite opinión técnica y administra el Portafolio; <em>Máxima Autoridad Administrativa</em> aprueba, archiva o designa al equipo (<em>Facilitador Ágil</em> + <em>Ejecutores</em>); la unidad receptora implementa y mide el impacto.</li><li><strong>Dónde:</strong> En espacios seguros de experimentación (preferentemente físicos, pág. 17) y en el Portafolio Institucional administrado por Modernización (en AGROIDEAS publicado en la Sección 3 del Repositorio).</li><li><strong>Cuándo:</strong> Presentación de fichas en cualquier oportunidad; evaluación por Modernización en máximo <strong>15 días hábiles</strong> (pág. 22); planificación general recomendada de <strong>mínimo 6 meses</strong> en ciclos cortos de <strong>mínimo 3 semanas</strong> (pág. 25); informes del Portafolio a la Máxima Autoridad con frecuencia <strong>semestral</strong> (pág. 16 y 17).</li><li><strong>Cómo:</strong> <em>Etapa 1 (8.2.1):</em> Presentar FIIP (<em>Anexo 1</em>) → evaluar con rúbrica (<em>Anexo 2</em>) y actas (<em>Anexo 3</em>) → opinión técnica (<em>Anexo 4</em>) → aprobación/archivo y registro (<em>Anexo 5</em>). <em>Etapa 2 (8.2.2):</em> Planificar ciclos (<em>Anexo 6</em>), seguimiento ágil (<em>Anexo 7</em>), iterar aprendizajes (<em>Anexo 8</em>) y aprobar producto final + informe de cierre. <em>Etapa 3 (8.2.3):</em> Medir indicadores de resultado y de gestión (<em>Anexo 10</em>).</li><li><strong>Cuánto / Criterios (Rúbrica Anexo 2, 3–12 puntos):</strong> <strong>10–12 pts</strong> = Recomendable para aprobación; <strong>7–9 pts</strong> = Aprobación sujeta a ajustes; <strong>3–6 pts</strong> = Requiere replanteamiento.</li></ul>",
+      "answer": "<p>La <strong>NT N° 003-2025-PCM-SGP</strong> (págs. 19–30) regula el desarrollo iterativo de iniciativas (<em>\"solución potencial o adaptable\"</em> o <em>\"por definir\"</em>) en espacios seguros de experimentación, hasta lograr un <strong>Prototipo conceptualizado</strong> o una <strong>Solución funcional (PMV)</strong> registrada en el Portafolio Institucional (<em>Anexo 5</em>; en AGROIDEAS, publicado en la Sección 3 del Repositorio).</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Etapa 1 — Presentación y evaluación (Numeral 8.2.1):</strong> cualquier servidor, grupo o unidad presenta la FIIP (<em>Anexo 1</em>) en cualquier oportunidad. <em>Modernización/UPP</em> la evalúa en máximo <strong>15 días hábiles</strong> (pág. 22) con la rúbrica del <em>Anexo 2</em> (<strong>10–12 pts</strong> recomendable para aprobación; <strong>7–9 pts</strong> sujeta a ajustes; <strong>3–6 pts</strong> requiere replanteamiento), elabora actas (<em>Anexo 3</em>) y opinión técnica (<em>Anexo 4</em>). La <em>Máxima Autoridad Administrativa</em> aprueba, archiva o designa al equipo y registra en el Portafolio (<em>Anexo 5</em>).</li><li><strong>Etapa 2 — Ejecución ágil (Numeral 8.2.2):</strong> el equipo (<em>Facilitador Ágil</em> + <em>Ejecutores</em>) trabaja con una planificación recomendada de <strong>mínimo 6 meses</strong> en ciclos cortos de <strong>mínimo 3 semanas</strong> (<em>Anexos 6, 7 y 8</em>), concluyendo con la aprobación del producto final e informe de cierre.</li><li><strong>Etapa 3 — Evaluación y reportes (Numeral 8.2.3):</strong> la unidad receptora mide indicadores de resultado y de gestión (<em>Anexo 10</em>). Modernización eleva informes del Portafolio a la Máxima Autoridad con frecuencia <strong>semestral</strong> (págs. 16–17).</li></ul>",
       "quick_prompt": "¿Cómo presentar, evaluar y ejecutar un proyecto de Innovación Pública (NT N° 003-2025)?",
       "skill_id": "skill_06_innovacion_publica",
       "skill_title": "6. Innovación Pública"
@@ -1081,7 +1169,9 @@
       ],
       "question_patterns": [
         "¿Qué roles ágiles y anexos contempla la NT N° 003-2025-PCM-SGP?",
-        "¿Cuál es la función del Facilitador Ágil y de los Ejecutores en un proyecto de innovación?"
+        "¿Cuál es la función del Facilitador Ágil y de los Ejecutores en un proyecto de innovación?",
+        "¿Quién designa al Facilitador Ágil y a los Ejecutores?",
+        "¿Qué diferencia hay entre el Anexo 1, Anexo 5 y Anexo 10 de Innovación Pública?"
       ],
       "answer": "<p>La <strong>NT N° 003-2025-PCM-SGP</strong> articula roles de gobernanza (Numeral 8.1, págs. 15–18) y <strong>10 anexos</strong> (págs. 31–42):</p><p class='mt-2'><strong>Roles clave de ejecución ágil (pág. 23):</strong></p><ul class='list-disc pl-5 mt-1.5 space-y-1'><li><strong>Facilitador Ágil:</strong> Aclara y promueve las rutinas ágiles, detecta restricciones que bloquean tareas y las reporta al punto focal de Modernización.</li><li><strong>Ejecutores:</strong> Servidores autoorganizados responsables de la entrega progresiva de avances, análisis, diseño, desarrollo y prototipado en cada ciclo.</li><li><strong>Laboratorio / Equipo de Innovación:</strong> Cuando existe, opera en espacios seguros y reporta semestralmente a Modernización.</li></ul><p class='mt-2'><strong>Mapa de Anexos (1–10):</strong> <em>1</em> Ficha de Iniciativa (FIIP) · <em>2</em> Criterios y rúbrica (3–12 pts) · <em>3</em> Acta de coordinación técnica · <em>4</em> Reporte de evaluación · <em>5</em> Estructura base del Portafolio · <em>6</em> Planificación por ciclos · <em>7</em> Tablero de seguimiento ágil (Por hacer / En progreso / En revisión / Completado) · <em>8</em> Matriz de aprendizajes/retrospectiva (referencial) · <em>9</em> Referencial de cierre · <em>10</em> Ficha de evaluación e indicadores (ref. Guía CEPLAN RPCD N° 0046-2024).</p>",
       "quick_prompt": "¿Qué roles ágiles y anexos establece la NT de Innovación Pública (NT N° 003-2025)?",
@@ -1093,7 +1183,7 @@
       "category": "estructura_agroideas",
       "tier": "curated",
       "page": 6,
-      "title": "Guía Operativa 5W+2H: Articulación del SAMGP y Gestión de Incentivos en la Estructura Funcional de AGROIDEAS (MOP RM N° 0188-2025-MIDAGRI)",
+      "title": "Articulación del SAMGP y Gestión de Incentivos en la Estructura Funcional de AGROIDEAS (MOP RM N° 0188-2025-MIDAGRI)",
       "source": "MOP AGROIDEAS (RM N° 0188-2025-MIDAGRI), Arts. 6–32, Tabla N° 1 y Anexos 01–03 (Págs. 2–21)",
       "pdf_path": "MARCO NORMATIVO SAMGP 2026/10. Estructura Funcional AGROIDEAS/DG-MOP-AGROIDEAS.pdf",
       "keywords": [
@@ -1101,15 +1191,25 @@
         "quien lidera modernizacion en agroideas",
         "responsable procesos calidad conocimiento innovacion agroideas",
         "mapa unidades samgp mop",
-        "5w2h agroideas",
         "gobernanza interna agroideas",
-        "quien aprueba mapa procesos agroideas"
+        "quien aprueba mapa procesos agroideas",
+        "tienes acceso al mop de agroideas",
+        "implementar modernizacion en agroideas",
+        "quien implementa el samgp en agroideas",
+        "cuando implementar modernizacion en agroideas",
+        "tienes acceso al mop",
+        "mop de agroideas"
       ],
       "question_patterns": [
         "¿Cómo se articula el SAMGP en la estructura funcional de AGROIDEAS según el MOP (RM N° 0188-2025-MIDAGRI)?",
-        "¿Qué unidad de AGROIDEAS lidera procesos, calidad, conocimiento, innovación y TIC?"
+        "¿Qué unidad de AGROIDEAS lidera procesos, calidad, conocimiento, innovación y TIC?",
+        "¿Quién debe de implementar los procesos de modernización y el SAMGP en AGROIDEAS?",
+        "¿Tienes acceso al MOP de AGROIDEAS?",
+        "¿Cuándo se deben implementar los procesos de modernización en AGROIDEAS?",
+        "¿Qué unidad implementa la modernización, procesos, calidad, conocimiento e innovación en AGROIDEAS?",
+        "¿Cómo se articula el SAMGP dentro del MOP vigente de AGROIDEAS?"
       ],
-      "answer": "<p>Síntesis operativa <strong>5W+2H</strong> que vincula las Normas Técnicas del <strong>SAMGP</strong> con las unidades del <strong>MOP vigente de AGROIDEAS (RM N° 0188-2025-MIDAGRI)</strong>:</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Qué:</strong> Alinear la operación de los <strong>13 procesos Nivel 0</strong> (PE01–PE03, PM01–PM03, PS01–PS07) y los <strong>5 tipos de incentivos</strong> (DS N° 011-2024-MIDAGRI) con los sistemas administrativos de modernización, planeamiento, presupuesto, TIC y control interno.</li><li><strong>Por qué:</strong> Evitar duplicidad de funciones, asegurar trazabilidad jurídica y presupuestal (Pliego 013) y entregar incentivos competitivos a pequeños y medianos productores agrarios.</li><li><strong>Quién (Mapeo funcional de roles):</strong> <em>Consejo Directivo</em> (8 miembros: crea incentivos y aprueba planes de negocio) · <em>Dirección Ejecutiva</em> (Máxima Autoridad administrativa: aprueba Mapa de Procesos, directivas, Portafolio de Innovación y designa equipos) · <em>UPP</em> (Unidad de Modernización: PE01/PE02, procesos, calidad, conocimiento, innovación, simplificación, POI y MOP) · <em>USE</em> (PE03: seguimiento, indicadores y evaluación ex post) · <em>UA</em> (PS01–PS05: abastecimiento, finanzas, RR.HH./PDP, TIC/transformación digital, archivo y atención ciudadana) · <em>UAJ</em> (PS07: visado legal y convenios) · <em>UPDC, UN y URIE</em> (PM01–PM03: diseño de incentivos, evaluación/desembolsos y reconversión) · <em>25 Unidades Regionales</em> (campo y elegibilidad).</li><li><strong>Dónde:</strong> Sede central (dirección, asesoramiento, apoyo y línea) y ámbito nacional desconcentrado en las <strong>25 Unidades Regionales</strong> (24 departamentos más <strong>VRAEM</strong>, Anexo N° 03).</li><li><strong>Cuándo:</strong> Se aplica de forma continua bajo el MOP aprobado el <strong>23/05/2025</strong> (que derogó la RM N° 0128-2020-MINAGRI y la RM N° 0191-2020-MINAGRI), respetando los ciclos de cada Norma Técnica (procesos ≤1 año, calidad anual, innovación semestral).</li><li><strong>Cómo:</strong> Las unidades de línea y regionales ejecutan y generan evidencias de servicio; <em>UPP</em> brinda asistencia técnica, opinión previa y custodia documental; <em>UA</em> asegura soporte TIC, talento y atención ciudadana; <em>UAJ</em> otorga respaldo legal; <em>Dirección Ejecutiva</em> aprueba y <em>USE</em> evalúa resultados.</li><li><strong>Cuánto / Criterios:</strong> Los topes financieros y porcentajes aplican exclusivamente a los incentivos del DS N° 011-2024-MIDAGRI (Asociatividad 0.5 UIT; Gestión Empresarial hasta 12 UIT/año; Adopción de Tecnología hasta 4 UIT/prod. y 300 UIT/OA; Formas Asociativas 30 UIT).</li></ul>",
+      "answer": "<p>Sí, este asistente cuenta con el resumen normativo del <strong>Manual de Operaciones (MOP) vigente de AGROIDEAS</strong>, aprobado el <strong>23/05/2025</strong> mediante <strong>RM N° 0188-2025-MIDAGRI</strong> (que derogó la RM N° 0128-2020-MINAGRI y RM N° 0191-2020-MINAGRI), y articula los <strong>13 procesos de Nivel 0</strong> (PE01–PE03, PM01–PM03, PS01–PS07) y los <strong>5 incentivos</strong> del DS N° 011-2024-MIDAGRI (Pliego 013):</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Dirección y aprobación:</strong> el <em>Consejo Directivo</em> (8 miembros) crea incentivos y aprueba planes de negocio; la <em>Dirección Ejecutiva</em> (Máxima Autoridad Administrativa) aprueba el Mapa de Procesos, directivas y Portafolio de Innovación, y designa equipos responsables.</li><li><strong>Conducción del SAMGP y evaluación:</strong> la <strong>UPP</strong> actúa como <em>Unidad de Modernización</em> (PE01/PE02: procesos, calidad, conocimiento, innovación, simplificación, POI y MOP), brinda asistencia técnica, emite opinión previa y custodia la documentación; la <strong>USE</strong> (PE03) realiza seguimiento, indicadores y evaluación ex post.</li><li><strong>Soporte y legalidad:</strong> la <strong>UA</strong> (PS01–PS05) gestiona abastecimiento, finanzas, RR.HH./PDP, TIC/transformación digital, archivo y atención ciudadana; la <strong>UAJ</strong> (PS07) visa normas y convenios.</li><li><strong>Operación misional y territorio:</strong> <strong>UPDC, UN y URIE</strong> (PM01–PM03) diseñan incentivos, evalúan/desembolsan y conducen reconversión productiva; las <strong>25 Unidades Regionales</strong> (24 departamentos más <strong>VRAEM</strong>, Anexo N° 03) brindan asistencia y evalúan elegibilidad en campo.</li><li><strong>Ciclos y topes vigentes:</strong> su aplicación es continua respetando cada Norma Técnica (procesos ≤1 año, calidad anual, innovación semestral). Los topes UIT rigen para los incentivos del DS N° 011-2024-MIDAGRI (Asociatividad 0.5 UIT; Gestión Empresarial hasta 12 UIT/año; Adopción de Tecnología hasta 4 UIT/prod. y 300 UIT/OA; Formas Asociativas 30 UIT).</li></ul>",
       "quick_prompt": "¿Cómo se articula el SAMGP en la estructura funcional de AGROIDEAS (MOP RM N° 0188-2025)?",
       "skill_id": "skill_10_estructura_agroideas",
       "skill_title": "10. Estructura Funcional AGROIDEAS"
@@ -1119,7 +1219,7 @@
       "category": "marco_modernizacion",
       "tier": "curated",
       "page": 2,
-      "title": "Guía Operativa 5W+2H: Aplicación Práctica de la Ley N° 27658 y su Reglamento (DS N° 030-2002-PCM)",
+      "title": "Aplicación Práctica de la Ley N° 27658 y su Reglamento (DS N° 030-2002-PCM)",
       "source": "Ley N° 27658 (Arts. 2–6-A, mod. DL N° 1446) y DS N° 030-2002-PCM (Págs. 2–4)",
       "pdf_path": "MARCO NORMATIVO SAMGP 2026/0. MARCO MODERNIZACION DE LA GESTION PUBLICA/LEY N°27658.pdf",
       "keywords": [
@@ -1130,14 +1230,17 @@
         "convenio de gestion mef",
         "30 dias",
         "fortalecimiento organizacional 6-a",
-        "duplicidad de funciones",
-        "5w2h ley 27658"
+        "duplicidad de funciones"
       ],
       "question_patterns": [
         "¿Cómo se aplica en la práctica la Ley N° 27658 y su Reglamento (DS N° 030-2002-PCM)?",
-        "¿Qué plazos fija el DS N° 030-2002-PCM para opinión de la SGP y convenios de gestión?"
+        "¿Qué plazos fija el DS N° 030-2002-PCM para opinión de la SGP y convenios de gestión?",
+        "¿Quién emite opinión técnica sobre la creación de entidades bajo el DS N° 030-2002-PCM?",
+        "¿Cuándo vence el plazo de opinión de la SGP en el DS N° 030-2002-PCM?",
+        "¿Qué es el fortalecimiento organizacional del Artículo 6-A de la Ley N° 27658?",
+        "¿Cómo se tramita un convenio de gestión con el MEF?"
       ],
-      "answer": "<p>Síntesis operativa <strong>5W+2H</strong> para aplicar la <strong>Ley N° 27658</strong> y su Reglamento (<strong>DS N° 030-2002-PCM</strong>):</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Qué:</strong> Establecer los principios, base legal, eliminación de duplicidades y mecanismos (incluido el <em>fortalecimiento organizacional</em>, Art. 6-A) para modernizar la gestión pública.</li><li><strong>Por qué:</strong> Obtener mayores niveles de eficiencia estatal, mejor atención a la ciudadanía y optimización de los recursos públicos (<em>Valor Público</em>).</li><li><strong>Quién:</strong> Todas las dependencias de la Administración Pública; la <strong>PCM/SGP</strong> evalúa y emite opinión técnica; el <strong>MEF</strong> participa conjuntamente en convenios de gestión; el Titular puede aprobar cambios bajo declaratoria de fortalecimiento organizacional.</li><li><strong>Dónde:</strong> De alcance nacional en todas las instituciones e instancias de la Administración Pública (Art. 3).</li><li><strong>Cuándo (DS N° 030-2002-PCM, págs. 3–4):</strong> La SGP emite opinión sobre creación de entidades en <strong>15 días hábiles</strong> (desde la documentación completa) y resuelve peticiones de convenios de gestión en un plazo no mayor a <strong>30 días</strong>.</li><li><strong>Cómo:</strong> Orientando funciones y procesos al servicio de la persona, eliminando superposición de competencias, revalorizando la carrera pública y tramitando modificaciones estructurales con opinión favorable previa de la SGP.</li></ul>",
+      "answer": "<p>La <strong>Ley N° 27658</strong> y su Reglamento (<strong>DS N° 030-2002-PCM</strong>) establecen la base legal de alcance nacional (Art. 3) para elevar la eficiencia estatal, optimizar recursos y generar <em>Valor Público</em> mediante la eliminación de duplicidades, la revalorización de la carrera pública y mecanismos como el <em>fortalecimiento organizacional</em> (Art. 6-A, DL N° 1446).</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Entidades y roles:</strong> rige para todas las dependencias de la Administración Pública. La <strong>PCM/SGP</strong> evalúa y emite opinión técnica previa; el <strong>MEF</strong> participa conjuntamente en convenios de gestión; y el Titular puede aprobar cambios bajo declaratoria de fortalecimiento organizacional.</li><li><strong>Plazos del DS N° 030-2002-PCM (págs. 3–4):</strong> opinión de la SGP sobre creación de entidades en <strong>15 días hábiles</strong> (desde documentación completa) y resolución de peticiones de convenios de gestión en un plazo no mayor a <strong>30 días</strong>.</li></ul>",
       "quick_prompt": "¿Cómo se aplica la Ley N° 27658 y qué plazos fija el DS N° 030-2002-PCM?",
       "skill_id": "skill_00_marco_modernizacion",
       "skill_title": "0. Marco General y Ley 27658"
@@ -1147,7 +1250,7 @@
       "category": "politica_2030",
       "tier": "curated",
       "page": 7,
-      "title": "Guía Operativa 5W+2H: Implementación, Componentes y Seguimiento de la PNMGP al 2030 (DS N° 103-2022-PCM)",
+      "title": "Implementación, Componentes y Seguimiento de la PNMGP al 2030 (DS N° 103-2022-PCM)",
       "source": "PNMGP al 2030 — Resumen Ejecutivo (DS N° 103-2022-PCM), Págs. 4 y 7–8",
       "pdf_path": "MARCO NORMATIVO SAMGP 2026/1 POLITICA NACIONAL DE MODERNIZACIÓN/PNM_2 - Resumen Ejecutivo.pdf",
       "keywords": [
@@ -1158,14 +1261,17 @@
         "brechas pnmgp",
         "indicadores satisfaccion",
         "rsgp 001-2023",
-        "5w2h pnmgp",
         "ds 103-2022"
       ],
       "question_patterns": [
         "¿Cómo implementar y hacer seguimiento a la PNMGP al 2030 (DS N° 103-2022-PCM)?",
-        "¿Cuáles son los componentes del modelo conceptual de la Política Nacional de Modernización al 2030?"
+        "¿Cuáles son los componentes del modelo conceptual de la Política Nacional de Modernización al 2030?",
+        "¿Qué componentes conforman el modelo conceptual de la PNMGP 2030?",
+        "¿Quiénes deben implementar la PNMGP al 2030?",
+        "¿Cuándo se realiza el seguimiento y evaluación de la PNMGP?",
+        "¿Cómo se miden las brechas y la satisfacción ciudadana en la PNMGP?"
       ],
-      "answer": "<p>Síntesis operativa <strong>5W+2H</strong> de la <strong>PNMGP al 2030 (DS N° 103-2022-PCM)</strong>:</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Qué:</strong> Alinear la gestión institucional a <strong>4 Objetivos Prioritarios (OP1–OP4)</strong> y a los componentes del modelo conceptual: <em>(i) Política pública y regulación</em> (con AIR), <em>Estrategia</em>, <em>Bienes y servicios</em>, <em>Gestión interna</em>, <em>Resultados</em> y <em>(vi) Seguimiento, evaluación y mejora continua</em>.</li><li><strong>Por qué:</strong> Cerrar brechas de cantidad/calidad en bienes y servicios y situar a las personas en el centro de las intervenciones estatales.</li><li><strong>Quién:</strong> Todas las entidades de los tres niveles de gobierno, en articulación con los entes rectores de sistemas administrativos y los servicios administrativos aprobados mediante <strong>RSGP N° 001-2023</strong>.</li><li><strong>Dónde:</strong> Ámbito nacional con <strong>enfoque territorial</strong>, adaptando las intervenciones a realidades regionales, provinciales y distritales.</li><li><strong>Cuándo:</strong> Horizonte de implementación al <strong>2030</strong>, con seguimiento, evaluación y mejora continua de carácter <strong>permanente y transversal</strong>.</li><li><strong>Cómo:</strong> Diseñando políticas basadas en evidencia y datos ciertos (iniciando por la persona), simplificando cadenas de trámites, optimizando procesos internos y midiendo desempeño, brechas e índice de satisfacción ciudadana.</li></ul>",
+      "answer": "<p>La <strong>PNMGP al 2030 (DS N° 103-2022-PCM)</strong> busca cerrar brechas de cantidad y calidad en bienes y servicios poniendo a las personas al centro en los tres niveles de gobierno, bajo <strong>enfoque territorial</strong> y articulada con los servicios administrativos aprobados mediante <strong>RSGP N° 001-2023</strong>.</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Componentes del modelo conceptual (págs. 7–8):</strong> <em>(i) Política pública y regulación</em> (con AIR), <em>Estrategia</em>, <em>Bienes y servicios</em>, <em>Gestión interna</em>, <em>Resultados</em> y <em>(vi) Seguimiento, evaluación y mejora continua</em> (componente transversal y permanente).</li><li><strong>Cómo se implementa:</strong> alineando metas a los <strong>4 Objetivos Prioritarios (OP1–OP4)</strong>, diseñando políticas con evidencia y datos ciertos desde la persona, simplificando cadenas de trámites, optimizando procesos internos y midiendo desempeño, brechas e índice de satisfacción ciudadana en el horizonte al <strong>2030</strong>.</li></ul>",
       "quick_prompt": "¿Cómo implementar y hacer seguimiento a la PNMGP al 2030?",
       "skill_id": "skill_01_politica_2030",
       "skill_title": "1. Política Nacional (PNMGP 2030)"
@@ -1175,7 +1281,7 @@
       "category": "reglamento_samgp",
       "tier": "curated",
       "page": 1,
-      "title": "Guía Operativa 5W+2H: Gobernanza, Medios y Articulación del SAMGP (DS N° 123-2018-PCM)",
+      "title": "Gobernanza, Medios y Articulación del SAMGP (DS N° 123-2018-PCM)",
       "source": "Reglamento del SAMGP (DS N° 123-2018-PCM), Pág. 1",
       "pdf_path": "MARCO NORMATIVO SAMGP 2026/2. REGLAMENTO SAMGP/R_SAMGP_DS_N__123-2018-PCM Reglamento SAMGP.pdf",
       "keywords": [
@@ -1185,14 +1291,16 @@
         "oficina de modernizacion samgp",
         "sgp ente rector",
         "articulacion sistemas",
-        "5w2h samgp",
         "ds 123-2018-pcm"
       ],
       "question_patterns": [
         "¿Cómo se implementa y articula el SAMGP en una entidad pública (DS N° 123-2018-PCM)?",
-        "¿Qué medios comprende el Sistema Administrativo de Modernización de la Gestión Pública?"
+        "¿Qué medios comprende el Sistema Administrativo de Modernización de la Gestión Pública?",
+        "¿Cuáles son los nueve medios del SAMGP?",
+        "¿Quién lidera el SAMGP dentro de cada entidad pública?",
+        "¿Cómo se articula el SAMGP con los sistemas administrativos y funcionales?"
       ],
-      "answer": "<p>Síntesis operativa <strong>5W+2H</strong> del <strong>Reglamento del SAMGP (DS N° 123-2018-PCM)</strong>:</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Qué (Medios del SAMGP):</strong> Estructura, organización y funcionamiento del Estado · Gestión por procesos · Calidad de bienes y servicios · Simplificación administrativa · Calidad regulatoria · Gestión del conocimiento · Evaluación de riesgos de gestión · Innovación pública · Gestión de reclamos.</li><li><strong>Por qué:</strong> Ordenar de forma sistémica las actividades de modernización en el aparato estatal para generar mayor valor público.</li><li><strong>Quién:</strong> <em>Ente rector:</em> <strong>Secretaría de Gestión Pública (SGP-PCM)</strong>. <em>En cada entidad:</em> Titular, Máxima Autoridad Administrativa y Oficina de Modernización (o la que haga sus veces, como la UPP en AGROIDEAS).</li><li><strong>Dónde:</strong> De cumplimiento obligatorio en todos los poderes del Estado, ministerios, organismos públicos, gobiernos regionales y gobiernos locales.</li><li><strong>Cómo:</strong> Aplicando los principios, normas técnicas y métodos dictados por la SGP en articulación con <em>SINAPLAN (CEPLAN)</em>, <em>Presupuesto por Resultados (MEF)</em>, <em>SERVIR</em> y la <em>Secretaría de Gobierno y Transformación Digital (SGTD)</em>.</li></ul>",
+      "answer": "<p>El <strong>Reglamento del SAMGP (DS N° 123-2018-PCM)</strong> es de cumplimiento obligatorio para todos los poderes del Estado, ministerios, organismos públicos, gobiernos regionales y locales, y ordena sistémicamente la modernización estatal para generar valor público.</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Medios del SAMGP:</strong> estructura, organización y funcionamiento del Estado · gestión por procesos · calidad de bienes y servicios · simplificación administrativa · calidad regulatoria · gestión del conocimiento · evaluación de riesgos de gestión · innovación pública · gestión de reclamos.</li><li><strong>Gobernanza y articulación:</strong> la <strong>SGP-PCM</strong> ejerce la rectoría nacional. En cada entidad intervienen el Titular, la Máxima Autoridad Administrativa y la Oficina de Modernización (como la UPP en AGROIDEAS), articulando con <em>SINAPLAN (CEPLAN)</em>, <em>Presupuesto por Resultados (MEF)</em>, <em>SERVIR</em> y la <em>SGTD</em>.</li></ul>",
       "quick_prompt": "¿Cómo se implementa y articula el SAMGP en una entidad pública?",
       "skill_id": "skill_02_reglamento_samgp",
       "skill_title": "2. Reglamento del SAMGP"
@@ -1202,7 +1310,7 @@
       "category": "organizacion_estado",
       "tier": "curated",
       "page": 32,
-      "title": "Guía Operativa 5W+2H: Cómo Elaborar y Aprobar un ROF o MOP y Determinar Niveles Organizacionales (DS N° 054-2018-PCM y OTV N° 001-2025)",
+      "title": "Cómo Elaborar y Aprobar un ROF o MOP y Determinar Niveles Organizacionales (DS N° 054-2018-PCM y OTV N° 001-2025)",
       "source": "DS N° 054-2018-PCM (Arts. 9, 45, 53–57, mod. DS N° 064-2021-PCM) y OTV N° 001-2025-PCM-SGP-SSAP (08/08/2025)",
       "pdf_path": "MARCO NORMATIVO SAMGP 2026/7. Normativo Organizacion Estado/DECRETO SUPREMO Nº 054-2018-PCM.pdf",
       "keywords": [
@@ -1215,15 +1323,19 @@
         "otv 001-2025",
         "opinion tecnica vinculante 2025",
         "fortalecimiento organizacional 1500",
-        "5w2h organizacion",
         "ds 064-2021"
       ],
       "question_patterns": [
         "¿Cómo elaborar y aprobar un ROF o MOP y determinar niveles organizacionales (DS N° 054-2018 y OTV 2025)?",
         "¿Qué estructura exige el artículo 54 del DS N° 054-2018-PCM para el Manual de Operaciones (MOP)?",
-        "¿Qué precisa la Opinión Técnica Vinculante N° 001-2025-PCM-SGP-SSAP sobre niveles organizacionales?"
+        "¿Qué precisa la Opinión Técnica Vinculante N° 001-2025-PCM-SGP-SSAP sobre niveles organizacionales?",
+        "¿Quién aprueba un ROF según el nivel de gobierno?",
+        "¿Cuándo aplica una declaratoria de fortalecimiento organizacional según el Art. 57?",
+        "¿Cuántos niveles organizacionales existen en el Estado según la OTV N° 001-2025?",
+        "¿Dónde aplican los 3 niveles organizacionales: ROF o también MOP?",
+        "¿Cómo se estructura un Manual de Operaciones (MOP) según el Art. 54?"
       ],
-      "answer": "<p>Síntesis operativa <strong>5W+2H</strong> para estructurar y formalizar entidades y programas (<strong>DS N° 054-2018-PCM</strong>, <strong>RSGP N° 005-2020</strong> y <strong>OTV N° 001-2025-PCM-SGP-SSAP</strong>):</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Qué:</strong> <em>ROF</em> para la estructura orgánica de entidades; <em>MOP</em> para la estructura funcional de programas (como AGROIDEAS), proyectos especiales y entidades sin personería jurídica (Art. 53).</li><li><strong>Por qué:</strong> Alinear la organización al resultado ciudadano bajo principios de legalidad, especialidad, jerarquía y <strong>no duplicidad de funciones</strong>.</li><li><strong>Quién:</strong> La entidad formula la propuesta sustentada con Informe Técnico; la <strong>SGP-PCM</strong> emite normativa, lineamientos y opinión vinculante; la aprobación del ROF recae según nivel (ej. Resolución del Titular en Poder Judicial/OCA/Universidades y Ordenanza Regional en GORE, Art. 45.3).</li><li><strong>Dónde (3 niveles organizacionales, Art. 9 y OTV N° 001-2025 del 08/08/2025):</strong> Aplicable a estructura <em>orgánica</em> y <em>funcional</em>: (a) <strong>1er nivel:</strong> Alta Dirección, resolutivos/consultivos; (b) <strong>2do nivel:</strong> órganos/unidades de línea y administración interna; (c) <strong>3er nivel:</strong> unidades orgánicas.</li><li><strong>Cómo (Estructura oficial del MOP, Art. 54 mod. DS N° 064-2021-PCM):</strong> <em>Título I</em> Disposiciones generales (base legal/funciones) · <em>Título II</em> Estructura funcional · <em>Título III</em> Bienes, servicios y procesos (incluyendo Mapa de Procesos con interacciones) · <em>Anexo</em> Organigrama.</li><li><strong>Cuánto / Criterios (Art. 57):</strong> Una declaratoria de fortalecimiento organizacional aplica, entre otros supuestos, si la entidad tiene <strong>más de 1,500 servidores</strong> con contratos/posiciones presupuestadas, requiere uso intensivo de TIC con impacto estructural, o atraviesa un cambio/fusión de gran magnitud.</li></ul>",
+      "answer": "<p>Conforme al <strong>DS N° 054-2018-PCM</strong>, los Lineamientos N° 02-2020 (<strong>RSGP N° 005-2020</strong>) y la <strong>OTV N° 001-2025-PCM-SGP-SSAP (08/08/2025)</strong>, el diseño organizacional evita duplicidad de funciones bajo principios de legalidad, especialidad y jerarquía:</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>ROF vs. MOP (Art. 53):</strong> el <em>ROF</em> formaliza la estructura orgánica de entidades; el <em>MOP</em> regula la estructura funcional de programas (como AGROIDEAS), proyectos especiales y entidades sin personería jurídica.</li><li><strong>Estructura oficial del MOP (Art. 54, mod. DS N° 064-2021-PCM):</strong> <em>Título I</em> Disposiciones generales (base legal y funciones) · <em>Título II</em> Estructura funcional · <em>Título III</em> Bienes, servicios y procesos (con Mapa de Procesos) · <em>Anexo</em> Organigrama.</li><li><strong>Niveles organizacionales (Art. 9 y OTV N° 001-2025):</strong> aplica a estructura <em>orgánica</em> y <em>funcional</em> en 3 niveles: <strong>1er nivel</strong> (Alta Dirección, resolutivos/consultivos), <strong>2do nivel</strong> (línea y administración interna) y <strong>3er nivel</strong> (unidades orgánicas).</li><li><strong>Sustento y aprobación:</strong> la entidad sustenta su propuesta con Informe Técnico y la <strong>SGP-PCM</strong> emite rectoría y opinión vinculante. El ROF se aprueba según nivel (p. ej. Resolución del Titular en Poder Judicial/OCA/Universidades y Ordenanza Regional en GORE, Art. 45.3).</li><li><strong>Fortalecimiento organizacional (Art. 57):</strong> procede, entre otros supuestos, con <strong>más de 1,500 servidores</strong>, uso intensivo de TIC con impacto estructural o fusiones/cambios de gran magnitud.</li></ul>",
       "quick_prompt": "¿Cómo elaborar y aprobar un ROF o MOP y determinar niveles organizacionales (DS N° 054-2018 y OTV 2025)?",
       "skill_id": "skill_07_organizacion_estado",
       "skill_title": "7. Organización del Estado"
@@ -1233,7 +1345,7 @@
       "category": "instructivos_agroideas",
       "tier": "curated",
       "page": 8,
-      "title": "Guía Operativa 5W+2H: Procedimiento Paso a Paso del Incentivo de Gestión Empresarial (RDE N° 114-2026 / IN N° 001-2026)",
+      "title": "Procedimiento Paso a Paso del Incentivo de Gestión Empresarial (RDE N° 114-2026 / IN N° 001-2026)",
       "source": "IN N° 001-2026-MIDAGRI-AGROIDEAS/DE-UPDC (RDE N° 114-2026), Págs. 4–15",
       "pdf_path": "MARCO NORMATIVO SAMGP 2026/8. Instructivos/2. Instructivo Gestión Empresarial/RDE 114-2026/RDE_114_2026_INstructivo-para-incentivo-de-gestion-empresarial.pdf",
       "keywords": [
@@ -1246,14 +1358,17 @@
         "5 dias calendario gerente",
         "anexo 10 anexo 14",
         "cierre pge anexo 15",
-        "5w2h gestion empresarial",
         "in 001-2026"
       ],
       "question_patterns": [
         "¿Cómo tramitar paso a paso el incentivo de Gestión Empresarial según la RDE N° 114-2026?",
-        "¿Qué plazos de subsanación y anexos exige el IN N° 001-2026 (Gestión Empresarial)?"
+        "¿Qué plazos de subsanación y anexos exige el IN N° 001-2026 (Gestión Empresarial)?",
+        "¿Dónde se ingresa el expediente de Gestión Empresarial?",
+        "¿Cuándo vence la subsanación de la SDA y del informe mensual del gerente?",
+        "¿Quién otorga la No Objeción del gerente en AGROIDEAS?",
+        "¿Qué anexos se usan para desembolsos y cierre del PGE?"
       ],
-      "answer": "<p>Síntesis operativa <strong>5W+2H</strong> del <strong>IN N° 001-2026 (RDE N° 114-2026)</strong> para el Incentivo de Gestión Empresarial:</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Qué:</strong> Cofinanciamiento de la contratación de un/a gerente mediante un <em>Plan de Gestión Empresarial (PGE, Anexo N° 5)</em> con metas a 3 años.</li><li><strong>Por qué:</strong> Fortalecer la gestión, administración y conducción estratégica de las organizaciones agrarias (OA) para su competitividad y sostenibilidad.</li><li><strong>Quién:</strong> <em>OA</em> (personería jurídica, RUC activo/habido sin deuda coactiva SUNAT, socios en PPA y RNCA si es cooperativa), <em>UR</em> (elegibilidad y mesa de partes), <em>UN</em> (evalúa SDA, otorga No Objeción y autoriza pagos/cierre) y <em>DE</em> (aprobación).</li><li><strong>Dónde:</strong> Expediente foliado en Mesa de Partes de la UR más cercana, Sede Central (Lima) o virtualmente vía <em>tramitedocumentario@agroideas.gob.pe</em>, con seguimiento en el <strong>SEL</strong>.</li><li><strong>Cuándo:</strong> Horizonte de hasta <strong>3 años (36 meses)</strong>; subsanación de observaciones a la SDA en hasta <strong>10 días calendario</strong> (pág. 9); nuevo expediente tras denegatoria de No Objeción o subsanación del informe mensual del gerente en hasta <strong>5 días calendario</strong> (págs. 11 y 14).</li><li><strong>Cómo:</strong> (1) Elegibilidad de OA → (2) Presentación de SDA (Anexos N° 4 y 5) → (3) Evaluación técnica UN → (4) Puesta en marcha y capacitación → (5) Selección y <em>No Objeción</em> del gerente → (6) Desembolsos mensuales (<em>Anexo N° 10</em> + contrato legalizado + POA + estado de cuenta + informe mensual <em>Anexo N° 14</em>) → (7) Cierre del convenio (<em>Anexos N° 15 y 16</em>).</li><li><strong>Cuánto (DS N° 011-2024-MIDAGRI, Art. 22):</strong> Hasta <strong>12 UIT/año</strong> de cofinanciamiento degresivo: <strong>Año 1: 80%/20%</strong> · <strong>Año 2: 65%/35%</strong> · <strong>Año 3: 50%/50%</strong>.</li></ul>",
+      "answer": "<p>El <strong>IN N° 001-2026 (RDE N° 114-2026)</strong> regula el cofinanciamiento de un/a gerente mediante un <em>Plan de Gestión Empresarial (PGE, Anexo N° 5)</em> a 3 años para fortalecer la administración y sostenibilidad de las organizaciones agrarias (OA):</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Requisitos y canales:</strong> la OA debe contar con personería jurídica, RUC activo/habido sin deuda coactiva SUNAT, socios en el PPA y RNCA (si es cooperativa). El expediente foliado ingresa por Mesa de Partes de la UR, Sede Central (Lima) o <em>tramitedocumentario@agroideas.gob.pe</em>, con seguimiento en el <strong>SEL</strong>.</li><li><strong>Secuencia de trámite:</strong> (1) Elegibilidad (UR) → (2) Presentación de SDA (Anexos N° 4 y 5) → (3) Evaluación técnica (UN) y aprobación (DE) → (4) Puesta en marcha y capacitación → (5) Selección y <em>No Objeción</em> del gerente → (6) Desembolsos mensuales (<em>Anexo N° 10</em>, contrato legalizado, POA, estado de cuenta e informe mensual <em>Anexo N° 14</em>) → (7) Cierre del convenio (<em>Anexos N° 15 y 16</em>).</li><li><strong>Plazos clave:</strong> subsanación de observaciones a la SDA en hasta <strong>10 días calendario</strong> (pág. 9); nuevo expediente tras denegatoria de No Objeción o subsanación del informe mensual en hasta <strong>5 días calendario</strong> (págs. 11 y 14).</li><li><strong>Cofinanciamiento (DS N° 011-2024-MIDAGRI, Art. 22):</strong> hasta <strong>3 años (36 meses)</strong> y hasta <strong>12 UIT/año</strong> de forma degresiva: <strong>Año 1: 80%/20%</strong> · <strong>Año 2: 65%/35%</strong> · <strong>Año 3: 50%/50%</strong>.</li></ul>",
       "quick_prompt": "¿Cómo tramitar paso a paso el incentivo de Gestión Empresarial (RDE N° 114-2026)?",
       "skill_id": "skill_08_instructivos_agroideas",
       "skill_title": "8. Instructivos Operativos"
@@ -1263,7 +1378,7 @@
       "category": "instructivos_agroideas",
       "tier": "curated",
       "page": 9,
-      "title": "Guía Operativa 5W+2H: Proceso Completo y Escala de Cofinanciamiento del PNT — Adopción de Tecnología (RDE N° 260-2023)",
+      "title": "Proceso Completo y Escala de Cofinanciamiento del PNT — Adopción de Tecnología (RDE N° 260-2023)",
       "source": "Instructivo PNT (RDE N° 260-2023), Numerales 5.1–5.8 y Tabla 3 (Págs. 9–18)",
       "pdf_path": "MARCO NORMATIVO SAMGP 2026/8. Instructivos/5. Instructivo para la Adopción de Tecnología/RDE 260-2023/4987670-instructivo-pnt.pdf",
       "keywords": [
@@ -1278,14 +1393,17 @@
         "reevaluacion elegibilidad 10 dias",
         "gastos elegibles tabla 5",
         "ppa sunarp pnt",
-        "5w2h pnt",
         "adopcion tecnologia proceso"
       ],
       "question_patterns": [
         "¿Cuál es el proceso y escala de cofinanciamiento del PNT — Adopción de Tecnología (RDE N° 260-2023)?",
-        "¿Cuántos procedimientos tiene el PNT y cuáles son los tramos exactos de la Tabla 3?"
+        "¿Cuántos procedimientos tiene el PNT y cuáles son los tramos exactos de la Tabla 3?",
+        "¿Quién evalúa elegibilidad, SDA, aprobación y monitoreo en el PNT?",
+        "¿Dónde se hace seguimiento al Expediente Único del PNT?",
+        "¿Cuándo vence el plazo de reevaluación de elegibilidad en la UR?",
+        "¿Cómo se estructura el proceso de formulación y ejecución del PNT?"
       ],
-      "answer": "<p>Síntesis operativa <strong>5W+2H</strong> del <strong>Instructivo de Adopción de Tecnología — PNT (RDE N° 260-2023)</strong>:</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Qué:</strong> Dos (2) procesos oficiales: <strong>(a) Formulación y Evaluación</strong> (7 procedimientos: difusión, presentación y evaluación de elegibilidad, formulación y evaluación de SDA, aprobación del PNT y convenio) y <strong>(b) Ejecución y Monitoreo</strong> (4 procedimientos: inicio/planificación, ejecución, monitoreo/supervisión y cierre).</li><li><strong>Por qué:</strong> Facilitar el acceso eficiente a inversiones tecnológicas con viabilidad económica y ambiental, incremento de productividad y facilidad de verificación de campo (Tabla 5).</li><li><strong>Quién:</strong> <em>OA</em> (RUC activo/habido sin deuda coactiva, socios en PPA con título SUNARP o constancia de posesión), <em>UR</em> (elegibilidad y campo), <em>UN</em> (evaluación PNT), <em>UAJ</em> (convenio), <em>DE</em> (aprobación) y <em>UM</em> (ejecución y monitoreo).</li><li><strong>Dónde:</strong> A nivel nacional en las Unidades Regionales y Sede Central, con seguimiento del Expediente Único en el <strong>SEL</strong>.</li><li><strong>Cuándo:</strong> Tras subsanar observaciones de elegibilidad, la UR dispone de un plazo máximo de <strong>10 días calendario</strong> para reevaluar e informar vía SEL (pág. 18). El horizonte del incentivo es de hasta 3 años según DS N° 011-2024-MIDAGRI.</li><li><strong>Cuánto (Tabla 3 oficial, pág. 12):</strong> Categoría 1 (<strong>&lt;125 UIT</strong>): AGROIDEAS hasta <strong>80% (100 UIT)</strong> / OA 20% (25 UIT) · Categoría 2 (<strong>125–286 UIT</strong>): hasta <strong>70% (200 UIT)</strong> / OA 30% (86 UIT) · Categoría 3 (<strong>&gt;286 UIT</strong>): hasta <strong>60% (300 UIT)</strong> / OA 40%. <em>(Límite por productor: hasta 4 UIT según DS N° 011-2024-MIDAGRI).</em></li></ul>",
+      "answer": "<p>El <strong>Instructivo de Adopción de Tecnología — PNT (RDE N° 260-2023)</strong> facilita inversiones tecnológicas con viabilidad económica y ambiental (Tabla 5) en las Unidades Regionales y Sede Central, con seguimiento del Expediente Único en el <strong>SEL</strong>:</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Dos procesos oficiales:</strong> <em>(a) Formulación y Evaluación</em> (7 procedimientos: difusión, presentación y evaluación de elegibilidad, formulación y evaluación de SDA, aprobación del PNT y convenio) y <em>(b) Ejecución y Monitoreo</em> (4 procedimientos: inicio/planificación, ejecución, monitoreo/supervisión y cierre).</li><li><strong>Requisitos y responsables:</strong> OA con RUC activo/habido sin deuda coactiva y socios en PPA (título SUNARP o constancia de posesión); participan <em>UR</em> (elegibilidad y campo), <em>UN</em> (evaluación), <em>UAJ</em> (convenio), <em>DE</em> (aprobación) y <em>UM</em> (ejecución y monitoreo).</li><li><strong>Plazos:</strong> tras subsanar observaciones de elegibilidad, la UR reevalúa e informa vía SEL en máximo <strong>10 días calendario</strong> (pág. 18). Horizonte del incentivo: hasta 3 años (DS N° 011-2024-MIDAGRI).</li><li><strong>Escala oficial de cofinanciamiento (Tabla 3, pág. 12):</strong> Categoría 1 (<strong>&lt;125 UIT</strong>): AGROIDEAS hasta <strong>80% (100 UIT)</strong> / OA 20% (25 UIT) · Categoría 2 (<strong>125–286 UIT</strong>): hasta <strong>70% (200 UIT)</strong> / OA 30% (86 UIT) · Categoría 3 (<strong>&gt;286 UIT</strong>): hasta <strong>60% (300 UIT)</strong> / OA 40%. <em>(Límite por productor: hasta 4 UIT según DS N° 011-2024-MIDAGRI).</em></li></ul>",
       "quick_prompt": "¿Cuál es el proceso y escala de cofinanciamiento del PNT — Adopción de Tecnología (RDE N° 260-2023)?",
       "skill_id": "skill_08_instructivos_agroideas",
       "skill_title": "8. Instructivos Operativos"
@@ -1295,7 +1413,7 @@
       "category": "inteligencia_artificial",
       "tier": "curated",
       "page": 10,
-      "title": "Guía Operativa 5W+2H: Implementación, Gobernanza y Cronograma Obligatorio de IA en Entidades Públicas (DS N° 115-2025-PCM)",
+      "title": "Implementación, Gobernanza y Cronograma Obligatorio de IA en Entidades Públicas (DS N° 115-2025-PCM)",
       "source": "DS N° 115-2025-PCM (Arts. 9, 17, 22–24, 26.2, 31 y Primera DCF, Págs. 6–10) y ENIA / ISO 42001",
       "pdf_path": "MARCO NORMATIVO SAMGP 2026/9. Ingeligencia Artificial/DS-N-115-2025-pcm.pdf",
       "keywords": [
@@ -1308,14 +1426,25 @@
         "implementar gobernanza ia",
         "ley 29733 ia",
         "sancion datos personales ia",
-        "5w2h ia",
-        "pasos implementar ia sector publico"
+        "pasos implementar ia sector publico",
+        "requerimientos uso ia",
+        "usar herramienta de ia",
+        "como debo usar la ia",
+        "requisitos uso ia gestion publica",
+        "requisitos legales ia",
+        "plazos implementacion ia",
+        "cronograma ia"
       ],
       "question_patterns": [
         "¿Cuál es el cronograma obligatorio y pasos para implementar la IA en entidades públicas (DS N° 115-2025-PCM)?",
-        "¿Qué plazo tienen los ministerios, gobiernos regionales y municipalidades para implementar el Reglamento de IA?"
+        "¿Qué plazo tienen los ministerios, gobiernos regionales y municipalidades para implementar el Reglamento de IA?",
+        "¿Qué requerimientos legales y plazos debo considerar al usar IA en una entidad pública?",
+        "¿Cuándo vencen los plazos de implementación del Reglamento de IA DS N° 115-2025-PCM?",
+        "¿Quién supervisa y sanciona el incumplimiento de protección de datos en sistemas de IA?",
+        "¿Dónde se validan los sistemas de IA de riesgo alto antes de desplegarlos?",
+        "¿Cuánto tiempo tienen los ministerios, GORE y municipalidades para implementar el DS N° 115-2025-PCM?"
       ],
-      "answer": "<p>Síntesis operativa <strong>5W+2H</strong> para implementar la <strong>Ley N° 31814</strong> y el <strong>DS N° 115-2025-PCM</strong> (publicado el 09/09/2025):</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Qué:</strong> Gobernar proyectos de IA bajo enfoque basado en riesgos (<em>Uso indebido prohibido</em>, <em>Riesgo alto condicionado</em>, <em>Riesgo aceptable</em>), transparencia, supervisión humana y alineamiento a la <strong>ENIA 2026-2030</strong> e <strong>ISO/IEC 42001</strong>.</li><li><strong>Por qué:</strong> Garantizar respeto a derechos fundamentales, privacidad de datos personales (<em>Ley N° 29733</em>), mitigación de sesgos algorítmicos y creación de valor público seguro.</li><li><strong>Quién:</strong> <em>Rector nacional:</em> <strong>SGTD-PCM</strong> (y CNIDIA). <em>En cada entidad (Art. 9):</em> <strong>CGTD</strong>, Oficial de Seguridad y Confianza Digital, Oficial de Gobierno de Datos y Oficial de Datos Personales. <em>Supervisión/sanción datos:</em> ANPDP/INDECOPI según competencias (Art. 26.2).</li><li><strong>Dónde:</strong> Entidades de la Administración Pública, empresas públicas y entorno controlado de validación (<strong>Sandbox de IA</strong>, Art. 17) antes del despliegue masivo.</li><li><strong>Cuándo — Cronograma oficial (Primera DCF, pág. 10, desde 10/09/2025):</strong> <strong>≤1 año:</strong> Poder Ejecutivo, Legislativo, Judicial y OCA · <strong>≤2 años:</strong> EsSalud, Gobiernos Regionales, Universidades Públicas, empresas FONAFE/GORE/GOLO y demás entidades Ley 27444 · <strong>≤3 años:</strong> Gobiernos Locales Tipo A, B y C · <strong>Facultativo:</strong> Gobiernos Locales Tipo D–G.</li><li><strong>Cómo:</strong> (1) Designar y activar los 4 roles internos; (2) Clasificar riesgo de cada sistema (Arts. 22–24); (3) Para riesgo alto, mantener registro actualizado, controles, trazabilidad y supervisión humana (Art. 31); (4) Validar en Sandbox / metodología <strong>SIPA</strong> antes de producción; (5) Auditar mejora continua (SGIA ISO/IEC 42001).</li></ul>",
+      "answer": "<p>Para usar e implementar herramientas de Inteligencia Artificial en el sector público conforme a la <strong>Ley N° 31814</strong> y el <strong>DS N° 115-2025-PCM</strong> (publicado el 09/09/2025), las entidades deben aplicar un enfoque basado en riesgos, transparencia, protección de datos personales (<em>Ley N° 29733</em>), mitigación de sesgos y alineamiento con la <strong>ENIA 2026-2030</strong> e <strong>ISO/IEC 42001</strong>:</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Gobernanza y supervisión:</strong> la <strong>SGTD-PCM</strong> es la autoridad nacional (y conduce el CNIDIA). Dentro de cada entidad (Art. 9) deben activarse el <strong>CGTD</strong>, Oficial de Seguridad y Confianza Digital, Oficial de Gobierno de Datos y Oficial de Datos Personales. En materia de datos personales fiscalizan/sancionan la ANPDP e INDECOPI (Art. 26.2).</li><li><strong>Requisitos de implementación:</strong> (1) activar los 4 roles internos; (2) clasificar cada sistema por riesgo (<em>Uso indebido prohibido</em>, <em>Riesgo alto condicionado</em> o <em>Riesgo aceptable</em>, Arts. 22–24); (3) en riesgo alto, mantener registro actualizado, controles, trazabilidad y supervisión humana (Art. 31); (4) validar en entorno controlado (<strong>Sandbox de IA</strong>, Art. 17) o metodología <strong>SIPA</strong> antes del despliegue; y (5) auditar mejora continua (SGIA ISO/IEC 42001).</li><li><strong>Cronograma obligatorio (Primera DCF, pág. 10, contado desde el 10/09/2025):</strong> <strong>≤1 año:</strong> Poder Ejecutivo, Legislativo, Judicial y OCA · <strong>≤2 años:</strong> EsSalud, Gobiernos Regionales, Universidades Públicas, empresas FONAFE/GORE/GOLO y demás entidades Ley 27444 · <strong>≤3 años:</strong> Gobiernos Locales Tipo A, B y C · <strong>Facultativo:</strong> Gobiernos Locales Tipo D–G.</li></ul>",
       "quick_prompt": "¿Cuál es el cronograma obligatorio y pasos para implementar la IA en entidades públicas (DS N° 115-2025-PCM)?",
       "skill_id": "skill_09_inteligencia_artificial",
       "skill_title": "9. Inteligencia Artificial"
@@ -1336,14 +1465,23 @@
         "autoridad nacional ia",
         "sgtd",
         "tecnologias emergentes",
-        "transformacion digital"
+        "transformacion digital",
+        "marco normativo ia",
+        "que es la ia",
+        "normas que rigen ia",
+        "leyes inteligencia artificial"
       ],
       "question_patterns": [
         "¿Qué establece la Ley N° 31814 sobre la inteligencia artificial?",
         "¿Cuáles son los principios de la Ley N° 31814?",
-        "¿Quién es la Autoridad Nacional de IA en el Perú?"
+        "¿Quién es la Autoridad Nacional de IA en el Perú?",
+        "Que es la IA, y cual es el marco normativo que lo rige",
+        "¿Qué es la inteligencia artificial y cuál es el marco normativo que la rige en el Perú?",
+        "¿Qué normas regulan la IA en el Perú?",
+        "¿Para qué promueve el Estado la inteligencia artificial?",
+        "¿Quién es el ente rector de la inteligencia artificial en el Perú?"
       ],
-      "answer": "<p>La <strong>Ley N° 31814</strong> promueve el uso de la inteligencia artificial (IA) en el marco de la transformación digital del país, privilegiando a la persona y el respeto de los derechos humanos para impulsar el desarrollo económico y social en un entorno seguro, ético, sostenible, transparente, replicable y responsable.</p><p class='mt-2'><strong>6 Principios del Título Preliminar:</strong></p><ul class='list-disc pl-5 mt-1.5 space-y-1'><li><strong>Estándares de seguridad basados en riesgos.</strong></li><li><strong>Enfoque de pluralidad de participantes.</strong></li><li><strong>Gobernanza de internet.</strong></li><li><strong>Sociedad digital.</strong></li><li><strong>Desarrollo ético para una IA responsable.</strong></li><li><strong>Privacidad de la inteligencia artificial.</strong></li></ul><p class='mt-2'><strong>Autoridad Nacional (Art. 4):</strong> La <strong>PCM</strong>, a través de la <strong>Secretaría de Gobierno y Transformación Digital (SGTD)</strong>, dirige, evalúa y supervisa el uso y promoción de la IA, y remite un informe anual al Congreso (Art. 5).</p>",
+      "answer": "<p>La <strong>Ley N° 31814</strong> promueve el uso de la inteligencia artificial (IA) en el marco de la transformación digital del país, privilegiando a la persona y el respeto de los derechos humanos para impulsar el desarrollo económico y social en un entorno seguro, ético, sostenible, transparente, replicable y responsable.</p><p class='mt-2'><strong>6 Principios del Título Preliminar:</strong></p><ul class='list-disc pl-5 mt-1.5 space-y-1'><li><strong>Estándares de seguridad basados en riesgos.</strong></li><li><strong>Enfoque de pluralidad de participantes.</strong></li><li><strong>Gobernanza de internet.</strong></li><li><strong>Sociedad digital.</strong></li><li><strong>Desarrollo ético para una IA responsable.</strong></li><li><strong>Privacidad de la inteligencia artificial.</strong></li></ul><p class='mt-2'><strong>Autoridad Nacional (Art. 4):</strong> La <strong>PCM</strong>, a través de la <strong>Secretaría de Gobierno y Transformación Digital (SGTD)</strong>, dirige, evalúa y supervisa el uso y promoción de la IA, y remite un informe anual al Congreso (Art. 5).</p><p class='mt-2'><strong>Marco normativo completo en el Perú:</strong> <em>Ley N° 31814</em> (ley marco), su Reglamento <em>DS N° 115-2025-PCM</em>, la <em>ENIA 2026-2030 (RM N° 152-2026-PCM)</em> y el estándar técnico <em>ISO/IEC 42001</em> (Sistemas de Gestión de IA).</p>",
       "quick_prompt": "¿Qué establece la Ley N° 31814 sobre la inteligencia artificial?",
       "skill_id": "skill_09_inteligencia_artificial",
       "skill_title": "9. Inteligencia Artificial"
@@ -1367,12 +1505,23 @@
         "oficial de seguridad digital",
         "cnidia",
         "sandbox",
-        "supervision humana"
+        "supervision humana",
+        "como debo usar la ia",
+        "usar herramienta de ia",
+        "requerimientos uso ia",
+        "requisitos uso ia gestion publica",
+        "obligaciones uso ia",
+        "uso responsable ia"
       ],
       "question_patterns": [
         "¿Qué establece el Reglamento de la Ley N° 31814 (DS N° 115-2025-PCM)?",
         "¿Qué roles deben asumir las entidades públicas para gobernar la IA?",
-        "¿Qué es el entorno de experimentación o sandbox de IA?"
+        "¿Qué es el entorno de experimentación o sandbox de IA?",
+        "¿Cómo debo de usar la IA en la gestión pública?",
+        "¿Qué requerimientos debo de tener en consideración cuando uso una herramienta de IA en la Gestión Pública?",
+        "¿Qué requisitos legales y éticos debo cumplir al usar IA en el sector público?",
+        "¿Quiénes gobiernan la IA dentro de una entidad pública?",
+        "¿Dónde se prueban de forma controlada los sistemas de IA?"
       ],
       "answer": "<p>El <strong>Decreto Supremo N° 115-2025-PCM</strong> aprueba el Reglamento de la Ley N° 31814 (6 títulos, 36 artículos y 6 disposiciones complementarias finales), aplicable a las entidades de la Administración Pública, empresas públicas y actores del Sistema Nacional de Transformación Digital.</p><p class='mt-2'><strong>Principios rectores complementarios (Art. 7):</strong> No discriminación, privacidad de datos personales, protección de derechos fundamentales, respeto del derecho de autor, seguridad/proporcionalidad/fiabilidad, sensibilización y educación en IA, sostenibilidad, <strong>supervisión humana</strong>, transparencia y rendición de cuentas.</p><p class='mt-2'><strong>Actores de gobernanza institucional (Art. 9):</strong></p><ul class='list-disc pl-5 mt-1.5 space-y-1'><li><strong>Comité de Gobierno y Transformación Digital (CGTD):</strong> lidera y supervisa proyectos estratégicos de IA.</li><li><strong>Oficial de Seguridad y Confianza Digital:</strong> soporte en gestión de riesgos.</li><li><strong>Oficial de Gobierno de Datos:</strong> calidad y representatividad de datos para evitar sesgos.</li><li><strong>Oficial de Datos Personales:</strong> tratamiento adecuado de datos personales.</li></ul><p class='mt-2'>Además regula el <strong>CNIDIA</strong> (Art. 11) y el entorno de prueba controlada o <strong>Sandbox de IA</strong> (Art. 17) para validar sistemas antes de su despliegue masivo.</p>",
       "quick_prompt": "¿Qué roles institucionales establece el DS N° 115-2025-PCM para la IA?",
@@ -1403,7 +1552,10 @@
       "question_patterns": [
         "¿Cómo clasifica los riesgos de IA el Reglamento de la Ley N° 31814 (DS N° 115-2025-PCM)?",
         "¿Cuáles son los niveles de riesgo de inteligencia artificial en el Perú?",
-        "¿Qué usos de IA están prohibidos o considerados de uso indebido?"
+        "¿Qué usos de IA están prohibidos o considerados de uso indebido?",
+        "¿Qué sistemas de IA están prohibidos en el Perú?",
+        "¿Cuántos niveles de riesgo define el DS N° 115-2025-PCM?",
+        "¿Cuándo un sistema de IA se considera de riesgo alto?"
       ],
       "answer": "<p>El <strong>Artículo 22 del DS N° 115-2025-PCM</strong> clasifica los sistemas basados en Inteligencia Artificial en <strong>3 categorías de riesgo</strong>:</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>1. Uso Indebido (Prohibido — Art. 23):</strong> Sistemas que impactan de manera irreversible, significativa y negativa en derechos fundamentales o bienestar humano (por ejemplo, manipulación engañosa o subliminal y aprovechamiento de vulnerabilidades cognitivas, emocionales o socioeconómicas).</li><li><strong>2. Uso de Riesgo Alto (Condicionado — Art. 24):</strong> Sistemas que implican riesgo para la vida humana, dignidad, libertad, seguridad física o derechos fundamentales; solo pueden usarse cumpliendo controles estrictos, salvaguardias proporcionales y supervisión humana.</li><li><strong>3. Riesgo Aceptable:</strong> Todos los sistemas no comprendidos en los artículos 23 y 24, los cuales deben cumplir igualmente los principios de la Ley N° 31814 y su Reglamento.</li></ul>",
       "quick_prompt": "¿Cómo clasifica los riesgos de IA el DS 115-2025-PCM?",
@@ -1432,7 +1584,10 @@
       "question_patterns": [
         "¿Cuáles son los 4 ejes estratégicos de la ENIA 2026-2030?",
         "¿Qué aprueba la RM N° 152-2026-PCM?",
-        "¿Cuál es la estructura de la Estrategia Nacional de Inteligencia Artificial 2026-2030?"
+        "¿Cuál es la estructura de la Estrategia Nacional de Inteligencia Artificial 2026-2030?",
+        "¿Qué aprueba la ENIA 2026-2030?",
+        "¿Cuándo rige la Estrategia Nacional de Inteligencia Artificial?",
+        "¿Cuántos ejes estratégicos tiene la ENIA?"
       ],
       "answer": "<p>La <strong>Estrategia Nacional de Inteligencia Artificial (ENIA) 2026-2030</strong>, aprobada mediante la <strong>RM N° 152-2026-PCM</strong>, establece la visión, misión, niveles de gobernanza y hoja de ruta nacional de IA en torno a <strong>4 Ejes Estratégicos</strong>:</p><ol class='list-decimal pl-5 mt-2 space-y-1.5'><li><strong>Eje Estratégico 1 — Desarrollo de talento y capacidades en IA:</strong> Formación técnica, alfabetización y fortalecimiento de competencias digitales.</li><li><strong>Eje Estratégico 2 — Innovación y emprendimiento basado en IA:</strong> Impulso a proyectos, adopción tecnológica y soluciones de alto impacto.</li><li><strong>Eje Estratégico 3 — Marco ético y regulatorio de la IA:</strong> Instrumentos normativos, estándares técnicos y salvaguardas éticas.</li><li><strong>Eje Estratégico 4 — Participación ciudadana y colaboración en IA:</strong> Gobernanza multiactor, transparencia y cooperación nacional e internacional.</li></ol>",
       "quick_prompt": "¿Cuáles son los 4 ejes estratégicos de la ENIA 2026-2030?",
@@ -1460,7 +1615,10 @@
       "question_patterns": [
         "¿Qué es la norma ISO 42001?",
         "¿Para qué sirve la norma ISO/IEC 42001 en una organización?",
-        "¿A quién aplica la ISO 42001?"
+        "¿A quién aplica la ISO 42001?",
+        "¿Qué es un SGIA según ISO/IEC 42001?",
+        "¿Por qué adoptar ISO 42001 en el sector público?",
+        "¿Quiénes pueden implementar la norma ISO/IEC 42001?"
       ],
       "answer": "<p>La norma internacional <strong>ISO/IEC 42001</strong> establece los requisitos para <strong>establecer, implementar, mantener y mejorar continuamente un Sistema de Gestión de Inteligencia Artificial (SGIA)</strong>, aplicable a cualquier organización que desarrolle, implemente o utilice sistemas de IA, sin importar su tamaño o sector.</p><ul class='list-disc pl-5 mt-2 space-y-1'><li><strong>Gestión de riesgos y oportunidades:</strong> Controla los impactos éticos, legales y operativos en todo el ciclo de vida de la IA.</li><li><strong>Interoperabilidad y confianza:</strong> Fomenta estándares comunes, transparencia, privacidad y derechos humanos.</li><li><strong>Certificación y auditoría continua:</strong> Permite demostrar gobernanza responsable y mejora continua ante partes interesadas.</li></ul>",
       "quick_prompt": "¿Qué es la norma ISO/IEC 42001?",
@@ -1492,7 +1650,9 @@
       "question_patterns": [
         "¿Qué contiene la Guía Metodológica para desarrollar documentos de gestión con IA?",
         "¿Qué técnicas de ingeniería de prompts recomienda AGROIDEAS?",
-        "¿Cuáles son los 3 pasos para crear contenido o informes con IA?"
+        "¿Cuáles son los 3 pasos para crear contenido o informes con IA?",
+        "¿Cómo redactar buenos prompts para documentos de gestión con IA?",
+        "¿Qué pasos recomienda AGROIDEAS para crear documentos con IA?"
       ],
       "answer": "<p>La <strong>Guía Metodológica para el Desarrollo de Documentos de Gestión con Asistencia de IA (UPP, 2026)</strong> estandariza el uso seguro y productivo de herramientas de IA en la elaboración de documentos técnicos e institucionales.</p><p class='mt-2'><strong>Proceso en 3 pasos:</strong> (1) Cargar y contextualizar datos reales; (2) Preguntar en lenguaje natural mediante un prompt estructurado; y (3) Analizar, iterar y refinar los resultados.</p><p class='mt-2'><strong>Estrategias avanzadas de prompting incluidas:</strong></p><ul class='list-disc pl-5 mt-1.5 space-y-1'><li><strong>Chain-of-Thought (CoT):</strong> razonamiento paso a paso.</li><li><strong>Zero-Shot y Few-Shot Prompting:</strong> instrucción directa o con ejemplos guía.</li><li><strong>Prompting Negativo y Delimitación:</strong> indicar qué evitar y acotar estrictamente las fuentes.</li></ul>",
       "quick_prompt": "¿Qué técnicas de prompting recomienda la guía de documentos con IA?",
@@ -1521,7 +1681,9 @@
       "question_patterns": [
         "¿Cuáles son las fases del SIPA para prototipos web con IA?",
         "¿Qué establece la Guía Metodológica de desarrollo de prototipos web con IA?",
-        "¿Cómo se aplica el ciclo de vida de 6 fases en AGROIDEAS?"
+        "¿Cómo se aplica el ciclo de vida de 6 fases en AGROIDEAS?",
+        "¿Cómo desarrollar prototipos de aplicaciones web con IA en AGROIDEAS?",
+        "¿Cuántas fases tienen el SIPA y el ciclo de vida web con IA?"
       ],
       "answer": "<p>La <strong>Guía Metodológica de Desarrollo de Prototipos de Aplicaciones Web con IA (UPP, 2026)</strong> define el marco operativo institucional para construir portales y herramientas digitales apoyadas en IA:</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>4 Fases Medulares del SIPA:</strong> Preparación y destilación documental de bases normativas y funcionales antes del diseño.</li><li><strong>Ciclo de Vida Web con IA (Framework de 6 Fases):</strong> Desde la definición del alcance y arquitectura hasta la construcción multi-agente, pruebas, aseguramiento de calidad y despliegue.</li><li><strong>Gobernanza y Auditoría:</strong> Roles claros, revisión humana obligatoria, mejora continua y caso práctico aplicado al Portal y Repositorio Web de Gestión del Conocimiento de AGROIDEAS.</li></ul>",
       "quick_prompt": "¿Cuáles son las fases del SIPA para prototipos web con IA?",
@@ -1551,7 +1713,9 @@
       "question_patterns": [
         "¿Cuál es el flujo de trabajo recomendado con Gemini, NotebookLM y Antigravity?",
         "¿Qué guías técnicas de herramientas IA tiene AGROIDEAS?",
-        "¿Para qué se usa NotebookLM y el Kit Antigravity en el desarrollo web?"
+        "¿Para qué se usa NotebookLM y el Kit Antigravity en el desarrollo web?",
+        "¿Cuándo usar NotebookLM, Gemini o Antigravity en proyectos de AGROIDEAS?",
+        "¿Cómo se complementan NotebookLM, Gemini y Antigravity?"
       ],
       "answer": "<p>El corpus técnico de AGROIDEAS integra <strong>4 guías especializadas</strong> para el desarrollo web asistido por IA:</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>NotebookLM (Destilación Documental):</strong> Consolidar y contrastar fuentes normativas evitando alucinaciones.</li><li><strong>Google Gemini (Síntesis y Generación):</strong> Redacción estructurada, diseño de especificaciones y apoyo a código/datos.</li><li><strong>Google Antigravity &amp; Kit Antigravity (Orquestación Multi-Agente):</strong> Flujo estructurado de planificación, arquitectura, implementación modular, verificación y control de calidad.</li></ul>",
       "quick_prompt": "¿Cómo se integran Gemini, NotebookLM y Antigravity en el flujo técnico?",
@@ -1585,7 +1749,10 @@
       "question_patterns": [
         "¿Qué es AGROIDEAS y cuál es su finalidad y norma de creación?",
         "¿Qué establece el Decreto Legislativo N° 1077 sobre AGROIDEAS?",
-        "¿Cuál es la naturaleza jurídica y vigencia de AGROIDEAS?"
+        "¿Cuál es la naturaleza jurídica y vigencia de AGROIDEAS?",
+        "¿Qué es AGROIDEAS y qué ley le dio vigencia permanente?",
+        "¿Por qué se cambió el término pagos por incentivos?",
+        "¿Dónde se ubica AGROIDEAS dentro del MIDAGRI y del Pliego 013?"
       ],
       "answer": "<p>El <strong>Programa de Compensaciones para la Competitividad (AGROIDEAS)</strong> fue creado mediante el <strong>Decreto Legislativo N° 1077</strong> con la finalidad de elevar la competitividad de la producción agraria de los pequeños y medianos productores y formas asociativas, mediante el fomento de la asociatividad y la adopción de prácticas y tecnologías agropecuarias ambientalmente adecuadas (competencia nacional).</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Vigencia permanente:</strong> Otorgada por la Tercera Disposición Complementaria Final de la <strong>Ley N° 31071</strong> (21/11/2020).</li><li><strong>Terminología de incentivos:</strong> Por la Segunda DCF de la <strong>Ley N° 31922</strong> (08/11/2023), toda referencia a <em>\"pagos\"</em> en el DL N° 1077 se entiende como <strong>\"incentivos\"</strong>.</li><li><strong>Naturaleza jurídica (DS N° 098-2021-PCM):</strong> Calificado organizacionalmente como <strong>Programa</strong> dependiente del <strong>MIDAGRI</strong>, supervisado por el <strong>DVDAFIR</strong> y constituido como <strong>Unidad Ejecutora del Pliego 013</strong>.</li><li><strong>Funciones generales (MOP, Art. 4):</strong> Otorgar incentivos, fomentar asociatividad y tecnologías sostenibles, cofinanciar y ejecutar reconversión productiva (Ley N° 29736), impulsar gestión empresarial y posicionamiento en el mercado, monitorear/evaluar y articular con actores públicos y privados.</li></ul>",
       "quick_prompt": "¿Qué es AGROIDEAS y cuál es su base legal y vigencia?",
@@ -1613,7 +1780,10 @@
       ],
       "question_patterns": [
         "¿Qué resolución aprueba el Manual de Operaciones (MOP) vigente de AGROIDEAS?",
-        "¿Qué normas derogó la RM N° 0188-2025-MIDAGRI?"
+        "¿Qué normas derogó la RM N° 0188-2025-MIDAGRI?",
+        "¿Cuándo se aprobó el MOP vigente de AGROIDEAS?",
+        "¿Cuántos títulos, artículos y anexos tiene el MOP aprobado por RM N° 0188-2025-MIDAGRI?",
+        "¿Qué plazo hubo para remitir el MOP a la SGP-PCM?"
       ],
       "answer": "<p>Mediante la <strong>Resolución Ministerial N° 0188-2025-MIDAGRI</strong> (Lima, <strong>23 de mayo de 2025</strong>) se aprueba el <strong>Manual de Operaciones (MOP) vigente de AGROIDEAS</strong>, en el marco del DS N° 054-2018-PCM (Lineamientos de Organización del Estado) y la Primera DCF del DS N° 011-2024-MIDAGRI.</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Estructura del MOP aprobado (Art. 1):</strong> Consta de <strong>tres (3) títulos, treinta y dos (32) artículos y tres (3) anexos</strong> (Mapa de Procesos, Organigrama y 25 Unidades Regionales).</li><li><strong>Derogación expresa (Art. 2):</strong> Deroga la <strong>RM N° 0128-2020-MINAGRI</strong> (MOP anterior) y su modificatoria, la <strong>RM N° 0191-2020-MINAGRI</strong>.</li><li><strong>Remisión a la SGP-PCM (Art. 4):</strong> Dispone remitir copia de la RM, el MOP y sus Anexos a la Secretaría de Gestión Pública de la PCM en un plazo máximo de <strong>15 días hábiles</strong>.</li></ul>",
       "quick_prompt": "¿Qué aprueba y qué deroga la RM N° 0188-2025-MIDAGRI?",
@@ -1645,7 +1815,10 @@
       "question_patterns": [
         "¿Cuál es la estructura funcional y unidades de AGROIDEAS según el MOP (RM N° 0188-2025-MIDAGRI)?",
         "¿Cómo está organizado el organigrama de AGROIDEAS?",
-        "¿Cuáles son las unidades funcionales de dirección, asesoramiento, apoyo y línea en AGROIDEAS?"
+        "¿Cuáles son las unidades funcionales de dirección, asesoramiento, apoyo y línea en AGROIDEAS?",
+        "¿Cuántos bloques y unidades funcionales tiene AGROIDEAS?",
+        "¿Cómo se organiza el organigrama de AGROIDEAS en el Anexo N° 02?",
+        "¿Dónde se ubican las 25 Unidades Regionales en la estructura de AGROIDEAS?"
       ],
       "answer": "<p>Conforme al <strong>Artículo 6 y Anexo N° 02 (Organigrama)</strong> del <strong>Manual de Operaciones vigente (RM N° 0188-2025-MIDAGRI)</strong>, la estructura funcional de AGROIDEAS se organiza en <strong>5 bloques y 10 tipos de unidades</strong>:</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>0.1 Unidades Funcionales de Dirección:</strong> (0.1.1) <em>Consejo Directivo</em> (8 miembros) y (0.1.2) <em>Dirección Ejecutiva</em>.</li><li><strong>0.2 Unidades Funcionales de Asesoramiento:</strong> (0.2.1) <em>Unidad de Asesoría Jurídica (UAJ)</em>, (0.2.2) <em>Unidad de Planeamiento y Presupuesto (UPP)</em> y (0.2.3) <em>Unidad de Seguimiento y Evaluación (USE)</em>.</li><li><strong>0.3 Unidad Funcional de Apoyo:</strong> (0.3.1) <em>Unidad de Administración (UA)</em>.</li><li><strong>0.4 Unidades Funcionales de Línea:</strong> (0.4.1) <em>Unidad de Promoción y Desarrollo de Capacidades (UPDC)</em>, (0.4.2) <em>Unidad de Negocios (UN)</em> y (0.4.3) <em>Unidad de Reconversión e Intervenciones Especiales (URIE)</em>.</li><li><strong>0.5 Unidades Desconcentradas:</strong> (0.5.1) <em>Unidades Regionales</em> (<strong>25 sedes</strong>: 24 departamentos más VRAEM, Anexo N° 03).</li></ul>",
       "quick_prompt": "¿Cuál es la estructura funcional y unidades de AGROIDEAS según el MOP (RM N° 0188-2025-MIDAGRI)?",
@@ -1677,7 +1850,10 @@
       "question_patterns": [
         "¿Qué funciones tiene la Unidad de Planeamiento y Presupuesto (UPP) en AGROIDEAS?",
         "¿Qué funciones cumplen el Consejo Directivo, Dirección Ejecutiva, UAJ, USE y Administración?",
-        "¿De qué unidad depende TIC y Transformación Digital en AGROIDEAS?"
+        "¿De qué unidad depende TIC y Transformación Digital en AGROIDEAS?",
+        "¿Quién conduce la modernización, planeamiento y presupuesto en AGROIDEAS?",
+        "¿Quién gestiona la evaluación ex post y las TIC en AGROIDEAS?",
+        "¿Qué unidad visa contratos, convenios y directivas en AGROIDEAS?"
       ],
       "answer": "<p>El <strong>MOP vigente (RM N° 0188-2025-MIDAGRI, Arts. 7–21)</strong> asigna las siguientes funciones a Dirección, Asesoramiento y Apoyo:</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Consejo Directivo (Arts. 8–9):</strong> Máxima unidad de dirección (<strong>8 miembros</strong>). Aprueba memoria anual y estados financieros, evalúa al Director Ejecutivo, propone el MOP al MIDAGRI, <em>crea/modifica/aprueba incentivos</em> y <strong>aprueba los planes de negocio</strong> y desembolsos.</li><li><strong>Dirección Ejecutiva (Arts. 10–11):</strong> Máxima autoridad ejecutiva y administrativa (designada por RM del MIDAGRI). Ejerce representación legal, aprueba directivas/PAC, suscribe convenios, expide <strong>Resoluciones Directorales Ejecutivas</strong> y conduce comunicación, imagen, atención ciudadana y TIC.</li><li><strong>Unidad de Asesoría Jurídica — UAJ (Arts. 13–14):</strong> Asesora en normativa legal, visa contratos/convenios/adendas/directivas, proyecta convenios de recursos no reembolsables, resuelve impugnaciones y mantiene el archivo digital de normas legales.</li><li><strong>Unidad de Planeamiento y Presupuesto — UPP (Arts. 15–16):</strong> Conduce los Sistemas Administrativos de <em>Planeamiento Estratégico, Presupuesto Público, PMI y Modernización de la Gestión Pública</em> (incluyendo <strong>gestión por procesos y simplificación administrativa</strong>), formula el POI, Memoria Anual y MOP, y gestiona la cooperación técnica.</li><li><strong>Unidad de Seguimiento y Evaluación — USE (Arts. 17–18):</strong> Elabora líneas de base, conduce el sistema de seguimiento y evaluación, diseña indicadores de desempeño y realiza <strong>evaluaciones ex post</strong> y gestión de evidencia.</li><li><strong>Unidad de Administración — UA (Arts. 20–21):</strong> Gestiona <em>Abastecimiento, Contabilidad, Tesorería, Endeudamiento y RR.HH.</em> (PDP), así como gestión documental, archivo, <strong>transformación digital/TIC</strong>, atención al ciudadano, integridad, lucha contra la corrupción y sistema de control interno.</li></ul>",
       "quick_prompt": "¿Qué funciones tiene la Unidad de Planeamiento y Presupuesto (UPP) en AGROIDEAS?",
@@ -1709,7 +1885,10 @@
       ],
       "question_patterns": [
         "¿Qué funciones tienen la Unidad de Negocios, UPDC y URIE en AGROIDEAS?",
-        "¿Cuántas Unidades Regionales tiene AGROIDEAS y qué funciones cumplen?"
+        "¿Cuántas Unidades Regionales tiene AGROIDEAS y qué funciones cumplen?",
+        "¿Quién evalúa la elegibilidad en campo de las organizaciones agrarias?",
+        "¿Dónde operan las 25 Unidades Regionales de AGROIDEAS?",
+        "¿Qué diferencia funcional hay entre UPDC, UN y URIE?"
       ],
       "answer": "<p>Las <strong>Unidades de Línea y Desconcentradas (Arts. 22–31 y Anexo N° 03)</strong> ejecutan directamente los servicios misionales de AGROIDEAS:</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Unidad de Promoción y Desarrollo de Capacidades — UPDC (Arts. 23–24):</strong> Propone el diseño de incentivos e instructivos, promueve alianzas y convenios de colaboración, ejecuta acciones de capacitación empresarial/asociativa y difunde los servicios institucionales.</li><li><strong>Unidad de Negocios — UN (Arts. 25–26):</strong> Evalúa solicitudes de incentivos y emite informes técnicos, monitorea su ejecución, formula los POA con las OA, gestiona la <strong>programación de desembolsos no reembolsables</strong> y brinda orientación para planes de negocio.</li><li><strong>Unidad de Reconversión e Intervenciones Especiales — URIE (Arts. 27–28):</strong> Evalúa pedidos, formula, monitorea, supervisa y cierra programas/proyectos de <strong>reconversión productiva agropecuaria</strong> e intervenciones especiales encargadas, evaluando y gestionando sus desembolsos.</li><li><strong>25 Unidades Regionales (Arts. 30–31 y Anexo N° 03):</strong> Representan a AGROIDEAS en su territorio, brindan asistencia técnica para presentar expedientes, <strong>evalúan y aprueban la elegibilidad de las organizaciones agrarias</strong> y apoyan la ejecución en campo. Ámbitos (25): Amazonas, Áncash, Apurímac, Arequipa, Ayacucho, Cajamarca, Cusco, Huancavelica, Huánuco, Ica, Junín, La Libertad, Lambayeque, Lima Provincias, Loreto, Madre de Dios, Moquegua, Pasco, Piura, Puno, San Martín, Tacna, Tumbes, Ucayali y <strong>VRAEM</strong>.</li></ul>",
       "quick_prompt": "¿Qué funciones cumplen las Unidades de Línea y las 25 Unidades Regionales?",
@@ -1748,7 +1927,9 @@
       ],
       "question_patterns": [
         "¿Cuáles son los procesos estratégicos, misionales y de soporte del MOP de AGROIDEAS?",
-        "¿Quién es el dueño de cada proceso en el MOP de AGROIDEAS?"
+        "¿Quién es el dueño de cada proceso en el MOP de AGROIDEAS?",
+        "¿Cuántos procesos estratégicos, misionales y de soporte tiene el MOP de AGROIDEAS?",
+        "¿Quién es dueño de cada proceso PE, PM y PS en AGROIDEAS?"
       ],
       "answer": "<p>El <strong>Artículo 32, Tabla N° 1 y Anexo N° 01 (Mapa de Procesos)</strong> del MOP vigente establecen <strong>13 procesos de Nivel 0</strong>:</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Estratégicos (3):</strong> <strong>PE01</strong> Gestión Estratégica (<em>UPP</em>) · <strong>PE02</strong> Gestión del Fortalecimiento Institucional (<em>UPP</em>) · <strong>PE03</strong> Gestión de Seguimiento y Evaluación (<em>USE</em>; en el texto de pág. 12 figura tipografiado como PM03, pero la Tabla N° 1 y el Anexo N° 01 lo clasifican correctamente como <strong>PE03</strong>).</li><li><strong>Misionales (3):</strong> <strong>PM01</strong> Promoción y Desarrollo de Capacidades (<em>UPDC y Unidades Desconcentradas</em>) · <strong>PM02</strong> Gestión de Incentivos (<em>Unidad de Negocios</em>) · <strong>PM03</strong> Gestión para la Reconversión e Intervenciones Especiales (<em>URIE</em>).</li><li><strong>Soporte (7):</strong> <strong>PS01</strong> Gestión Administrativa (<em>UA</em>) · <strong>PS02</strong> Gestión de Recursos Financieros (<em>UA</em>) · <strong>PS03</strong> Gestión de Recursos Humanos (<em>UA</em>) · <strong>PS04</strong> Gestión de las Tecnologías de Información (<em>UA</em>) · <strong>PS05</strong> Gestión Documentaria y Atención Ciudadana (<em>UA</em>) · <strong>PS06</strong> Gestión de la Imagen y Comunicación (<em>Dirección Ejecutiva</em>) · <strong>PS07</strong> Asesoramiento Jurídico (<em>UAJ</em>).</li></ul>",
       "quick_prompt": "¿Cuáles son los 13 procesos del Mapa de Procesos del MOP de AGROIDEAS?",
@@ -1784,7 +1965,10 @@
       "question_patterns": [
         "¿Cuáles son los 5 tipos de incentivos de AGROIDEAS según el DS N° 011-2024-MIDAGRI?",
         "¿Cuáles son los topes en UIT y porcentajes de cofinanciamiento del Reglamento del DL 1077?",
-        "¿Cuántas hectáreas definen una Unidad Productiva Sostenible (UPS) por región natural?"
+        "¿Cuántas hectáreas definen una Unidad Productiva Sostenible (UPS) por región natural?",
+        "¿Cuánto es el tope en UIT de cada incentivo en el DS N° 011-2024-MIDAGRI?",
+        "¿Cuántas hectáreas definen una UPS en Costa, Sierra, Selva alta y Selva baja?",
+        "¿Qué es el incentivo de Bionegocios y Econegocios?"
       ],
       "answer": "<p>El <strong>Reglamento del DL N° 1077 (DS N° 011-2024-MIDAGRI)</strong> define los criterios de beneficiarios/UPS y los <strong>5 tipos de incentivos</strong> (Art. 15, págs. 9–10):</p><ol class='list-decimal pl-5 mt-1.5 space-y-1.5'><li><strong>Asociatividad (Arts. 18–20):</strong> Reembolso por única vez de gastos de constitución formal (dentro de 6 meses previos), hasta <strong>0.5 UIT</strong>, sin contrapartida.</li><li><strong>Gestión Empresarial (Arts. 21–23, Cuadro N° 01):</strong> Cofinanciamiento de Gerente/a por hasta <strong>3 años</strong> y hasta <strong>12 UIT/año</strong> (Año 1: <strong>80%/20%</strong>; Año 2: <strong>65%/35%</strong>; Año 3: <strong>50%/50%</strong>).</li><li><strong>Adopción de Tecnología Agraria (Arts. 24–26):</strong> Hasta <strong>3 años</strong>; aporte máximo de <strong>4 UIT por productor</strong> y hasta <strong>300 UIT por OA</strong>.</li><li><strong>Fortalecimiento a las Formas Asociativas (Arts. 28–30, Cuadro N° 03):</strong> Inversión total de <strong>30 UIT por 1 año</strong> (<strong>24 UIT / 80%</strong> AGROIDEAS y <strong>6 UIT / 20%</strong> Forma Asociativa; antigüedad mayor a 5 años).</li><li><strong>Bionegocios y Econegocios (Arts. 31–33):</strong> Aprovechamiento sostenible de recursos naturales, valorización de residuos y servicios ecosistémicos. <em>(Además, literal f: otros que apruebe el Consejo Directivo).</em></li></ol><p class='mt-2'><strong>Criterio de superficie por región natural — UPS (Art. 13.2, pág. 9):</strong> Costa hasta <strong>20 ha</strong> bajo riego · Sierra hasta <strong>65 ha</strong> en secano o <strong>20 ha</strong> bajo riego (excepto camélidos sudamericanos) · Selva alta hasta <strong>50 ha</strong> · Selva baja hasta <strong>115 ha</strong>.</p>",
       "quick_prompt": "¿Cuáles son los 5 tipos de incentivos de AGROIDEAS según el DS N° 011-2024-MIDAGRI?",

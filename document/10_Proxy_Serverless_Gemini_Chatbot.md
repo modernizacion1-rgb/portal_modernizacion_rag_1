@@ -26,8 +26,8 @@ Siguiendo el mismo patrón **Backend-Less a costo S/. 0.00** ya validado en el f
 2. **Validación estricta del payload:** Tope de `1,000` caracteres en `query`, `10` turnos de historial (`<= 600` chars c/u), `4` nodos (`<= 2,200` chars c/u), `8` reglas y `5` términos de glosario.
 3. **System Prompt fijado en servidor:** El cliente **no envía** `systemInstruction`; el servidor construye las instrucciones innegociables (citación exacta, diferenciación EEMRI 2023 vs. 2024 y salida JSON en 4 bloques).
 4. **Rate-Limiting atómico (`CacheService` + `LockService`):** Límites por minuto (`RATE_LIMIT_PER_MIN = 25`) y por día (`RATE_LIMIT_PER_DAY = 800`), ajustables desde `ScriptProperties`.
-5. **Cascada automática multi-endpoint sin fuga de errores:** `gemini-3.5-flash-lite` → `gemini-flash-latest` → `vertex:gemini-2.5-flash` (si la clave inicia con `AQ.`), reintentando ante `403`, `404`, `429` o `503`. Los errores HTTP no exponen claves ni trazas internas.
-6. **Resiliencia total en cliente:** Rescate automático con `topNodes[0].node.answer` ante candidato vacío del modelo y **fallback silencioso a las 10 Skills locales** ante cualquier fallo de red o cuota (`fallbackTriggered: true`).
+5. **Cascada automática multi-endpoint sin fuga de errores:** `gemini-3.5-flash-lite` → `gemini-flash-latest` → `gemini-2.5-flash` → `vertex:gemini-2.5-flash` (si la clave inicia con `AQ.`), reintentando ante `403`, `404`, `429` o `503`. Los errores HTTP no exponen claves ni trazas internas.
+6. **Resiliencia total en cliente:** Timeout ampliado a `45 s` (absorbe *cold starts* de Apps Script), respaldo de glosario para evitar `context.nodes: []`, rescate automático con `topNodes[0].node.answer` ante candidato vacío, **fallback silencioso a las 10 Skills locales** con `fallbackReason` legible (`AbortError`, `429`, `503`, `MISSING_API_KEY`).
 
 ---
 
@@ -60,9 +60,9 @@ sequenceDiagram
         P-->>E: { ok: true, model, text: "", emptyCandidate: true }
         E->>E: Rescata main_response desde topNodes[0].node.answer
         E-->>UI: Burbuja IA íntegra (rescuedFromLocalNode: true)
-    else Error de red / timeout 25s / RATE_LIMITED
+    else Error de red / timeout 45s / RATE_LIMITED
         P-->>E: { ok: false, code: "RATE_LIMITED" / "UPSTREAM_ERROR" }
-        E-->>UI: Fallback automático a 10 Skills locales + banner ámbar
+        E-->>UI: Fallback automático a 10 Skills locales + banner ámbar (con motivo)
     end
 ```
 
@@ -181,7 +181,7 @@ const PROXY_LIMITS = {
   ZONA_HORARIA: 'America/Lima',
 };
 
-const MODEL_CASCADE = ['gemini-3.5-flash-lite', 'gemini-flash-latest'];
+const MODEL_CASCADE = ['gemini-3.5-flash-lite', 'gemini-flash-latest', 'gemini-2.5-flash'];
 
 function doGet() {
   const apiKey = getConfiguredApiKey();
@@ -251,7 +251,7 @@ function doPost(e) {
         ok: false,
         code: 'UPSTREAM_ERROR',
         upstreamStatus: result.status || null,
-        error: 'No se pudo obtener respuesta de Gemini en vivo en este momento.',
+        error: 'No se pudo obtener respuesta de Gemini en vivo en este momento (HTTP ' + (result.status || 'unknown') + ').',
       });
     }
 
@@ -471,6 +471,10 @@ function getGeminiEndpoints(apiKey) {
     {
       model: 'gemini-flash-latest',
       url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=' + encodedKey,
+    },
+    {
+      model: 'gemini-2.5-flash',
+      url: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodedKey,
     },
   ];
   if (apiKey.indexOf('AQ.') === 0) {

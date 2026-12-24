@@ -30,7 +30,7 @@ const STOPWORDS = new Set([
 
 const MAX_HISTORY_TURNS = 10;
 const MAX_QUERY_CHARS = 1000;
-const GEMINI_TIMEOUT_MS = 25000;
+const GEMINI_TIMEOUT_MS = 45000;
 // Pega aquí la URL de implementación del Proxy Seguro en Google Apps Script (termina en /exec)
 const DEFAULT_GEMINI_PROXY_URL = 'https://script.google.com/macros/s/AKfycbyjJGIxa8ViC-ImtCojhaq3guFxuFeLufVkm4tIfLYBmaQhRxfgMLlP_18s1z3KeWJ0OA/exec';
 
@@ -278,6 +278,7 @@ class SAMGPChatbotEngine {
         canEscalate = false,
         usedLiveLLM = false,
         fallbackTriggered = false,
+        fallbackReason = null,
         continuedContextLabel = null
     }) {
         return {
@@ -290,8 +291,26 @@ class SAMGPChatbotEngine {
             originalQuery: String(originalQuery || '').trim(),
             usedLiveLLM: Boolean(usedLiveLLM),
             fallbackTriggered: Boolean(fallbackTriggered),
+            fallbackReason: fallbackReason || null,
             continuedContextLabel: continuedContextLabel || null
         };
+    }
+
+    describeLiveFallbackReason(error) {
+        const msg = String((error && error.message) || error || '');
+        if (error && error.name === 'AbortError') {
+            return 'Tiempo de espera agotado (45 s) al consultar Gemini.';
+        }
+        if (/RATE_LIMITED|\b429\b/i.test(msg)) {
+            return 'Límite temporal de consultas por minuto alcanzado en Gemini.';
+        }
+        if (/\b503\b|UNAVAILABLE/i.test(msg)) {
+            return 'Saturación temporal en los servidores de Google Gemini.';
+        }
+        if (/MISSING_API_KEY/i.test(msg)) {
+            return 'Clave API no configurada en el Proxy Institucional.';
+        }
+        return 'Error temporal de red o servicio externo.';
     }
 
     buildOutOfScopeHtml() {
@@ -312,6 +331,7 @@ class SAMGPChatbotEngine {
             hasValidNode = false,
             hasStrongGlossary = false,
             fallbackTriggered = false,
+            fallbackReason = null,
             continuedContextLabel = null
         } = options;
 
@@ -329,6 +349,7 @@ class SAMGPChatbotEngine {
                 canEscalate: false,
                 usedLiveLLM: false,
                 fallbackTriggered,
+                fallbackReason,
                 continuedContextLabel
             });
             return {
@@ -393,6 +414,7 @@ class SAMGPChatbotEngine {
             canEscalate: isPartialMatch,
             usedLiveLLM: false,
             fallbackTriggered,
+            fallbackReason,
             continuedContextLabel
         });
 
@@ -968,6 +990,7 @@ class SAMGPChatbotEngine {
 
             // Modo Gemini API en vivo (Proxy Institucional por defecto o clave personal opcional)
             let fallbackTriggered = false;
+            let fallbackReason = null;
             const hasPersonalKey = Boolean(this.settings.geminiApiKey && this.settings.geminiApiKey.trim() !== '');
             const hasProxy = Boolean(this.getActiveProxyUrl());
             if (this.settings.useLiveLLM && (hasPersonalKey || hasProxy)) {
@@ -981,7 +1004,8 @@ class SAMGPChatbotEngine {
                     this.saveHistory();
                     return { userMsg, aiMsg };
                 } catch (error) {
-                    console.warn('Fallo al consultar Gemini en vivo, aplicando Fallback local:', error);
+                    fallbackReason = this.describeLiveFallbackReason(error);
+                    console.warn(`Fallo al consultar Gemini en vivo (${fallbackReason}), aplicando Fallback local:`, error);
                     fallbackTriggered = true;
                 }
             }
@@ -992,7 +1016,7 @@ class SAMGPChatbotEngine {
                 topCandidate,
                 loadedSkills,
                 glossaryMatches,
-                { hasValidNode, hasStrongGlossary, fallbackTriggered, continuedContextLabel }
+                { hasValidNode, hasStrongGlossary, fallbackTriggered, fallbackReason, continuedContextLabel }
             );
             aiMsg.structured = localResult.structured;
             aiMsg.text = localResult.structured.main_response;
@@ -1052,7 +1076,8 @@ class SAMGPChatbotEngine {
         const encodedKey = encodeURIComponent(apiKey);
         const candidates = [
             `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodedKey}`,
-            `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${encodedKey}`
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${encodedKey}`,
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodedKey}`
         ];
         if (apiKey.startsWith('AQ.')) {
             candidates.push(
@@ -1095,6 +1120,25 @@ class SAMGPChatbotEngine {
             }))
             .filter(n => n.source && n.body);
 
+        // Respaldo de glosario: evitar enviar context.nodes vacío al Proxy
+        let resolvedFallbackMain = fallbackMainResponse;
+        if (nodes.length === 0 && Array.isArray(glossaryMatches) && glossaryMatches.length > 0) {
+            glossaryMatches.slice(0, 3).forEach(g => {
+                const body = `${g.term}: ${g.definition}`.trim().slice(0, 2200);
+                if (body) {
+                    nodes.push({
+                        source: String(g.source || 'Glosario SAMGP').trim().slice(0, 220),
+                        page: g.page || null,
+                        body
+                    });
+                }
+            });
+            if (!resolvedFallbackMain) {
+                const g0 = glossaryMatches[0];
+                resolvedFallbackMain = `<p><strong>${g0.term}</strong>: ${g0.definition}</p>`;
+            }
+        }
+
         return {
             skillName: String(primarySkill?.skill_meta?.name || '').trim(),
             decisionRules,
@@ -1102,7 +1146,7 @@ class SAMGPChatbotEngine {
             nodes,
             fallbackKeyPoint,
             fallbackTip,
-            fallbackMainResponse
+            fallbackMainResponse: resolvedFallbackMain
         };
     }
 
@@ -1176,7 +1220,9 @@ class SAMGPChatbotEngine {
 
             const data = await response.json();
             if (!data || !data.ok) {
-                throw new Error((data && data.error) || 'Respuesta inválida del Proxy Gemini');
+                const codePrefix = data && data.code ? `${data.code}: ` : '';
+                const errText = (data && data.error) || 'Respuesta inválida del Proxy Gemini';
+                throw new Error(`${codePrefix}${errText}`);
             }
 
             return typeof data.text === 'string' ? data.text : '';

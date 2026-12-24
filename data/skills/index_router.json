@@ -1,14 +1,14 @@
 {
   "metadata": {
     "title": "Enrutador Progresivo de Skills Normativas SAMGP 2026",
-    "version": "2026.9",
-    "last_updated": "2026-12-19",
-    "total_modules": 10,
-    "pdfs_on_disk": 91,
-    "unique_pdfs": 90,
+    "version": "2026.10",
+    "last_updated": "2026-12-24",
+    "total_modules": 11,
+    "pdfs_on_disk": 95,
+    "unique_pdfs": 94,
     "deduplicated_pdfs": 1,
-    "scanned_metadata_pdfs": 9,
-    "total_nodes": 2246
+    "scanned_metadata_pdfs": 11,
+    "total_nodes": 2300
   },
   "categories": [
     {
@@ -65,6 +65,11 @@
       "id": "inteligencia_artificial",
       "name": "9. Inteligencia Artificial",
       "icon": "cpu"
+    },
+    {
+      "id": "estructura_agroideas",
+      "name": "10. Estructura Funcional AGROIDEAS",
+      "icon": "landmark"
     }
   ],
   "skills_directory": [
@@ -454,6 +459,73 @@
       "decision_rules_preview": [
         "Autoridad Nacional en IA: PCM a través de la Secretaría de Gobierno y Transformación Digital (SGTD) — Ley N° 31814, Art. 4.",
         "Clasificación de riesgos (DS N° 115-2025-PCM, Arts. 22–24): Uso indebido (prohibido), Uso de riesgo alto (controles estrictos y supervisión humana) y Riesgo aceptable."
+      ]
+    },
+    {
+      "skill_id": "skill_10_estructura_agroideas",
+      "order": 10,
+      "category": "estructura_agroideas",
+      "name": "10. Estructura Funcional AGROIDEAS",
+      "short_name": "10. Estructura AGROIDEAS",
+      "icon": "landmark",
+      "file": "data/skills/skill_10_estructura_agroideas.json",
+      "summary": "Marco constitutivo y funcional de AGROIDEAS: DL N° 1077 (vigencia permanente Ley N° 31071, incentivos Ley N° 31922), Reglamento DS N° 011-2024-MIDAGRI y Manual de Operaciones vigente (RM N° 0188-2025-MIDAGRI): estructura funcional, organigrama, 13 procesos, 25 Unidades Regionales y los 5 tipos de incentivos.",
+      "norm_codes": [
+        "dl 1077",
+        "ds 011-2024-midagri",
+        "ds 098-2021-pcm",
+        "ley 31071",
+        "ley 31922",
+        "rm 0188-2025-midagri"
+      ],
+      "routing_keywords": [
+        "agroideas",
+        "dl 1077",
+        "decreto legislativo 1077",
+        "ds 011-2024-midagri",
+        "reglamento dl 1077",
+        "rm 0188-2025-midagri",
+        "rm 188-2025",
+        "rm 0128-2020",
+        "mop agroideas",
+        "manual de operaciones",
+        "estructura funcional",
+        "organigrama",
+        "consejo directivo",
+        "direccion ejecutiva",
+        "unidad de planeamiento y presupuesto",
+        "upp",
+        "unidad de negocios",
+        "unidad de promocion",
+        "updc",
+        "unidad de administracion",
+        "unidad de asesoria juridica",
+        "uaj",
+        "unidad de seguimiento y evaluacion",
+        "use",
+        "reconversion e intervenciones especiales",
+        "urie",
+        "unidades regionales",
+        "25 unidades regionales",
+        "vraem",
+        "dvdafir",
+        "pliego 013",
+        "unidad productiva sostenible",
+        "ups",
+        "tipos de incentivos",
+        "bionegocios",
+        "econegocios",
+        "vigencia permanente",
+        "ley 31071",
+        "ley 31922",
+        "ds 098-2021-pcm",
+        "funciones generales agroideas"
+      ],
+      "sources_count": 4,
+      "total_nodes": 54,
+      "decision_rules_preview": [
+        "AGROIDEAS se creó con el DL N° 1077 y tiene vigencia permanente (Tercera DCF de la Ley N° 31071); desde la Ley N° 31922 toda referencia a 'pagos' se entiende como 'incentivos'.",
+        "Por DS N° 098-2021-PCM es un Programa dependiente del MIDAGRI (supervisado por DVDAFIR) y Unidad Ejecutora del Pliego 013; se rige por su MOP y no por un ROF."
       ]
     }
   ]

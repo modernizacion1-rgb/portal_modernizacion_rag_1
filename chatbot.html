@@ -66,7 +66,7 @@
                             </span>
                         </h1>
                         <p class="text-xs text-slate-300 mt-1">Especialista normativo en la Ley N° 27658, PNMGP al 2030,
-                            Normas Técnicas 2025, Instructivos y Ley N° 31814 (IA / ENIA 2026-2030)</p>
+                            Normas Técnicas 2025, Instructivos, Ley N° 31814 (IA) y Estructura Funcional AGROIDEAS (MOP 2025)</p>
                     </div>
                 </div>
 
@@ -117,7 +117,7 @@
                             Áreas Normativas
                         </span>
                         <span class="text-[11px] bg-emerald-100 text-primary font-bold px-2 py-0.5 rounded-full"
-                            id="modules-count">10 Módulos</span>
+                            id="modules-count">11 Módulos</span>
                     </div>
                 </div>
 
@@ -211,6 +211,14 @@
                             <span class="truncate">9. Inteligencia Artificial</span>
                         </span>
                     </button>
+
+                    <button data-cat="estructura_agroideas"
+                        class="cat-btn w-full text-left px-3.5 py-3 rounded-2xl font-semibold text-xs text-slate-600 hover:bg-slate-50 flex items-center justify-between transition-all">
+                        <span class="flex items-center gap-2.5 truncate">
+                            <i data-lucide="landmark" class="w-4 h-4 text-primary shrink-0"></i>
+                            <span class="truncate">10. Estructura AGROIDEAS</span>
+                        </span>
+                    </button>
                 </div>
 
                 <!-- Tarjeta informativa inferior en sidebar -->
@@ -270,6 +278,14 @@
                         data-query="¿Cuáles son las fases del SIPA para prototipos de aplicaciones web con IA?">
                         <span>❓ ¿Cuáles son las fases SIPA para prototipos web con IA?</span>
                     </button>
+                    <button class="quick-prompt-chip"
+                        data-query="¿Cuál es la estructura funcional y unidades de AGROIDEAS según el MOP (RM N° 0188-2025-MIDAGRI)?">
+                        <span>❓ ¿Cuál es la estructura funcional de AGROIDEAS (MOP 2025)?</span>
+                    </button>
+                    <button class="quick-prompt-chip"
+                        data-query="¿Cuáles son los 5 tipos de incentivos de AGROIDEAS según el DS N° 011-2024-MIDAGRI?">
+                        <span>❓ ¿Cuáles son los 5 incentivos de AGROIDEAS (DS 011-2024)?</span>
+                    </button>
                 </div>
 
                 <!-- Historial y Mensajes de Chat -->
@@ -319,7 +335,7 @@
                     </form>
                     <div class="mt-2 flex items-center justify-between gap-3">
                         <p class="text-[10px] text-slate-400 leading-snug">
-                            Respuestas referenciales basadas en los <strong>10 módulos SAMGP 2026</strong>. Verifica siempre el PDF oficial citado.
+                            Respuestas referenciales basadas en los <strong>11 módulos SAMGP 2026</strong>. Verifica siempre el PDF oficial citado.
                         </p>
                         <span id="char-counter" aria-live="polite"
                             class="text-[11px] font-semibold text-slate-400 shrink-0 tabular-nums">0/1000</span>
@@ -366,7 +382,7 @@
                                 Gemini)</span>
                             <span class="text-xs text-slate-500 block mt-0.5">Activado por defecto mediante el Proxy
                                 Institucional Seguro (sin ingresar API Key). Si lo desactivas, el sistema opera 100%
-                                offline con las 10 Skills locales.</span>
+                                offline con las 11 Skills locales.</span>
                         </div>
                         <input type="checkbox" id="toggle-live-llm" class="sr-only peer">
                         <div
@@ -472,7 +488,7 @@
                             <span id="faq-count-badge"
                                 class="text-[11px] bg-emerald-100 text-primary font-bold px-2.5 py-0.5 rounded-full">0</span>
                         </h3>
-                        <p class="text-xs text-slate-500">Explora las preguntas curadas de los 10 módulos normativos y consúltalas al instante</p>
+                        <p class="text-xs text-slate-500">Explora las preguntas curadas de los 11 módulos normativos y consúltalas al instante</p>
                     </div>
                 </div>
                 <button type="button"
@@ -1007,9 +1023,9 @@
                 const badgeTextEl = document.getElementById('engine-mode-badge-text');
                 if (badgeTextEl) {
                     if (info.mode === 'institutional_proxy' || info.mode === 'personal_key') {
-                        badgeTextEl.textContent = 'Gemini IA + 10 Skills Activas';
+                        badgeTextEl.textContent = 'Gemini IA + 11 Skills Activas';
                     } else {
-                        badgeTextEl.textContent = '10 Skills Locales (Offline)';
+                        badgeTextEl.textContent = '11 Skills Locales (Offline)';
                     }
                 }
 
@@ -1019,7 +1035,7 @@
                     if (info.mode === 'institutional_proxy') {
                         bannerEl.className = 'p-3.5 bg-emerald-50/80 rounded-2xl border border-emerald-200 flex gap-3 items-start';
                         bannerTextEl.className = 'text-xs text-emerald-900 leading-relaxed';
-                        bannerTextEl.innerHTML = '<strong>Proxy Institucional Seguro Activo:</strong> Tus consultas se sintetizan con Gemini sin exponer claves API en el navegador y cuentan con fallback automático a las 10 Skills locales.';
+                        bannerTextEl.innerHTML = '<strong>Proxy Institucional Seguro Activo:</strong> Tus consultas se sintetizan con Gemini sin exponer claves API en el navegador y cuentan con fallback automático a las 11 Skills locales.';
                     } else if (info.mode === 'personal_key') {
                         bannerEl.className = 'p-3.5 bg-teal-50/80 rounded-2xl border border-teal-200 flex gap-3 items-start';
                         bannerTextEl.className = 'text-xs text-teal-900 leading-relaxed';
@@ -1027,11 +1043,11 @@
                     } else if (!window.SAMGPChatbot.settings.useLiveLLM) {
                         bannerEl.className = 'p-3.5 bg-slate-100 rounded-2xl border border-slate-200 flex gap-3 items-start';
                         bannerTextEl.className = 'text-xs text-slate-700 leading-relaxed';
-                        bannerTextEl.innerHTML = '<strong>Modo Local Offline Activo:</strong> Las respuestas se generan 100% en tu navegador desde las 10 Skills normativas SAMGP 2026 sin llamadas externas.';
+                        bannerTextEl.innerHTML = '<strong>Modo Local Offline Activo:</strong> Las respuestas se generan 100% en tu navegador desde las 11 Skills normativas SAMGP 2026 sin llamadas externas.';
                     } else {
                         bannerEl.className = 'p-3.5 bg-amber-50/90 rounded-2xl border border-amber-200 flex gap-3 items-start';
                         bannerTextEl.className = 'text-xs text-amber-900 leading-relaxed';
-                        bannerTextEl.innerHTML = '<strong>Proxy pendiente de conexión:</strong> Mientras se configura la URL en <code>DEFAULT_GEMINI_PROXY_URL</code>, el asistente responde automáticamente desde las 10 Skills locales.';
+                        bannerTextEl.innerHTML = '<strong>Proxy pendiente de conexión:</strong> Mientras se configura la URL en <code>DEFAULT_GEMINI_PROXY_URL</code>, el asistente responde automáticamente desde las 11 Skills locales.';
                     }
                 }
             }

@@ -47,15 +47,16 @@ const CATEGORY_PRACTICAL_TIPS = {
     organizacion_estado: 'Recuerda que AGROIDEAS, al ser un Programa, se rige por su Manual de Operaciones (MOP) y no por un ROF; revisa siempre la no duplicidad de funciones.',
     instructivos_agroideas: 'Verifica la cohorte normativa vigente (ej. RDE 114-2026 en Gestión Empresarial y diferenciación EEMRI 2024 vs 2023) antes de evaluar expedientes.',
     inteligencia_artificial: 'Aplica supervisión humana obligatoria, verifica el nivel de riesgo (DS N° 115-2025-PCM) y nunca ingreses datos personales sensibles en APIs externas.',
+    estructura_agroideas: 'Verifica siempre la unidad funcional competente según el MOP vigente (RM N° 0188-2025-MIDAGRI, que derogó la RM N° 0128-2020-MINAGRI) y los criterios del Reglamento DS N° 011-2024-MIDAGRI.',
     default: 'Consulta siempre el documento PDF oficial enlazado en la fuente para confirmar el texto literal, anexos y página exacta antes de emitir opinión formal.'
 };
 
 class SAMGPChatbotEngine {
     constructor() {
-        this.CURRENT_VERSION = '2026.9';
+        this.CURRENT_VERSION = '2026.10';
         this.STORAGE_KEYS = {
             KNOWLEDGE: 'samgp_knowledge_base',
-            ROUTER: 'samgp_skills_router_v2026_9',
+            ROUTER: 'samgp_skills_router_v2026_10',
             HISTORY: 'samgp_chat_history',
             SETTINGS: 'samgp_chatbot_settings'
         };
@@ -90,8 +91,11 @@ class SAMGPChatbotEngine {
         this.loadHistory();
 
         try {
-            // Limpiar clave obsoleta de versión anterior para mantener LocalStorage limpio
-            try { localStorage.removeItem('samgp_skills_router_v2026_8'); } catch (_) {}
+            // Limpiar claves obsoletas de versiones anteriores para mantener LocalStorage limpio
+            try {
+                localStorage.removeItem('samgp_skills_router_v2026_8');
+                localStorage.removeItem('samgp_skills_router_v2026_9');
+            } catch (_) {}
 
             const [kbData, routerData] = await Promise.all([
                 this.loadVersionedJson(this.STORAGE_KEYS.KNOWLEDGE, 'data/chatbot_knowledge.json'),
@@ -100,7 +104,7 @@ class SAMGPChatbotEngine {
             this.knowledgeBase = kbData;
             this.routerIndex = routerData;
             this.isInitialized = true;
-            const totalModules = this.routerIndex?.metadata?.total_modules || this.knowledgeBase?.metadata?.total_modules || 10;
+            const totalModules = this.routerIndex?.metadata?.total_modules || this.knowledgeBase?.metadata?.total_modules || 11;
             const totalNodes = this.routerIndex?.metadata?.total_nodes || this.knowledgeBase?.knowledge_nodes?.length || 0;
             console.log(`✅ [SAMGP Chatbot Engine] v${this.CURRENT_VERSION} listo. Módulos/Skills: ${totalModules} | Nodos indexados: ${totalNodes}`);
             return true;
@@ -195,7 +199,7 @@ class SAMGPChatbotEngine {
             id: 'msg_welcome_' + Date.now(),
             sender: 'ai',
             text: `<p>👋 ¡Hola! Soy el <strong>Asistente Virtual del Sistema Administrativo de Modernización de la Gestión Pública (SAMGP)</strong> al 2030.</p>
-                   <p class="mt-2">Trabajo con <strong>10 Skills Normativas modulares</strong> que indexan el marco legal oficial del Perú: la <strong>Ley N° 27658</strong>, la <strong>PNMGP al 2030 (DS N° 103-2022-PCM)</strong>, el <strong>Reglamento SAMGP</strong>, las <strong>Normas Técnicas 2025</strong> (Procesos, Calidad, Conocimiento e Innovación), los <strong>Instructivos Operativos de AGROIDEAS</strong> y el nuevo módulo de <strong>Inteligencia Artificial</strong> (<strong>Ley N° 31814</strong>, <strong>DS N° 115-2025-PCM</strong>, <strong>ENIA 2026-2030</strong>, ISO/IEC 42001 y Guías IA).</p>
+                   <p class="mt-2">Trabajo con <strong>11 Skills Normativas modulares</strong> que indexan el marco legal oficial del Perú y de AGROIDEAS: la <strong>Ley N° 27658</strong>, la <strong>PNMGP al 2030 (DS N° 103-2022-PCM)</strong>, el <strong>Reglamento SAMGP</strong>, las <strong>Normas Técnicas 2025</strong> (Procesos, Calidad, Conocimiento e Innovación), los <strong>Instructivos Operativos</strong>, <strong>Inteligencia Artificial</strong> (<strong>Ley N° 31814</strong>, <strong>DS N° 115-2025-PCM</strong>, <strong>ENIA 2026-2030</strong>) y la <strong>Estructura Funcional de AGROIDEAS</strong> (<strong>DL N° 1077</strong>, <strong>DS N° 011-2024-MIDAGRI</strong> y <strong>MOP RM N° 0188-2025-MIDAGRI</strong>).</p>
                    <p class="mt-2 font-semibold text-blue-900">¿En qué consulta normativa o técnica te puedo ayudar hoy?</p>`,
             timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
             sources: []
@@ -314,7 +318,7 @@ class SAMGPChatbotEngine {
     }
 
     buildOutOfScopeHtml() {
-        return `<p>Como Asistente Virtual institucional del <strong>SAMGP</strong>, mi especialización está delimitada a los <strong>10 módulos normativos</strong> indexados:</p>
+        return `<p>Como Asistente Virtual institucional del <strong>SAMGP</strong>, mi especialización está delimitada a los <strong>11 módulos normativos</strong> indexados:</p>
                 <ul class="list-disc pl-5 mt-2 space-y-1 text-slate-700">
                   <li><strong>Ley N° 27658 y DS N° 030-2002-PCM:</strong> Modernización del Estado y Valor Público.</li>
                   <li><strong>Política Nacional al 2030:</strong> Enfoques y sus 4 Objetivos Prioritarios (DS N° 103-2022-PCM).</li>
@@ -323,6 +327,7 @@ class SAMGPChatbotEngine {
                   <li><strong>Estructura del Estado:</strong> Ley N° 29158 (LOPE), DS N° 054-2018-PCM, ROF y MOP.</li>
                   <li><strong>Instructivos Operativos AGROIDEAS:</strong> Asociatividad, Gestión Empresarial (RDE 114-2026), Formas Asociativas, EEMRI (2024 / 2023) y Adopción de Tecnología (RDE 260-2023).</li>
                   <li><strong>Inteligencia Artificial en el Estado:</strong> Ley N° 31814, Reglamento DS N° 115-2025-PCM, ENIA 2026-2030 (RM N° 152-2026-PCM), ISO/IEC 42001 y Guías Metodológicas IA (SIPA / Gemini / NotebookLM / Antigravity).</li>
+                  <li><strong>Estructura Funcional de AGROIDEAS:</strong> DL N° 1077 (vigencia permanente Ley N° 31071), Reglamento DS N° 011-2024-MIDAGRI (UPS y 5 incentivos) y MOP vigente (RM N° 0188-2025-MIDAGRI, 13 procesos y 25 Unidades Regionales).</li>
                 </ul>`;
     }
 
@@ -367,7 +372,7 @@ class SAMGPChatbotEngine {
         if (!hasValidNode && !hasStrongGlossary) {
             const structured = this.buildStructuredResponse({
                 status: 'no_data',
-                epistemicHeader: 'No encontré una regla explícita en los 10 módulos SAMGP:',
+                epistemicHeader: 'No encontré una regla explícita en los 11 módulos SAMGP:',
                 keyPoint: 'Tu consulta no presenta coincidencia normativa directa en el corpus indexado SAMGP 2026.',
                 mainResponse: this.buildOutOfScopeHtml(),
                 practicalTip: 'Reformula indicando la norma, proceso o instructivo específico, o deriva tu consulta a un especialista de la UPP.',

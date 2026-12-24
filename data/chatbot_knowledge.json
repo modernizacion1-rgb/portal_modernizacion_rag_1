@@ -1,11 +1,11 @@
 {
   "metadata": {
     "title": "Corpus Normativo del Sistema Administrativo de Modernización de la Gestión Pública (SAMGP) al 2030",
-    "version": "2026.9",
-    "last_updated": "2026-12-19",
-    "total_modules": 10,
-    "unique_pdfs": 90,
-    "total_nodes_indexed": 2246,
+    "version": "2026.10",
+    "last_updated": "2026-12-24",
+    "total_modules": 11,
+    "unique_pdfs": 94,
+    "total_nodes_indexed": 2300,
     "skills_router": "data/skills/index_router.json"
   },
   "categories": [
@@ -63,6 +63,11 @@
       "id": "inteligencia_artificial",
       "name": "9. Inteligencia Artificial",
       "icon": "cpu"
+    },
+    {
+      "id": "estructura_agroideas",
+      "name": "10. Estructura Funcional AGROIDEAS",
+      "icon": "landmark"
     }
   ],
   "knowledge_nodes": [
@@ -1099,6 +1104,239 @@
       "quick_prompt": "¿Cómo se integran Gemini, NotebookLM y Antigravity en el flujo técnico?",
       "skill_id": "skill_09_inteligencia_artificial",
       "skill_title": "9. Inteligencia Artificial"
+    },
+    {
+      "id": "node_021",
+      "category": "estructura_agroideas",
+      "tier": "curated",
+      "page": 2,
+      "title": "Creación, Finalidad, Naturaleza Jurídica y Vigencia Permanente de AGROIDEAS (DL N° 1077)",
+      "source": "DL N° 1077 (mod. Ley N° 31071 y Ley N° 31922) y MOP Art. 1–4",
+      "pdf_path": "MARCO NORMATIVO SAMGP 2026/10. Estructura Funcional AGROIDEAS/DL 1077 - Crea Agroideas.pdf",
+      "keywords": [
+        "creacion agroideas",
+        "dl 1077",
+        "decreto legislativo 1077",
+        "finalidad agroideas",
+        "naturaleza juridica",
+        "vigencia permanente",
+        "ley 31071",
+        "ley 31922",
+        "ds 098-2021-pcm",
+        "pliego 013",
+        "dvdafir",
+        "funciones generales agroideas",
+        "que es agroideas",
+        "programa de compensaciones para la competitividad"
+      ],
+      "question_patterns": [
+        "¿Qué es AGROIDEAS y cuál es su finalidad y norma de creación?",
+        "¿Qué establece el Decreto Legislativo N° 1077 sobre AGROIDEAS?",
+        "¿Cuál es la naturaleza jurídica y vigencia de AGROIDEAS?"
+      ],
+      "answer": "<p>El <strong>Programa de Compensaciones para la Competitividad (AGROIDEAS)</strong> fue creado mediante el <strong>Decreto Legislativo N° 1077</strong> con la finalidad de elevar la competitividad de la producción agraria de los pequeños y medianos productores y formas asociativas, mediante el fomento de la asociatividad y la adopción de prácticas y tecnologías agropecuarias ambientalmente adecuadas (competencia nacional).</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Vigencia permanente:</strong> Otorgada por la Tercera Disposición Complementaria Final de la <strong>Ley N° 31071</strong> (21/11/2020).</li><li><strong>Terminología de incentivos:</strong> Por la Segunda DCF de la <strong>Ley N° 31922</strong> (08/11/2023), toda referencia a <em>\"pagos\"</em> en el DL N° 1077 se entiende como <strong>\"incentivos\"</strong>.</li><li><strong>Naturaleza jurídica (DS N° 098-2021-PCM):</strong> Calificado organizacionalmente como <strong>Programa</strong> dependiente del <strong>MIDAGRI</strong>, supervisado por el <strong>DVDAFIR</strong> y constituido como <strong>Unidad Ejecutora del Pliego 013</strong>.</li><li><strong>Funciones generales (MOP, Art. 4):</strong> Otorgar incentivos, fomentar asociatividad y tecnologías sostenibles, cofinanciar y ejecutar reconversión productiva (Ley N° 29736), impulsar gestión empresarial y posicionamiento en el mercado, monitorear/evaluar y articular con actores públicos y privados.</li></ul>",
+      "quick_prompt": "¿Qué es AGROIDEAS y cuál es su base legal y vigencia?",
+      "skill_id": "skill_10_estructura_agroideas",
+      "skill_title": "10. Estructura Funcional AGROIDEAS"
+    },
+    {
+      "id": "node_022",
+      "category": "estructura_agroideas",
+      "tier": "curated",
+      "page": 3,
+      "title": "Aprobación del Manual de Operaciones (MOP) Vigente — RM N° 0188-2025-MIDAGRI",
+      "source": "RM N° 0188-2025-MIDAGRI (23 de mayo de 2025), Arts. 1–5 (Págs. 3–4)",
+      "pdf_path": "MARCO NORMATIVO SAMGP 2026/10. Estructura Funcional AGROIDEAS/DG-RM-0188-2025-midagri.pdf",
+      "keywords": [
+        "rm 0188-2025-midagri",
+        "rm 188-2025",
+        "aprueba mop",
+        "manual de operaciones vigente",
+        "deroga rm 0128-2020",
+        "rm 0191-2020",
+        "23 mayo 2025",
+        "mop 2025",
+        "32 articulos"
+      ],
+      "question_patterns": [
+        "¿Qué resolución aprueba el Manual de Operaciones (MOP) vigente de AGROIDEAS?",
+        "¿Qué normas derogó la RM N° 0188-2025-MIDAGRI?"
+      ],
+      "answer": "<p>Mediante la <strong>Resolución Ministerial N° 0188-2025-MIDAGRI</strong> (Lima, <strong>23 de mayo de 2025</strong>) se aprueba el <strong>Manual de Operaciones (MOP) vigente de AGROIDEAS</strong>, en el marco del DS N° 054-2018-PCM (Lineamientos de Organización del Estado) y la Primera DCF del DS N° 011-2024-MIDAGRI.</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Estructura del MOP aprobado (Art. 1):</strong> Consta de <strong>tres (3) títulos, treinta y dos (32) artículos y tres (3) anexos</strong> (Mapa de Procesos, Organigrama y 25 Unidades Regionales).</li><li><strong>Derogación expresa (Art. 2):</strong> Deroga la <strong>RM N° 0128-2020-MINAGRI</strong> (MOP anterior) y su modificatoria, la <strong>RM N° 0191-2020-MINAGRI</strong>.</li><li><strong>Remisión a la SGP-PCM (Art. 4):</strong> Dispone remitir copia de la RM, el MOP y sus Anexos a la Secretaría de Gestión Pública de la PCM en un plazo máximo de <strong>15 días hábiles</strong>.</li></ul>",
+      "quick_prompt": "¿Qué aprueba y qué deroga la RM N° 0188-2025-MIDAGRI?",
+      "skill_id": "skill_10_estructura_agroideas",
+      "skill_title": "10. Estructura Funcional AGROIDEAS"
+    },
+    {
+      "id": "node_023",
+      "category": "estructura_agroideas",
+      "tier": "curated",
+      "page": 2,
+      "title": "Estructura Funcional y Organigrama de AGROIDEAS (MOP Art. 6 y Anexo N° 02)",
+      "source": "Manual de Operaciones AGROIDEAS (RM N° 0188-2025-MIDAGRI), Art. 6 y Anexo N° 02 (Págs. 2 y 19)",
+      "pdf_path": "MARCO NORMATIVO SAMGP 2026/10. Estructura Funcional AGROIDEAS/DG-MOP-AGROIDEAS.pdf",
+      "keywords": [
+        "estructura funcional",
+        "organigrama agroideas",
+        "unidades funcionales",
+        "articulo 6 mop",
+        "consejo directivo",
+        "direccion ejecutiva",
+        "unidades de asesoramiento",
+        "unidad de apoyo",
+        "unidades de linea",
+        "unidades desconcentradas",
+        "unidades regionales",
+        "anexo 2 mop"
+      ],
+      "question_patterns": [
+        "¿Cuál es la estructura funcional y unidades de AGROIDEAS según el MOP (RM N° 0188-2025-MIDAGRI)?",
+        "¿Cómo está organizado el organigrama de AGROIDEAS?",
+        "¿Cuáles son las unidades funcionales de dirección, asesoramiento, apoyo y línea en AGROIDEAS?"
+      ],
+      "answer": "<p>Conforme al <strong>Artículo 6 y Anexo N° 02 (Organigrama)</strong> del <strong>Manual de Operaciones vigente (RM N° 0188-2025-MIDAGRI)</strong>, la estructura funcional de AGROIDEAS se organiza en <strong>5 bloques y 10 tipos de unidades</strong>:</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>0.1 Unidades Funcionales de Dirección:</strong> (0.1.1) <em>Consejo Directivo</em> (8 miembros) y (0.1.2) <em>Dirección Ejecutiva</em>.</li><li><strong>0.2 Unidades Funcionales de Asesoramiento:</strong> (0.2.1) <em>Unidad de Asesoría Jurídica (UAJ)</em>, (0.2.2) <em>Unidad de Planeamiento y Presupuesto (UPP)</em> y (0.2.3) <em>Unidad de Seguimiento y Evaluación (USE)</em>.</li><li><strong>0.3 Unidad Funcional de Apoyo:</strong> (0.3.1) <em>Unidad de Administración (UA)</em>.</li><li><strong>0.4 Unidades Funcionales de Línea:</strong> (0.4.1) <em>Unidad de Promoción y Desarrollo de Capacidades (UPDC)</em>, (0.4.2) <em>Unidad de Negocios (UN)</em> y (0.4.3) <em>Unidad de Reconversión e Intervenciones Especiales (URIE)</em>.</li><li><strong>0.5 Unidades Desconcentradas:</strong> (0.5.1) <em>Unidades Regionales</em> (<strong>25 sedes</strong>: 24 departamentos más VRAEM, Anexo N° 03).</li></ul>",
+      "quick_prompt": "¿Cuál es la estructura funcional y unidades de AGROIDEAS según el MOP (RM N° 0188-2025-MIDAGRI)?",
+      "skill_id": "skill_10_estructura_agroideas",
+      "skill_title": "10. Estructura Funcional AGROIDEAS"
+    },
+    {
+      "id": "node_024",
+      "category": "estructura_agroideas",
+      "tier": "curated",
+      "page": 6,
+      "title": "Funciones de Dirección, Asesoramiento (UAJ, UPP, USE) y Apoyo (UA) en AGROIDEAS",
+      "source": "Manual de Operaciones AGROIDEAS (RM N° 0188-2025-MIDAGRI), Arts. 7–21 (Págs. 3–9)",
+      "pdf_path": "MARCO NORMATIVO SAMGP 2026/10. Estructura Funcional AGROIDEAS/DG-MOP-AGROIDEAS.pdf",
+      "keywords": [
+        "funciones upp",
+        "unidad de planeamiento y presupuesto",
+        "consejo directivo funciones",
+        "direccion ejecutiva funciones",
+        "unidad de asesoria juridica",
+        "unidad de seguimiento y evaluacion",
+        "unidad de administracion",
+        "tic agroideas",
+        "transformacion digital",
+        "control interno",
+        "modernizacion de la gestion institucional",
+        "gestion de procesos upp"
+      ],
+      "question_patterns": [
+        "¿Qué funciones tiene la Unidad de Planeamiento y Presupuesto (UPP) en AGROIDEAS?",
+        "¿Qué funciones cumplen el Consejo Directivo, Dirección Ejecutiva, UAJ, USE y Administración?",
+        "¿De qué unidad depende TIC y Transformación Digital en AGROIDEAS?"
+      ],
+      "answer": "<p>El <strong>MOP vigente (RM N° 0188-2025-MIDAGRI, Arts. 7–21)</strong> asigna las siguientes funciones a Dirección, Asesoramiento y Apoyo:</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Consejo Directivo (Arts. 8–9):</strong> Máxima unidad de dirección (<strong>8 miembros</strong>). Aprueba memoria anual y estados financieros, evalúa al Director Ejecutivo, propone el MOP al MIDAGRI, <em>crea/modifica/aprueba incentivos</em> y <strong>aprueba los planes de negocio</strong> y desembolsos.</li><li><strong>Dirección Ejecutiva (Arts. 10–11):</strong> Máxima autoridad ejecutiva y administrativa (designada por RM del MIDAGRI). Ejerce representación legal, aprueba directivas/PAC, suscribe convenios, expide <strong>Resoluciones Directorales Ejecutivas</strong> y conduce comunicación, imagen, atención ciudadana y TIC.</li><li><strong>Unidad de Asesoría Jurídica — UAJ (Arts. 13–14):</strong> Asesora en normativa legal, visa contratos/convenios/adendas/directivas, proyecta convenios de recursos no reembolsables, resuelve impugnaciones y mantiene el archivo digital de normas legales.</li><li><strong>Unidad de Planeamiento y Presupuesto — UPP (Arts. 15–16):</strong> Conduce los Sistemas Administrativos de <em>Planeamiento Estratégico, Presupuesto Público, PMI y Modernización de la Gestión Pública</em> (incluyendo <strong>gestión por procesos y simplificación administrativa</strong>), formula el POI, Memoria Anual y MOP, y gestiona la cooperación técnica.</li><li><strong>Unidad de Seguimiento y Evaluación — USE (Arts. 17–18):</strong> Elabora líneas de base, conduce el sistema de seguimiento y evaluación, diseña indicadores de desempeño y realiza <strong>evaluaciones ex post</strong> y gestión de evidencia.</li><li><strong>Unidad de Administración — UA (Arts. 20–21):</strong> Gestiona <em>Abastecimiento, Contabilidad, Tesorería, Endeudamiento y RR.HH.</em> (PDP), así como gestión documental, archivo, <strong>transformación digital/TIC</strong>, atención al ciudadano, integridad, lucha contra la corrupción y sistema de control interno.</li></ul>",
+      "quick_prompt": "¿Qué funciones tiene la Unidad de Planeamiento y Presupuesto (UPP) en AGROIDEAS?",
+      "skill_id": "skill_10_estructura_agroideas",
+      "skill_title": "10. Estructura Funcional AGROIDEAS"
+    },
+    {
+      "id": "node_025",
+      "category": "estructura_agroideas",
+      "tier": "curated",
+      "page": 9,
+      "title": "Funciones de las Unidades de Línea (UPDC, UN, URIE) y las 25 Unidades Regionales",
+      "source": "Manual de Operaciones AGROIDEAS (RM N° 0188-2025-MIDAGRI), Arts. 22–31 y Anexo N° 03 (Págs. 9–12 y 21)",
+      "pdf_path": "MARCO NORMATIVO SAMGP 2026/10. Estructura Funcional AGROIDEAS/DG-MOP-AGROIDEAS.pdf",
+      "keywords": [
+        "unidades de linea",
+        "updc",
+        "unidad de promocion y desarrollo de capacidades",
+        "unidad de negocios",
+        "urie",
+        "unidad de reconversion e intervenciones especiales",
+        "unidades regionales",
+        "25 unidades regionales",
+        "vraem",
+        "anexo 3 mop",
+        "evaluacion elegibilidad",
+        "desembolsos",
+        "asistencia tecnica regional"
+      ],
+      "question_patterns": [
+        "¿Qué funciones tienen la Unidad de Negocios, UPDC y URIE en AGROIDEAS?",
+        "¿Cuántas Unidades Regionales tiene AGROIDEAS y qué funciones cumplen?"
+      ],
+      "answer": "<p>Las <strong>Unidades de Línea y Desconcentradas (Arts. 22–31 y Anexo N° 03)</strong> ejecutan directamente los servicios misionales de AGROIDEAS:</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Unidad de Promoción y Desarrollo de Capacidades — UPDC (Arts. 23–24):</strong> Propone el diseño de incentivos e instructivos, promueve alianzas y convenios de colaboración, ejecuta acciones de capacitación empresarial/asociativa y difunde los servicios institucionales.</li><li><strong>Unidad de Negocios — UN (Arts. 25–26):</strong> Evalúa solicitudes de incentivos y emite informes técnicos, monitorea su ejecución, formula los POA con las OA, gestiona la <strong>programación de desembolsos no reembolsables</strong> y brinda orientación para planes de negocio.</li><li><strong>Unidad de Reconversión e Intervenciones Especiales — URIE (Arts. 27–28):</strong> Evalúa pedidos, formula, monitorea, supervisa y cierra programas/proyectos de <strong>reconversión productiva agropecuaria</strong> e intervenciones especiales encargadas, evaluando y gestionando sus desembolsos.</li><li><strong>25 Unidades Regionales (Arts. 30–31 y Anexo N° 03):</strong> Representan a AGROIDEAS en su territorio, brindan asistencia técnica para presentar expedientes, <strong>evalúan y aprueban la elegibilidad de las organizaciones agrarias</strong> y apoyan la ejecución en campo. Ámbitos (25): Amazonas, Áncash, Apurímac, Arequipa, Ayacucho, Cajamarca, Cusco, Huancavelica, Huánuco, Ica, Junín, La Libertad, Lambayeque, Lima Provincias, Loreto, Madre de Dios, Moquegua, Pasco, Piura, Puno, San Martín, Tacna, Tumbes, Ucayali y <strong>VRAEM</strong>.</li></ul>",
+      "quick_prompt": "¿Qué funciones cumplen las Unidades de Línea y las 25 Unidades Regionales?",
+      "skill_id": "skill_10_estructura_agroideas",
+      "skill_title": "10. Estructura Funcional AGROIDEAS"
+    },
+    {
+      "id": "node_026",
+      "category": "estructura_agroideas",
+      "tier": "curated",
+      "page": 14,
+      "title": "Inventario y Mapa de los 13 Procesos de Nivel 0 del MOP de AGROIDEAS",
+      "source": "Manual de Operaciones AGROIDEAS (RM N° 0188-2025-MIDAGRI), Art. 32, Tabla N° 1 y Anexo N° 01 (Págs. 12–17)",
+      "pdf_path": "MARCO NORMATIVO SAMGP 2026/10. Estructura Funcional AGROIDEAS/DG-MOP-AGROIDEAS.pdf",
+      "keywords": [
+        "procesos mop",
+        "pe01",
+        "pe02",
+        "pe03",
+        "pm01",
+        "pm02",
+        "pm03",
+        "ps01",
+        "ps02",
+        "ps03",
+        "ps04",
+        "ps05",
+        "ps06",
+        "ps07",
+        "mapa de procesos agroideas",
+        "tabla 1 mop",
+        "dueno del proceso agroideas",
+        "13 procesos",
+        "articulo 32 mop",
+        "anexo 1 mop"
+      ],
+      "question_patterns": [
+        "¿Cuáles son los procesos estratégicos, misionales y de soporte del MOP de AGROIDEAS?",
+        "¿Quién es el dueño de cada proceso en el MOP de AGROIDEAS?"
+      ],
+      "answer": "<p>El <strong>Artículo 32, Tabla N° 1 y Anexo N° 01 (Mapa de Procesos)</strong> del MOP vigente establecen <strong>13 procesos de Nivel 0</strong>:</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Estratégicos (3):</strong> <strong>PE01</strong> Gestión Estratégica (<em>UPP</em>) · <strong>PE02</strong> Gestión del Fortalecimiento Institucional (<em>UPP</em>) · <strong>PE03</strong> Gestión de Seguimiento y Evaluación (<em>USE</em>; en el texto de pág. 12 figura tipografiado como PM03, pero la Tabla N° 1 y el Anexo N° 01 lo clasifican correctamente como <strong>PE03</strong>).</li><li><strong>Misionales (3):</strong> <strong>PM01</strong> Promoción y Desarrollo de Capacidades (<em>UPDC y Unidades Desconcentradas</em>) · <strong>PM02</strong> Gestión de Incentivos (<em>Unidad de Negocios</em>) · <strong>PM03</strong> Gestión para la Reconversión e Intervenciones Especiales (<em>URIE</em>).</li><li><strong>Soporte (7):</strong> <strong>PS01</strong> Gestión Administrativa (<em>UA</em>) · <strong>PS02</strong> Gestión de Recursos Financieros (<em>UA</em>) · <strong>PS03</strong> Gestión de Recursos Humanos (<em>UA</em>) · <strong>PS04</strong> Gestión de las Tecnologías de Información (<em>UA</em>) · <strong>PS05</strong> Gestión Documentaria y Atención Ciudadana (<em>UA</em>) · <strong>PS06</strong> Gestión de la Imagen y Comunicación (<em>Dirección Ejecutiva</em>) · <strong>PS07</strong> Asesoramiento Jurídico (<em>UAJ</em>).</li></ul>",
+      "quick_prompt": "¿Cuáles son los 13 procesos del Mapa de Procesos del MOP de AGROIDEAS?",
+      "skill_id": "skill_10_estructura_agroideas",
+      "skill_title": "10. Estructura Funcional AGROIDEAS"
+    },
+    {
+      "id": "node_027",
+      "category": "estructura_agroideas",
+      "tier": "curated",
+      "page": 9,
+      "title": "Reglamento del DL N° 1077: Beneficiarios, UPS y los 5 Tipos de Incentivos de AGROIDEAS",
+      "source": "DS N° 011-2024-MIDAGRI (Reglamento del DL N° 1077), Arts. 12–33 (Págs. 8–16)",
+      "pdf_path": "MARCO NORMATIVO SAMGP 2026/10. Estructura Funcional AGROIDEAS/DS 011-2024-MIDAGRI Reglamento DL 1077.pdf",
+      "keywords": [
+        "ds 011-2024-midagri",
+        "5 tipos de incentivos",
+        "tipos de incentivos agroideas",
+        "articulo 15",
+        "ups",
+        "unidad productiva sostenible",
+        "hectareas elegibles",
+        "asociatividad 0.5 uit",
+        "gestion empresarial 12 uit",
+        "adopcion de tecnologia 300 uit",
+        "formas asociativas 30 uit",
+        "bionegocios",
+        "econegocios",
+        "contrapartida",
+        "cofinanciamiento agroideas",
+        "costa sierra selva"
+      ],
+      "question_patterns": [
+        "¿Cuáles son los 5 tipos de incentivos de AGROIDEAS según el DS N° 011-2024-MIDAGRI?",
+        "¿Cuáles son los topes en UIT y porcentajes de cofinanciamiento del Reglamento del DL 1077?",
+        "¿Cuántas hectáreas definen una Unidad Productiva Sostenible (UPS) por región natural?"
+      ],
+      "answer": "<p>El <strong>Reglamento del DL N° 1077 (DS N° 011-2024-MIDAGRI)</strong> define los criterios de beneficiarios/UPS y los <strong>5 tipos de incentivos</strong> (Art. 15, págs. 9–10):</p><ol class='list-decimal pl-5 mt-1.5 space-y-1.5'><li><strong>Asociatividad (Arts. 18–20):</strong> Reembolso por única vez de gastos de constitución formal (dentro de 6 meses previos), hasta <strong>0.5 UIT</strong>, sin contrapartida.</li><li><strong>Gestión Empresarial (Arts. 21–23, Cuadro N° 01):</strong> Cofinanciamiento de Gerente/a por hasta <strong>3 años</strong> y hasta <strong>12 UIT/año</strong> (Año 1: <strong>80%/20%</strong>; Año 2: <strong>65%/35%</strong>; Año 3: <strong>50%/50%</strong>).</li><li><strong>Adopción de Tecnología Agraria (Arts. 24–26):</strong> Hasta <strong>3 años</strong>; aporte máximo de <strong>4 UIT por productor</strong> y hasta <strong>300 UIT por OA</strong>.</li><li><strong>Fortalecimiento a las Formas Asociativas (Arts. 28–30, Cuadro N° 03):</strong> Inversión total de <strong>30 UIT por 1 año</strong> (<strong>24 UIT / 80%</strong> AGROIDEAS y <strong>6 UIT / 20%</strong> Forma Asociativa; antigüedad mayor a 5 años).</li><li><strong>Bionegocios y Econegocios (Arts. 31–33):</strong> Aprovechamiento sostenible de recursos naturales, valorización de residuos y servicios ecosistémicos. <em>(Además, literal f: otros que apruebe el Consejo Directivo).</em></li></ol><p class='mt-2'><strong>Criterio de superficie por región natural — UPS (Art. 13.2, pág. 9):</strong> Costa hasta <strong>20 ha</strong> bajo riego · Sierra hasta <strong>65 ha</strong> en secano o <strong>20 ha</strong> bajo riego (excepto camélidos sudamericanos) · Selva alta hasta <strong>50 ha</strong> · Selva baja hasta <strong>115 ha</strong>.</p>",
+      "quick_prompt": "¿Cuáles son los 5 tipos de incentivos de AGROIDEAS según el DS N° 011-2024-MIDAGRI?",
+      "skill_id": "skill_10_estructura_agroideas",
+      "skill_title": "10. Estructura Funcional AGROIDEAS"
     }
   ]
 }

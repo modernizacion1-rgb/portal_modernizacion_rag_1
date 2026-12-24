@@ -1,6 +1,6 @@
 # Arquitectura de Componentes del Asistente Virtual (Chatbot SAMGP al 2030)
 
-> **Versión documentada:** `2026.9`  
+> **Versión documentada:** `2026.10`  
 > **Enfoque:** Explicación técnica e integral de cada componente que interviene en las respuestas del Asistente Virtual (`chatbot.html`), cómo se relacionan entre sí y cómo mantener actualizado el corpus normativo.  
 > **Documentos complementarios:** Para una reseña específica del paradigma y anatomía de las *Skills* en el proyecto, véase [`7_Resena_Skills_en_el_Proyecto.md`](./7_Resena_Skills_en_el_Proyecto.md). Para el **Proxy Serverless Seguro de Gemini** (`Google Apps Script + PropertiesService`), véase [`10_Proxy_Serverless_Gemini_Chatbot.md`](./10_Proxy_Serverless_Gemini_Chatbot.md).
 
@@ -10,7 +10,7 @@
 
 El Asistente Virtual del **Sistema Administrativo de Modernización de la Gestión Pública (SAMGP) al 2030** opera bajo una arquitectura **100% estática y desacoplada (*Backend-Less*)** que se ejecuta directamente en el navegador del usuario, sin requerir un servidor Python/Node ni bases de datos externas en producción.
 
-Para responder con precisión jurídica y mínimo consumo de memoria/tokens sobre un acervo de **91 documentos PDF (`163.22 MB`, 90 PDFs únicos)**, el sistema divide su funcionamiento en **5 niveles articulados**:
+Para responder con precisión jurídica y mínimo consumo de memoria/tokens sobre un acervo de **95 documentos PDF (94 PDFs únicos)**, el sistema divide su funcionamiento en **5 niveles articulados**:
 
 1. **Fuente documental física** (`MARCO NORMATIVO SAMGP 2026/`)
 2. **Compilador local de desarrollo** (`tools/build_samgp_skills.py`, excluido de producción)
@@ -24,7 +24,7 @@ Para responder con precisión jurídica y mínimo consumo de memoria/tokens sobr
 
 ### Nivel 1 — Fuente Documental Física (`MARCO NORMATIVO SAMGP 2026/`)
 
-Es el repositorio fuente oficial que aloja los **91 PDFs en disco (`163.22 MB`, 90 PDFs únicos por SHA-256)** organizados en **10 carpetas temáticas (`0` a `9`)**:
+Es el repositorio fuente oficial que aloja los **95 PDFs en disco (94 PDFs únicos por SHA-256)** organizados en **11 carpetas temáticas (`0` a `10`)**:
 
 | Módulo | Carpeta física | PDFs únicos | Contenido principal |
 | :---: | :--- | :---: | :--- |
@@ -38,6 +38,7 @@ Es el repositorio fuente oficial que aloja los **91 PDFs en disco (`163.22 MB`, 
 | **7** | `7. Normativo Organizacion Estado` | 5* | Ley N° 29158 (LOPE), DS N° 054-2018-PCM, Lineamientos 02-2020 ROF-MOP (RSGP 005-2020), OV-08-08-2025 |
 | **8** | `8. Instructivos` | 23 | Asociatividad (7), Gestión Empresarial RDE 114-2026 (2), Formas Asociativas (2), EEMRI 2024 (7) + EEMRI 2023 (3), Adopción de Tecnología RDE 260-2023 (2) |
 | **9** | `9. Ingeligencia Artificial` | 13 | Ley N° 31814, DS N° 115-2025-PCM + Exp. Motivos, ENIA 2026-2030 (RM N° 152-2026-PCM), ISO/IEC 42001, Marco SIPA y Guías Metodológicas/Técnicas IA (Gemini, NotebookLM, Antigravity) |
+| **10** | `10. Estructura Funcional AGROIDEAS` | 4 | DL N° 1077 (vigencia permanente Ley N° 31071, incentivos Ley N° 31922), DS N° 011-2024-MIDAGRI (UPS y 5 incentivos), RM N° 0188-2025-MIDAGRI y MOP vigente (escaneado con 7 nodos ejecutivos curados: estructura, 13 procesos y 25 Unidades Regionales) |
 
 *\*En la carpeta `7.` existe una copia binaria idéntica de `LEY N°27658.pdf`, ya contabilizada en el módulo `0.` y deduplicada automáticamente por SHA-256.*
 
@@ -56,10 +57,10 @@ Sus 7 funciones principales son:
 1. **Extracción página por página:** Lee cada PDF preservando el número exacto de página (`1`-indexed) para habilitar enlaces profundos `#page=N`.
 2. **Limpieza de ruido legal/editorial:** Elimina cabeceras repetidas (*El Peruano*, *NORMAS LEGALES*), URLs de validación SGD y saltos de guion partidos.
 3. **Deduplicación por huella criptográfica (`SHA-256`):** Evita indexar dos veces el mismo archivo aunque exista en carpetas distintas (`LEY N°27658.pdf`).
-4. **Catalogación de PDFs escaneados (`9` archivos):** Si un PDF es imagen sin capa de texto (`< 120` caracteres alfanuméricos), crea un nodo catalográfico con metadatos y enlace directo al PDF oficial para que no quede invisible.
+4. **Catalogación de PDFs escaneados (`11` archivos):** Si un PDF es imagen sin capa de texto (`< 120` caracteres alfanuméricos), crea un nodo catalográfico con metadatos y enlace directo al PDF oficial para que no quede invisible. En el Módulo 10, los 2 PDFs escaneados del MOP vigente (`DG-RM-0188-2025-midagri.pdf` y `DG-MOP-AGROIDEAS.pdf`) se complementan además con **7 nodos ejecutivos curados** (`node_021`–`node_027`).
 5. **Aislamiento de cohorte (`EEMRI 2023` vs `EEMRI 2024`):** Etiqueta los documentos de `EMRI 2023` con `cohort: "2023"` y `is_historical_cohort: true` (con aviso ámbar en el cuerpo HTML) para que no se mezclen con la convocatoria más reciente (`EMRI 2024`).
 6. **Segmentación jurídico-técnica sin truncamiento:** Divide por títulos, capítulos, artículos, fases y anexos. Para documentos de `60+` páginas aplica coalescencia inteligente (`target: 2,800` / `max: 3,600` caracteres) y serialización JSON compacta para mantener archivos livianos (`< 2 MB`) sin recortar páginas intermedias.
-7. **Validación de integridad y fusión de nodos curados:** Integra los **34 nodos ejecutivos curados** (alta síntesis normativa), genera los **10 archivos Skill**, el **enrutador maestro** y valida en disco que las **91/91 rutas PDF** existan realmente.
+7. **Validación de integridad y fusión de nodos curados:** Integra los **41 nodos ejecutivos curados** (alta síntesis normativa), genera los **11 archivos Skill**, el **enrutador maestro** y valida en disco que las **95/95 rutas PDF** existan realmente.
 
 ---
 
@@ -69,9 +70,9 @@ Es la base de conocimiento estática que el servidor web entrega al navegador me
 
 | Archivo | Rol en el sistema | Contenido y tamaño |
 | :--- | :--- | :--- |
-| **`data/skills/index_router.json`** | Enrutador maestro ligero (Etapa 1) | Metadatos (`version: "2026.9"`), 11 categorías (`all` + `0..9`), palabras clave de enrutamiento, códigos normativos y vista previa de reglas (`16.1 KB`). |
-| **`data/chatbot_knowledge.json`** | Corpus ejecutivo de arranque rápido | **34 nodos curados** de alta síntesis (Ley 27658, PNMGP 2030, clasificación/fases/gobernanza GxP, GCS, Conocimiento, Innovación, ROF/MOP, Instructivos AGROIDEAS e IA). |
-| **`data/skills/skill_00_*.json` … `skill_09_*.json`** | 10 Skills modulares compactas (Etapa 2) | **2,246 nodos progresivos** (curados + extraídos), `decision_rules`, `glossary` y `normative_sources` (`4.6 KB` a `1.63 MB` por archivo; `~5.87 MB` en total). |
+| **`data/skills/index_router.json`** | Enrutador maestro ligero (Etapa 1) | Metadatos (`version: "2026.10"`), 12 categorías (`all` + `0..10`), palabras clave de enrutamiento, códigos normativos y vista previa de reglas. |
+| **`data/chatbot_knowledge.json`** | Corpus ejecutivo de arranque rápido | **41 nodos curados** de alta síntesis (Ley 27658, PNMGP 2030, clasificación/fases/gobernanza GxP, GCS, Conocimiento, Innovación, ROF/MOP, Instructivos AGROIDEAS, IA y Estructura Funcional AGROIDEAS). |
+| **`data/skills/skill_00_*.json` … `skill_10_*.json`** | 11 Skills modulares compactas (Etapa 2) | **2,300 nodos progresivos** (curados + extraídos), `decision_rules`, `glossary` y `normative_sources`. |
 
 ---
 

@@ -161,4 +161,22 @@ Todas las consultas siguientes están alineadas al corpus verificado **`v2026.9`
 
 ---
 
+## 8. Consultas Conceptuales Directas vs. Consultas Operativas `5W+2H` (`v2026.11` — Ola 1)
+
+A partir de la versión **`v2026.11`**, el Asistente Virtual (tanto en las **Skills de Ola 1** — M3, M4, M5, M6 y M10 — como en el *system prompt* adaptativo de Gemini) ajusta automáticamente el formato de la respuesta según tu pregunta:
+
+| Tipo de consulta | Cómo detectarlo en tu pregunta | Estilo de respuesta esperado | Ejemplo listo para usar |
+| :--- | :--- | :--- | :--- |
+| **Conceptual / puntual** | *"¿Qué es...?"*, *"¿Cuál es la finalidad...?"*, *"¿Cuáles son los tipos...?"* | **Ejecutivo directo**, conciso y con cita exacta `#page=N`. | *"¿Cuál es la finalidad de la Ley N° 27658?"* |
+| **Operativa / implementación (`5W+2H`)** | *"¿Cómo implementar/ejecutar...?"*, *"¿Quién aprueba/lidera...?"*, *"¿Qué anexos, plazos o criterios...?"* | **Guía práctica flexible `5W+2H`** (*Qué, Por qué, Quién, Dónde, Cuándo, Cómo, Cuánto/Criterios*), solo con datos respaldados por la norma. | *"¿Cómo presentar, evaluar y ejecutar un proyecto de Innovación Pública (NT N° 003-2025)?"* |
+
+**Ejemplos operativos `5W+2H` habilitados en Ola 1:**
+- **M3 Procesos:** *"¿Cómo implementar y actualizar la Gestión por Procesos (NT N° 002-2025)?"*
+- **M4 Calidad:** *"¿Cómo implementar la Evaluación y Mejora de Calidad de Servicios (NT N° 001-2022)?"*
+- **M5 Conocimiento:** *"¿Cómo implementar las 6 fases de Gestión del Conocimiento (NT N° 001-2025)?"*
+- **M6 Innovación:** *"¿Cuál es el plazo y puntaje de evaluación de una Ficha de Iniciativa de Innovación Pública (FIIP)?"*
+- **M10 AGROIDEAS:** *"¿Cómo se articula el SAMGP en la estructura funcional de AGROIDEAS (MOP RM N° 0188-2025)?"*
+
+---
+
 *Unidad de Planeamiento y Presupuesto (UPP) - AGROIDEAS | Modernización del Estado 2026*

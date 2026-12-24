@@ -1,11 +1,11 @@
 {
   "metadata": {
     "title": "Corpus Normativo del Sistema Administrativo de Modernización de la Gestión Pública (SAMGP) al 2030",
-    "version": "2026.10",
+    "version": "2026.11",
     "last_updated": "2026-12-24",
     "total_modules": 11,
     "unique_pdfs": 94,
-    "total_nodes_indexed": 2300,
+    "total_nodes_indexed": 2308,
     "skills_router": "data/skills/index_router.json"
   },
   "categories": [
@@ -231,84 +231,91 @@
     {
       "id": "node_006",
       "category": "gestion_calidad",
-      "title": "Norma Técnica de Gestión de la Calidad de Servicios en el Sector Público",
-      "source": "Norma Técnica de Gestión de Calidad (GCS) y Anexos",
+      "title": "Norma Técnica de Gestión de la Calidad de Servicios (NT N° 001-2022-PCM-SGP)",
+      "source": "NT N° 001-2022-PCM-SGP (RSGP N° 011-2022-PCM/SGP), Secciones I–VII (Págs. 3, 8 y 13)",
       "pdf_path": "MARCO NORMATIVO SAMGP 2026/4. NT GESTION DE CALIDAD DE SERVICIOS/GCS_Norma Tecnica - GCS.pdf",
       "keywords": [
         "calidad de servicios",
         "gcs",
-        "norma tecnica de calidad",
+        "nt 001-2022",
+        "rsgp 011-2022",
+        "evaluacion de bienes y servicios",
+        "mejora de bienes y servicios",
         "satisfaccion ciudadana",
-        "estandares de calidad",
-        "encuestas de satisfaccion",
-        "calidad en el servicio publico",
-        "experiencia del ciudadano"
+        "valor publico",
+        "periodicidad anual"
       ],
       "question_patterns": [
-        "¿En qué consiste la Gestión de Calidad de Servicios (GCS) en el Estado?",
-        "¿Cuáles son los componentes de la Norma Técnica de Gestión de Calidad?",
-        "¿Cómo se mide la satisfacción de los ciudadanos según la norma técnica GCS?"
+        "¿Qué establece la Norma Técnica de Gestión de la Calidad de Servicios?",
+        "¿Cuál es el objetivo y las fases de la NT N° 001-2022-PCM-SGP?"
       ],
-      "answer": "<p>La <strong>Norma Técnica de Gestión de Calidad de Servicios (GCS)</strong> regula de manera estructurada el conjunto de acciones sistemáticas necesarias para asegurar que los servicios públicos satisfagan plenamente las expectativas, derechos y necesidades de los ciudadanos.</p><p><strong>Ejes Fundamentales de la GCS:</strong></p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Estandarización de Canales:</strong> Definición precisa de protocolos para atención presencial, telefónica, virtual y plataformas web multiusuario.</li><li><strong>Medición de la Satisfacción Ciudadana:</strong> Aplicación periódica y estandarizada de herramientas de retroalimentación (encuestas, focus groups, buzones de escucha activa) utilizando índices estandarizados.</li><li><strong>Gestión de Reclamos y Mejora:</strong> Tratamiento riguroso del feedback para subsanar fallas operativas y rediseñar los puntos de contacto con el ciudadano.</li></ul>",
-      "quick_prompt": "¿En qué consiste la Gestión de Calidad de Servicios (GCS) en el Estado?",
+      "answer": "<p>La <strong>Norma Técnica N° 001-2022-PCM-SGP</strong> (aprobada por <strong>RSGP N° 011-2022-PCM/SGP</strong>) establece disposiciones técnicas para evaluar y mejorar continuamente los bienes y servicios que las entidades públicas proveen a las personas, con el fin de elevar su calidad y generar valor público.</p><p class='mt-2'><strong>Estructura en 2 Fases Oficiales (periodicidad anual):</strong></p><ol class='list-decimal pl-5 mt-1.5 space-y-1.5'><li><strong>Fase 7.1 — Evaluación de los bienes o servicios (4 pasos):</strong> Identificar y priorizar el bien/servicio (<em>Cuadro N° 1</em>), evaluar y calificar con evidencias objetivas (<em>Anexo 1</em>), identificar oportunidades de mejora y elaborar el Informe de Evaluación (<em>Anexo 2</em>).</li><li><strong>Fase 7.2 — Mejora de los bienes o servicios (4 pasos):</strong> Definir acciones de mejora, priorizarlas con 6 criterios, elaborar el Informe de Mejora (con conformidad de Modernización, aprobación de la Máxima Autoridad y conformidad de la SGP) e implementar con verificación concurrente.</li></ol>",
+      "quick_prompt": "¿Qué establece la Norma Técnica de Gestión de la Calidad de Servicios (NT N° 001-2022)?",
       "tier": "curated",
-      "page": 1,
+      "page": 3,
       "skill_id": "skill_04_gestion_calidad",
       "skill_title": "4. Calidad de Servicios (GCS)"
     },
     {
       "id": "node_007",
       "category": "gestion_conocimiento",
-      "title": "Norma Técnica para la Gestión del Conocimiento en Entidades Públicas (RSGP N° 001-2025)",
-      "source": "Resolución de Secretaría de Gestión Pública N° 001-2025-PCM/SGP",
+      "title": "Norma Técnica para la Gestión del Conocimiento en el Sector Público (NT N° 001-2025-PCM/SGP)",
+      "source": "NT N° 001-2025-PCM/SGP (RSGP N° 001-2025-PCM/SGP), Secciones III, VIII y IX (Págs. 3, 6 y 13–17)",
       "pdf_path": "MARCO NORMATIVO SAMGP 2026/5. NT GESTION DEL CONOCIMIENTO/BL_GC-norma-tecnica-para-la-gestion-del-conocimiento-21-02-25-f-f.pdf",
       "keywords": [
         "gestion del conocimiento",
-        "nt gestion del conocimiento",
+        "gesco",
+        "nt 001-2025",
         "rsgp 001-2025",
-        "capital intelectual",
-        "fuga de conocimiento",
-        "buenas practicas",
-        "fases de gestion del conocimiento",
-        "transferencia de conocimiento"
+        "6 fases",
+        "fases gestion del conocimiento",
+        "conocimiento tacito",
+        "conocimiento explicito",
+        "acciones preparatorias",
+        "produccion",
+        "calificacion",
+        "almacenamiento",
+        "difusion",
+        "medicion"
       ],
       "question_patterns": [
-        "¿Qué establece la Norma Técnica de Gestión del Conocimiento (RSGP N° 001-2025)?",
-        "¿Cuáles son las fases de la Gestión del Conocimiento en entidades públicas?",
-        "¿Por qué es clave la Gestión del Conocimiento para evitar la pérdida del saber institucional?"
+        "¿Cuáles son las fases de la Gestión del Conocimiento (RSGP N° 001-2025)?",
+        "¿Qué establece la Norma Técnica para la Gestión del Conocimiento en el Sector Público?"
       ],
-      "answer": "<p>Aprobada con la <strong>RSGP N° 001-2025-PCM/SGP</strong> (febrero de 2025), esta Norma Técnica regula el proceso sistemático de capturar, preservar, compartir y utilizar el conocimiento institucional (tanto explícito en documentos como tácito en la experiencia de los servidores públicos) para transformarlo en un activo estratégico.</p><p><strong>Las 4 Fases de la Gestión del Conocimiento:</strong></p><ol class='list-decimal pl-5 mt-2 space-y-1.5'><li><strong>Identificación:</strong> Mapeo exhaustivo del conocimiento crítico, expertos clave y vacíos de información en los procesos de la entidad.</li><li><strong>Captura y Creación:</strong> Sistematización de lecciones aprendidas, memorias institucionales, documentación técnica y manuales operativos.</li><li><strong>Organización y Almacenamiento:</strong> Estructuración en repositorios institucionales digitales centralizados de fácil búsqueda (como el actual Portal de Modernización).</li><li><strong>Transferencia y Difusión:</strong> Mentorías intergeneracionales, comunidades de práctica y capacitaciones para mitigar el riesgo de pérdida de saber por rotación laboral.</li></ol>",
+      "answer": "<p>La <strong>Norma Técnica N° 001-2025-PCM/SGP</strong> (aprobada mediante <strong>RSGP N° 001-2025-PCM/SGP</strong>, febrero de 2025) regula la gestión del conocimiento <strong>tácito</strong> (experiencia, habilidades y saber práctico) y <strong>explícito</strong> (documentos, manuales y datos) para mejorar el funcionamiento institucional y generar valor público.</p><p class='mt-2'><strong>Las 6 Fases Oficiales del Procedimiento (Numeral 9.2, Págs. 13–17):</strong></p><ol class='list-decimal pl-5 mt-1.5 space-y-1'><li><strong>Acciones preparatorias:</strong> Autodiagnóstico (<em>Anexo 1</em>), Plan (<em>Anexo 2</em>), Comunidades de Práctica (<em>Anexo 4</em>), Documento Normativo (<em>Anexo 5</em>), plataformas, buzón y reconocimiento.</li><li><strong>Producción:</strong> Transformación del conocimiento tácito en explícito (<em>Espacios Seguros</em>) e identificación de otras fuentes oficiales.</li><li><strong>Calificación:</strong> Evaluación por Equipo Multidisciplinario bajo <strong>6 criterios concurrentes</strong> (incluido no incurrir en recursos adicionales).</li><li><strong>Almacenamiento:</strong> Formalización y actualización documental (plazo máximo de <strong>15 días calendario</strong> para documentos existentes).</li><li><strong>Difusión:</strong> Publicación y transferencia institucional por medios físicos o virtuales.</li><li><strong>Medición:</strong> Indicadores sobre mejora de procesos/bienes/servicios y del <em>clima laboral</em>.</li></ol>",
       "quick_prompt": "¿Cuáles son las fases de la Gestión del Conocimiento (RSGP N° 001-2025)?",
       "tier": "curated",
-      "page": 1,
+      "page": 13,
       "skill_id": "skill_05_gestion_conocimiento",
       "skill_title": "5. Gestión del Conocimiento"
     },
     {
       "id": "node_008",
       "category": "innovacion_publica",
-      "title": "Norma Técnica para la Innovación Pública en Entidades Públicas (RSGP N° 007-2025)",
-      "source": "Resolución de Secretaría de Gestión Pública N° 007-2025-PCM/SGP",
-      "pdf_path": "MARCO NORMATIVO SAMGP 2026/6. NT GESTION INNOVACIÓN PUBLICA/GIP_NT-GIP-rsgp-007-2025-pcm-sgp.pdf",
+      "title": "Norma Técnica para la Gestión de la Innovación Pública (NT N° 003-2025-PCM-SGP)",
+      "source": "NT N° 003-2025-PCM-SGP (RSGP N° 007-2025-PCM/SGP), Numerales 8.1–8.2 (Págs. 15 y 19–30)",
+      "pdf_path": "MARCO NORMATIVO SAMGP 2026/6. NT GESTION INNOVACIÓN PUBLICA/GIP_NT_innovacion_publicaf.pdf",
       "keywords": [
         "innovacion publica",
-        "nt innovacion publica",
+        "gip",
+        "nt 003-2025",
         "rsgp 007-2025",
-        "co-creacion",
-        "laboratorios de innovacion",
-        "soluciones creativas",
-        "pilotaje",
-        "design thinking en el estado"
+        "3 etapas innovacion",
+        "fiip",
+        "ejecucion agil",
+        "portafolio innovacion",
+        "prototipo",
+        "solucion funcional",
+        "pmv"
       ],
       "question_patterns": [
-        "¿De qué trata la Norma Técnica de Innovación Pública (RSGP N° 007-2025-PCM/SGP)?",
-        "¿Cómo se define el proceso de innovación en el Estado peruano?",
-        "¿Cuáles son las etapas del ciclo de innovación pública según la norma técnica?"
+        "¿Qué establece la Norma Técnica de Innovación Pública (RSGP N° 007-2025)?",
+        "¿Cuáles son las etapas del proceso de innovación pública según la NT N° 003-2025-PCM-SGP?"
       ],
-      "answer": "<p>La <strong>Norma Técnica para la Innovación Pública</strong> (aprobada mediante <strong>RSGP N° 007-2025-PCM/SGP</strong>) establece pautas para fomentar una cultura experimental, ágil y colaborativa que permita desarrollar soluciones creativas a problemas públicos complejos con alto impacto en el ciudadano.</p><p><strong>Etapas del Ciclo de Innovación Pública:</strong></p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Empatía y Definición del Problema:</strong> Investigación directa y profunda con el usuario/ciudadano para comprender el verdadero dolor o cuello de botella.</li><li><strong>Ideación y Co-creación:</strong> Sesiones multidisciplinarias con servidores y ciudadanos para generar propuestas innovadoras viables.</li><li><strong>Prototipado y Pilotaje en Entornos Seguros:</strong> Construcción ágil de modelos de prueba y experimentación controlada para validar su eficacia antes de un despliegue masivo.</li><li><strong>Escalamiento e Institucionalización:</strong> Incorporación de la innovación probada dentro de las directivas y procesos formales de la entidad.</li></ul>",
+      "answer": "<p>La <strong>Norma Técnica N° 003-2025-PCM-SGP</strong> (aprobada mediante <strong>RSGP N° 007-2025-PCM/SGP</strong>) orienta a las entidades del Estado a gestionar proyectos de innovación pública centrados en las personas, con experimentación ágil en espacios seguros y generación de valor público.</p><p class='mt-2'><strong>Las 3 Etapas Oficiales de Implementación (Numeral 8.2, Págs. 19–30):</strong></p><ol class='list-decimal pl-5 mt-1.5 space-y-1.5'><li><strong>Presentación de iniciativas (8.2.1):</strong> Entrega de la Ficha FIIP (<em>Anexo 1</em>), evaluación por Modernización en máximo <strong>15 días hábiles</strong> (rúbrica <em>Anexo 2</em>, 3–12 pts), aprobación o archivo y registro en el Portafolio Institucional (<em>Anexo 5</em>).</li><li><strong>Ejecución ágil de proyectos (8.2.2):</strong> Planificación recomendada ≥6 meses en ciclos cortos ≥3 semanas hasta entregar un <em>Prototipo conceptualizado</em> o una <em>Solución funcional (PMV)</em> e informe de cierre.</li><li><strong>Evaluación (8.2.3):</strong> Medición de resultados del proyecto e indicadores de la gestión de innovación institucional (<em>Anexo 10</em>).</li></ol>",
       "quick_prompt": "¿Qué establece la Norma Técnica de Innovación Pública (RSGP N° 007-2025)?",
       "tier": "curated",
-      "page": 1,
+      "page": 19,
       "skill_id": "skill_06_innovacion_publica",
       "skill_title": "6. Innovación Pública"
     },
@@ -866,6 +873,246 @@
       "quick_prompt": "¿Qué responsabilidades tiene el Dueño del Proceso (NT N° 002-2025)?",
       "skill_id": "skill_03_gestion_procesos",
       "skill_title": "3. Gestión por Procesos (GxP)"
+    },
+    {
+      "id": "node_005_c",
+      "category": "gestion_procesos",
+      "tier": "curated",
+      "page": 15,
+      "title": "Guía Operativa 5W+2H: Implementación, Anexos 1–8 y Actualización de Procesos (NT N° 002-2025-PCM/SGP)",
+      "source": "NT N° 002-2025-PCM/SGP, Numerales 6.2–6.4 y Sección IX Anexos (Págs. 15–21 y 24)",
+      "pdf_path": "MARCO NORMATIVO SAMGP 2026/3. NT GESTIÓN POR PROCESOS/GxP_3 - NT-N-002-2025-pcm-sgp-f-f.pdf",
+      "keywords": [
+        "implementar gestion por procesos",
+        "como implementar procesos",
+        "anexos nt 002-2025",
+        "anexos 1 al 8",
+        "actualizacion de procesos",
+        "revision anual procesos",
+        "difusion de procesos",
+        "ejecucion de procesos",
+        "doble diamante",
+        "simplificacion del proceso",
+        "5w2h procesos",
+        "tercerizacion procesos"
+      ],
+      "question_patterns": [
+        "¿Cómo implementar y actualizar la Gestión por Procesos según la NT N° 002-2025-PCM/SGP?",
+        "¿Qué anexos exige la NT N° 002-2025-PCM/SGP y cada cuánto se revisan los procesos?",
+        "¿Cómo se difunden, ejecutan y mejoran los procesos bajo la NT 002-2025?"
+      ],
+      "answer": "<p>Síntesis operativa <strong>5W+2H</strong> para implementar y mantener procesos conforme a la <strong>NT N° 002-2025-PCM/SGP</strong> (págs. 15–21 y 24):</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Qué (Objetos y Anexos):</strong> Inventario de Productos y Procesos (<em>Anexo 1</em>), Ficha de Producto y Proceso (<em>Anexo 2</em>), Diagrama de Proceso (<em>Anexo 3</em>), Ficha de Indicador (<em>Anexo 4</em>), Diagrama y Estructura del Mapa de Procesos (<em>Anexos 5 y 6</em>), Formato de Procedimiento (<em>Anexo 7</em>) y Diagrama de Flujo del Procedimiento (<em>Anexo 8</em>), complementados con los <em>Anexos A–C</em> (RSGP N° 009-2025).</li><li><strong>Por qué:</strong> Estandarizar la entrega de productos, tomar decisiones basadas en evidencia (<em>\"no se puede mejorar lo que no se puede medir\"</em>) y generar valor público para las personas.</li><li><strong>Quién:</strong> <em>Titular</em> (respaldo estratégico), <em>Máxima Autoridad Administrativa</em> (aprueba el Mapa de Procesos), <em>Unidad de Modernización/UPP</em> (propone el mapa, emite opinión técnica previa y custodia la documentación) y <em>Dueño del Proceso</em> (conduce ejecución, mide indicadores y aprueba fichas/procedimientos).</li><li><strong>Dónde:</strong> Aplicable a todos los procesos de Nivel 0 a Nivel <em>n</em>, incluso aquellos con actividades tercerizadas (sin inhibir la responsabilidad de la entidad). La difusión se realiza por medios escritos, murales, correo, portales web, charlas o talleres.</li><li><strong>Cuándo:</strong> Plazo máximo de adecuación de <strong>180 días hábiles</strong>; revisión obligatoria de la documentación por el Dueño del Proceso con periodicidad <strong>no mayor a un (1) año</strong> o ante modificaciones normativas.</li><li><strong>Cómo:</strong> (1) <em>Difundir</em> documentos aprobados y brindar asistencia técnica; (2) <em>Ejecutar</em> registrando evidencias y oportunidades de mejora; (3) <em>Medir</em> atributos y desempeño en Fichas de Indicador (Anexo 4); (4) <em>Mejorar</em> mediante mejora de producto, mejora/simplificación de procesos o innovación pública (adoptando el modelo <strong>Doble Diamante</strong> cuando sea proyecto de innovación).</li><li><strong>Cuánto / Criterios:</strong> La norma exige <strong>planificar y presupuestar periódicamente</strong> las acciones de difusión y asignar recursos cuando las mejoras lo requieran (sin fijar un monto único obligatorio).</li></ul>",
+      "quick_prompt": "¿Cómo implementar y actualizar la Gestión por Procesos (NT N° 002-2025)?",
+      "skill_id": "skill_03_gestion_procesos",
+      "skill_title": "3. Gestión por Procesos (GxP)"
+    },
+    {
+      "id": "node_006_a",
+      "category": "gestion_calidad",
+      "tier": "curated",
+      "page": 5,
+      "title": "Gobernanza y Roles en la Gestión de la Calidad de Servicios (NT N° 001-2022-PCM-SGP)",
+      "source": "NT N° 001-2022-PCM-SGP (RSGP N° 011-2022-PCM/SGP), Numerales 6.1–6.6 y 9.1–9.2 (Págs. 5–6 y 16)",
+      "pdf_path": "MARCO NORMATIVO SAMGP 2026/4. NT GESTION DE CALIDAD DE SERVICIOS/GCS_Norma Tecnica - GCS.pdf",
+      "keywords": [
+        "roles calidad de servicios",
+        "gobernanza gcs",
+        "equipo evaluador calidad",
+        "responsable de mejoras",
+        "quien aprueba informe de mejora",
+        "sscs",
+        "nt 001-2022",
+        "rsgp 011-2022",
+        "responsabilidades gcs"
+      ],
+      "question_patterns": [
+        "¿Qué roles y responsabilidades establece la Norma Técnica de Calidad de Servicios (NT N° 001-2022-PCM-SGP)?",
+        "¿Quién integra el Equipo Evaluador y quién aprueba las mejoras de calidad?"
+      ],
+      "answer": "<p>Los <strong>Numerales 6.1 al 6.6 y Sección IX</strong> de la <strong>NT N° 001-2022-PCM-SGP</strong> distribuyen la gobernanza de la calidad en <strong>6 actores</strong>:</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Titular de la entidad (6.1):</strong> Garantiza la disponibilidad de recursos para implementar y cumplir la norma.</li><li><strong>Máxima Autoridad Administrativa (6.2):</strong> Prioriza el bien o servicio a evaluar, designa al Equipo Evaluador y su responsable, y aprueba el Informe de Mejora.</li><li><strong>Unidad de Modernización / UPP (6.3):</strong> Sensibiliza, brinda asistencia técnica, acompaña las mejoras, da conformidad al Informe de Mejora y verifica concurrentemente su eficacia.</li><li><strong>Equipo Evaluador (6.4):</strong> Actúa con independencia respecto al servicio evaluado; califica su estado actual con evidencias objetivas, identifica oportunidades de mejora y elabora el Informe de Evaluación (<em>Anexo 2</em>).</li><li><strong>Responsable de Mejoras (6.5):</strong> Unidad competente en la prestación del bien o servicio; planifica, prioriza e implementa las mejoras y elabora el Informe de Mejora en coordinación con Modernización.</li><li><strong>SGP — Subsecretaría de Calidad de Servicios (6.6 y 9.1–9.2):</strong> Asiste técnicamente, revisa y otorga conformidad a los Informes de Mejora, realiza seguimiento y supervisa de forma aleatoria e inopinada.</li></ul>",
+      "quick_prompt": "¿Qué roles establece la NT de Calidad de Servicios (NT N° 001-2022)?",
+      "skill_id": "skill_04_gestion_calidad",
+      "skill_title": "4. Calidad de Servicios (GCS)"
+    },
+    {
+      "id": "node_006_b",
+      "category": "gestion_calidad",
+      "tier": "curated",
+      "page": 8,
+      "title": "Guía Operativa 5W+2H: Cómo Implementar la Evaluación y Mejora de Calidad de Servicios (NT N° 001-2022-PCM-SGP)",
+      "source": "NT N° 001-2022-PCM-SGP, Numerales 7.1–7.2 y Sección X (Págs. 8–16)",
+      "pdf_path": "MARCO NORMATIVO SAMGP 2026/4. NT GESTION DE CALIDAD DE SERVICIOS/GCS_Norma Tecnica - GCS.pdf",
+      "keywords": [
+        "implementar calidad de servicios",
+        "como evaluar calidad de servicios",
+        "fases gcs",
+        "pasos evaluacion calidad",
+        "cuadro 1 priorizacion",
+        "satisfaccion 80",
+        "informe de mejora calidad",
+        "anexo 1 gcs",
+        "anexo 2 gcs",
+        "periodicidad anual calidad",
+        "5w2h calidad"
+      ],
+      "question_patterns": [
+        "¿Cómo implementar la Evaluación y Mejora de Calidad de Servicios según la NT N° 001-2022-PCM-SGP?",
+        "¿Cuáles son los pasos y criterios de priorización de la Norma Técnica de Calidad de Servicios?",
+        "¿Cada cuánto tiempo se evalúan los bienes y servicios según la NT 001-2022?"
+      ],
+      "answer": "<p>Síntesis operativa <strong>5W+2H</strong> para aplicar la <strong>NT N° 001-2022-PCM-SGP</strong> (<em>RSGP N° 011-2022-PCM/SGP</em>, págs. 8–16):</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Qué:</strong> Dos (2) fases continuas de <strong>4 pasos cada una</strong> — <em>Fase 7.1 Evaluación</em> y <em>Fase 7.2 Mejora</em> — usando el <strong>Anexo 1</strong> (Cuestionario) y el <strong>Anexo 2</strong> (Modelo de Informe de Evaluación).</li><li><strong>Por qué:</strong> Cerrar brechas de calidad en los bienes y servicios que entrega la entidad, responder a necesidades y expectativas ciudadanas y generar valor público.</li><li><strong>Quién:</strong> Máxima Autoridad Administrativa (prioriza y aprueba), Equipo Evaluador independiente (evalúa), Responsable de Mejoras (planifica e implementa), Modernización/UPP (acompaña y verifica) y SGP-PCM (da conformidad y supervisa).</li><li><strong>Dónde:</strong> Bienes, servicios finales, servicios administrativos y servicios integrados prestados por la entidad en sus distintos canales (presencial, virtual o multicanal).</li><li><strong>Cuándo:</strong> Con <strong>periodicidad anual obligatoria</strong> de evaluación y mejora continua (pág. 16); los avances se reportan según la periodicidad y medios que defina la SGP.</li><li><strong>Cómo:</strong> <em>Evaluación (7.1):</em> (1) Identificar y priorizar el bien/servicio; (2) Evaluar y calificar con evidencias objetivas; (3) Identificar oportunidades de mejora; (4) Elaborar Informe de Evaluación (Anexo 2). <em>Mejora (7.2):</em> (1) Definir acciones de mejora; (2) Priorizarlas con los <strong>6 criterios</strong> de la norma; (3) Elaborar Informe de Mejora con cronograma → conformidad de Modernización → aprobación de Máxima Autoridad → <strong>conformidad de la SGP</strong>; (4) Implementar con verificación concurrente.</li><li><strong>Cuánto / Criterios:</strong> En el <em>Cuadro N° 1</em> (pág. 9), se priorizan los bienes/servicios con <strong>menores puntajes</strong> (ej. satisfacción ciudadana ≤80% como criterio de brecha). Las mejoras se priorizan eligiendo los <strong>mayores puntajes</strong> de los 6 criterios previstos.</li></ul>",
+      "quick_prompt": "¿Cómo implementar la Evaluación y Mejora de Calidad de Servicios (NT N° 001-2022)?",
+      "skill_id": "skill_04_gestion_calidad",
+      "skill_title": "4. Calidad de Servicios (GCS)"
+    },
+    {
+      "id": "node_007_a",
+      "category": "gestion_conocimiento",
+      "tier": "curated",
+      "page": 13,
+      "title": "Guía Operativa 5W+2H: Procedimiento en 6 Fases para Implementar la Gestión del Conocimiento (NT N° 001-2025-PCM/SGP)",
+      "source": "NT N° 001-2025-PCM/SGP (RSGP N° 001-2025-PCM/SGP), Numeral 9.2 y Cuadro Resumen (Págs. 13–17)",
+      "pdf_path": "MARCO NORMATIVO SAMGP 2026/5. NT GESTION DEL CONOCIMIENTO/BL_GC-norma-tecnica-para-la-gestion-del-conocimiento-21-02-25-f-f.pdf",
+      "keywords": [
+        "implementar gestion del conocimiento",
+        "6 fases gestion del conocimiento",
+        "procedimiento gesco",
+        "acciones preparatorias",
+        "calificacion conocimiento",
+        "6 criterios concurrentes",
+        "15 dias calendario",
+        "sin recursos adicionales",
+        "almacenamiento difusion medicion",
+        "5w2h conocimiento"
+      ],
+      "question_patterns": [
+        "¿Cómo implementar las 6 fases de Gestión del Conocimiento según la NT N° 001-2025-PCM/SGP?",
+        "¿Qué criterios debe cumplir una propuesta para calificarse como conocimiento organizacional?",
+        "¿Cuál es el plazo máximo para actualizar documentos en Gestión del Conocimiento?"
+      ],
+      "answer": "<p>Síntesis operativa <strong>5W+2H</strong> del procedimiento oficial en <strong>6 fases</strong> de la <strong>NT N° 001-2025-PCM/SGP</strong> (págs. 13–17):</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Qué:</strong> Transformar el conocimiento tácito y explícito en activo organizacional mediante <strong>6 fases secuenciales</strong>: (1) <em>Acciones preparatorias</em>, (2) <em>Producción</em>, (3) <em>Calificación</em>, (4) <em>Almacenamiento</em>, (5) <em>Difusión</em> y (6) <em>Medición</em>.</li><li><strong>Por qué:</strong> Mitigar la pérdida de saber por alta rotación o débil comunicación, dar predictibilidad a las decisiones y mejorar procesos, bienes, servicios y regulaciones.</li><li><strong>Quién:</strong> <em>Modernización/UPP</em> + <em>RR.HH.</em> (Autodiagnóstico, Plan, plataformas, reconocimiento), <em>Máxima Autoridad</em> (aprueba documento normativo institucional), <em>Órganos de Línea</em> (Espacios Seguros y fuentes), <em>Equipo Multidisciplinario</em> (Calificación) y <em>TI</em> (plataformas digitales).</li><li><strong>Dónde:</strong> En toda entidad obligada según el Art. 3 del DS N° 054-2018-PCM, mediante medios físicos o virtuales (plataformas/repositorios institucionales y buzón de sugerencias).</li><li><strong>Cuándo:</strong> Las <em>Acciones preparatorias</em> deben culminar antes de iniciar <em>Producción</em>. Para actualizar documentos existentes, el plazo máximo institucional <strong>no debe exceder los 15 días calendario</strong> (pág. 15).</li><li><strong>Cómo:</strong> (1) Aplicar Autodiagnóstico (<em>Anexo 1</em>) y elaborar Plan (<em>Anexo 2</em>); (2) Mapear fuentes, abrir Espacios Seguros y relevar estudios/lecciones; (3) Calificar propuestas con los 6 criterios; (4) Formalizar/actualizar documentos o bases de datos; (5) Publicar y difundir; (6) Medir con fichas de indicadores (integrándolos a GxP si aplica).</li><li><strong>Cuánto / Criterios (6 concurrentes, pág. 15):</strong> (a) beneficio medible en la persona; (b) en tácito→explícito, resultado repetitivo y sostenible; (c) no contravenir normativa; (d) mejorar procesos/servicios o cerrar brechas; (e) no complejizar procesos; y (f) <strong>no incurrir en recursos adicionales</strong>. Además, medir como mínimo la mejora de procesos/servicios y del <em>clima laboral</em>.</li></ul>",
+      "quick_prompt": "¿Cómo implementar las 6 fases de Gestión del Conocimiento (NT N° 001-2025)?",
+      "skill_id": "skill_05_gestion_conocimiento",
+      "skill_title": "5. Gestión del Conocimiento"
+    },
+    {
+      "id": "node_007_b",
+      "category": "gestion_conocimiento",
+      "tier": "curated",
+      "page": 19,
+      "title": "Los 6 Anexos, Espacios Seguros y Comunidades de Práctica (NT N° 001-2025-PCM/SGP)",
+      "source": "NT N° 001-2025-PCM/SGP, Sección Anexos (Págs. 19–32)",
+      "pdf_path": "MARCO NORMATIVO SAMGP 2026/5. NT GESTION DEL CONOCIMIENTO/BL_GC-norma-tecnica-para-la-gestion-del-conocimiento-21-02-25-f-f.pdf",
+      "keywords": [
+        "anexos gestion del conocimiento",
+        "anexo 1 autodiagnostico",
+        "anexo 2 plan conocimiento",
+        "anexo 3 caja de herramientas",
+        "espacios seguros",
+        "30 a 45 minutos",
+        "8 servidores",
+        "comunidad de practica",
+        "anexo 4",
+        "anexo 5 documento normativo",
+        "anexo 6 buena practica"
+      ],
+      "question_patterns": [
+        "¿Cuáles son los 6 anexos de la Norma Técnica de Gestión del Conocimiento (NT N° 001-2025-PCM/SGP)?",
+        "¿Cómo deben funcionar los Espacios Seguros y las Comunidades de Práctica?"
+      ],
+      "answer": "<p>La <strong>NT N° 001-2025-PCM/SGP</strong> incluye <strong>6 anexos operativos</strong> (págs. 19–32):</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Anexo 1 — Autodiagnóstico (pág. 20):</strong> Instructivo y formato para medir el punto de partida organizacional (ej. calificación <em>0–9 Deficiente</em> y escalas superiores).</li><li><strong>Anexo 2 — Plan para la Gestión del Conocimiento (pág. 24):</strong> Elaborado por la oficina de Modernización sobre los resultados del autodiagnóstico.</li><li><strong>Anexo 3 — Caja de Herramientas (pág. 26):</strong> Incluye mapeo de fuentes, buzón de sugerencias y <strong>Espacios Seguros</strong> con reglas precisas: duración de <strong>30 a 45 minutos</strong>, tema publicado con antelación, reuniones que <strong>no se postergan</strong>, grupos de <strong>no más de 8 servidores</strong> y ambiente libre de juicios.</li><li><strong>Anexo 4 — Comunidad de Práctica (pág. 28):</strong> Mecanismo formal de coordinación permanente entre el ente rector y los actores de los tres niveles de gobierno para intercambiar buenas prácticas y lecciones aprendidas.</li><li><strong>Anexo 5 — Documento Normativo Institucional (pág. 30):</strong> Modelo aprobado por Resolución de la Máxima Autoridad Administrativa que regula los documentos internos.</li><li><strong>Anexo 6 — Ficha de Buena Práctica (pág. 32):</strong> Estructura mínima (título, información inicial, problema, territorio, servicio, proceso, entre otros).</li></ul>",
+      "quick_prompt": "¿Qué son los Espacios Seguros y los 6 anexos de Gestión del Conocimiento?",
+      "skill_id": "skill_05_gestion_conocimiento",
+      "skill_title": "5. Gestión del Conocimiento"
+    },
+    {
+      "id": "node_008_a",
+      "category": "innovacion_publica",
+      "tier": "curated",
+      "page": 20,
+      "title": "Guía Operativa 5W+2H: Cómo Presentar, Evaluar y Ejecutar Proyectos de Innovación Pública (NT N° 003-2025-PCM-SGP)",
+      "source": "NT N° 003-2025-PCM-SGP (RSGP N° 007-2025-PCM/SGP), Numeral 8.2 (Págs. 19–30)",
+      "pdf_path": "MARCO NORMATIVO SAMGP 2026/6. NT GESTION INNOVACIÓN PUBLICA/GIP_NT_innovacion_publicaf.pdf",
+      "keywords": [
+        "implementar innovacion publica",
+        "presentar iniciativa innovacion",
+        "evaluar fiip",
+        "15 dias habiles innovacion",
+        "rubrica anexo 2",
+        "puntaje 10 12",
+        "ciclos de trabajo 3 semanas",
+        "6 meses innovacion",
+        "portafolio anexo 5",
+        "solucion funcional pmv",
+        "reportes semestrales",
+        "5w2h innovacion",
+        "nt 003-2025"
+      ],
+      "question_patterns": [
+        "¿Cómo presentar, evaluar y ejecutar un proyecto de Innovación Pública según la NT N° 003-2025-PCM-SGP?",
+        "¿Cuál es el plazo y puntaje de evaluación de una Ficha de Iniciativa de Innovación Pública (FIIP)?",
+        "¿Cuánto duran los ciclos ágiles y el reporte del Portafolio de Innovación Pública?"
+      ],
+      "answer": "<p>Síntesis operativa <strong>5W+2H</strong> de las <strong>3 etapas oficiales</strong> de la <strong>NT N° 003-2025-PCM-SGP</strong> (págs. 19–30):</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Qué:</strong> Gestionar iniciativas de tipo <em>\"solución potencial o adaptable\"</em> o <em>\"por definir\"</em> hacia dos productos finales posibles: <strong>Prototipo de solución conceptualizada</strong> o <strong>Solución funcional (mínimo PMV)</strong>, registrados en el Portafolio Institucional (<em>Anexo 5</em>).</li><li><strong>Por qué:</strong> Resolver problemas públicos complejos mediante experimentación iterativa, evidencia y flexibilidad ágil orientada a las personas (PNMGP al 2030).</li><li><strong>Quién:</strong> Cualquier servidor, grupo o unidad presenta la FIIP; <em>Modernización/UPP</em> evalúa, emite opinión técnica y administra el Portafolio; <em>Máxima Autoridad Administrativa</em> aprueba, archiva o designa al equipo (<em>Facilitador Ágil</em> + <em>Ejecutores</em>); la unidad receptora implementa y mide el impacto.</li><li><strong>Dónde:</strong> En espacios seguros de experimentación (preferentemente físicos, pág. 17) y en el Portafolio Institucional administrado por Modernización (en AGROIDEAS publicado en la Sección 3 del Repositorio).</li><li><strong>Cuándo:</strong> Presentación de fichas en cualquier oportunidad; evaluación por Modernización en máximo <strong>15 días hábiles</strong> (pág. 22); planificación general recomendada de <strong>mínimo 6 meses</strong> en ciclos cortos de <strong>mínimo 3 semanas</strong> (pág. 25); informes del Portafolio a la Máxima Autoridad con frecuencia <strong>semestral</strong> (pág. 16 y 17).</li><li><strong>Cómo:</strong> <em>Etapa 1 (8.2.1):</em> Presentar FIIP (<em>Anexo 1</em>) → evaluar con rúbrica (<em>Anexo 2</em>) y actas (<em>Anexo 3</em>) → opinión técnica (<em>Anexo 4</em>) → aprobación/archivo y registro (<em>Anexo 5</em>). <em>Etapa 2 (8.2.2):</em> Planificar ciclos (<em>Anexo 6</em>), seguimiento ágil (<em>Anexo 7</em>), iterar aprendizajes (<em>Anexo 8</em>) y aprobar producto final + informe de cierre. <em>Etapa 3 (8.2.3):</em> Medir indicadores de resultado y de gestión (<em>Anexo 10</em>).</li><li><strong>Cuánto / Criterios (Rúbrica Anexo 2, 3–12 puntos):</strong> <strong>10–12 pts</strong> = Recomendable para aprobación; <strong>7–9 pts</strong> = Aprobación sujeta a ajustes; <strong>3–6 pts</strong> = Requiere replanteamiento.</li></ul>",
+      "quick_prompt": "¿Cómo presentar, evaluar y ejecutar un proyecto de Innovación Pública (NT N° 003-2025)?",
+      "skill_id": "skill_06_innovacion_publica",
+      "skill_title": "6. Innovación Pública"
+    },
+    {
+      "id": "node_008_b",
+      "category": "innovacion_publica",
+      "tier": "curated",
+      "page": 15,
+      "title": "Gobernanza, Roles Ágiles y Catálogo de los 10 Anexos de Innovación Pública (NT N° 003-2025-PCM-SGP)",
+      "source": "NT N° 003-2025-PCM-SGP, Numeral 8.1 y Sección X Anexos (Págs. 15–18 y 31–42)",
+      "pdf_path": "MARCO NORMATIVO SAMGP 2026/6. NT GESTION INNOVACIÓN PUBLICA/GIP_NT_innovacion_publicaf.pdf",
+      "keywords": [
+        "roles innovacion publica",
+        "facilitador agil",
+        "ejecutores innovacion",
+        "anexos innovacion publica",
+        "anexo 1 fiip",
+        "anexo 3 acta",
+        "anexo 4 reporte evaluacion",
+        "anexo 6 ciclos",
+        "anexo 7 seguimiento agil",
+        "anexo 10 ficha evaluacion",
+        "laboratorio de innovacion"
+      ],
+      "question_patterns": [
+        "¿Qué roles ágiles y anexos contempla la NT N° 003-2025-PCM-SGP?",
+        "¿Cuál es la función del Facilitador Ágil y de los Ejecutores en un proyecto de innovación?"
+      ],
+      "answer": "<p>La <strong>NT N° 003-2025-PCM-SGP</strong> articula roles de gobernanza (Numeral 8.1, págs. 15–18) y <strong>10 anexos</strong> (págs. 31–42):</p><p class='mt-2'><strong>Roles clave de ejecución ágil (pág. 23):</strong></p><ul class='list-disc pl-5 mt-1.5 space-y-1'><li><strong>Facilitador Ágil:</strong> Aclara y promueve las rutinas ágiles, detecta restricciones que bloquean tareas y las reporta al punto focal de Modernización.</li><li><strong>Ejecutores:</strong> Servidores autoorganizados responsables de la entrega progresiva de avances, análisis, diseño, desarrollo y prototipado en cada ciclo.</li><li><strong>Laboratorio / Equipo de Innovación:</strong> Cuando existe, opera en espacios seguros y reporta semestralmente a Modernización.</li></ul><p class='mt-2'><strong>Mapa de Anexos (1–10):</strong> <em>1</em> Ficha de Iniciativa (FIIP) · <em>2</em> Criterios y rúbrica (3–12 pts) · <em>3</em> Acta de coordinación técnica · <em>4</em> Reporte de evaluación · <em>5</em> Estructura base del Portafolio · <em>6</em> Planificación por ciclos · <em>7</em> Tablero de seguimiento ágil (Por hacer / En progreso / En revisión / Completado) · <em>8</em> Matriz de aprendizajes/retrospectiva (referencial) · <em>9</em> Referencial de cierre · <em>10</em> Ficha de evaluación e indicadores (ref. Guía CEPLAN RPCD N° 0046-2024).</p>",
+      "quick_prompt": "¿Qué roles ágiles y anexos establece la NT de Innovación Pública (NT N° 003-2025)?",
+      "skill_id": "skill_06_innovacion_publica",
+      "skill_title": "6. Innovación Pública"
+    },
+    {
+      "id": "node_028",
+      "category": "estructura_agroideas",
+      "tier": "curated",
+      "page": 6,
+      "title": "Guía Operativa 5W+2H: Articulación del SAMGP y Gestión de Incentivos en la Estructura Funcional de AGROIDEAS (MOP RM N° 0188-2025-MIDAGRI)",
+      "source": "MOP AGROIDEAS (RM N° 0188-2025-MIDAGRI), Arts. 6–32, Tabla N° 1 y Anexos 01–03 (Págs. 2–21)",
+      "pdf_path": "MARCO NORMATIVO SAMGP 2026/10. Estructura Funcional AGROIDEAS/DG-MOP-AGROIDEAS.pdf",
+      "keywords": [
+        "articulacion samgp agroideas",
+        "quien lidera modernizacion en agroideas",
+        "responsable procesos calidad conocimiento innovacion agroideas",
+        "mapa unidades samgp mop",
+        "5w2h agroideas",
+        "gobernanza interna agroideas",
+        "quien aprueba mapa procesos agroideas"
+      ],
+      "question_patterns": [
+        "¿Cómo se articula el SAMGP en la estructura funcional de AGROIDEAS según el MOP (RM N° 0188-2025-MIDAGRI)?",
+        "¿Qué unidad de AGROIDEAS lidera procesos, calidad, conocimiento, innovación y TIC?"
+      ],
+      "answer": "<p>Síntesis operativa <strong>5W+2H</strong> que vincula las Normas Técnicas del <strong>SAMGP</strong> con las unidades del <strong>MOP vigente de AGROIDEAS (RM N° 0188-2025-MIDAGRI)</strong>:</p><ul class='list-disc pl-5 mt-2 space-y-1.5'><li><strong>Qué:</strong> Alinear la operación de los <strong>13 procesos Nivel 0</strong> (PE01–PE03, PM01–PM03, PS01–PS07) y los <strong>5 tipos de incentivos</strong> (DS N° 011-2024-MIDAGRI) con los sistemas administrativos de modernización, planeamiento, presupuesto, TIC y control interno.</li><li><strong>Por qué:</strong> Evitar duplicidad de funciones, asegurar trazabilidad jurídica y presupuestal (Pliego 013) y entregar incentivos competitivos a pequeños y medianos productores agrarios.</li><li><strong>Quién (Mapeo funcional de roles):</strong> <em>Consejo Directivo</em> (8 miembros: crea incentivos y aprueba planes de negocio) · <em>Dirección Ejecutiva</em> (Máxima Autoridad administrativa: aprueba Mapa de Procesos, directivas, Portafolio de Innovación y designa equipos) · <em>UPP</em> (Unidad de Modernización: PE01/PE02, procesos, calidad, conocimiento, innovación, simplificación, POI y MOP) · <em>USE</em> (PE03: seguimiento, indicadores y evaluación ex post) · <em>UA</em> (PS01–PS05: abastecimiento, finanzas, RR.HH./PDP, TIC/transformación digital, archivo y atención ciudadana) · <em>UAJ</em> (PS07: visado legal y convenios) · <em>UPDC, UN y URIE</em> (PM01–PM03: diseño de incentivos, evaluación/desembolsos y reconversión) · <em>25 Unidades Regionales</em> (campo y elegibilidad).</li><li><strong>Dónde:</strong> Sede central (dirección, asesoramiento, apoyo y línea) y ámbito nacional desconcentrado en las <strong>25 Unidades Regionales</strong> (24 departamentos más <strong>VRAEM</strong>, Anexo N° 03).</li><li><strong>Cuándo:</strong> Se aplica de forma continua bajo el MOP aprobado el <strong>23/05/2025</strong> (que derogó la RM N° 0128-2020-MINAGRI y la RM N° 0191-2020-MINAGRI), respetando los ciclos de cada Norma Técnica (procesos ≤1 año, calidad anual, innovación semestral).</li><li><strong>Cómo:</strong> Las unidades de línea y regionales ejecutan y generan evidencias de servicio; <em>UPP</em> brinda asistencia técnica, opinión previa y custodia documental; <em>UA</em> asegura soporte TIC, talento y atención ciudadana; <em>UAJ</em> otorga respaldo legal; <em>Dirección Ejecutiva</em> aprueba y <em>USE</em> evalúa resultados.</li><li><strong>Cuánto / Criterios:</strong> Los topes financieros y porcentajes aplican exclusivamente a los incentivos del DS N° 011-2024-MIDAGRI (Asociatividad 0.5 UIT; Gestión Empresarial hasta 12 UIT/año; Adopción de Tecnología hasta 4 UIT/prod. y 300 UIT/OA; Formas Asociativas 30 UIT).</li></ul>",
+      "quick_prompt": "¿Cómo se articula el SAMGP en la estructura funcional de AGROIDEAS (MOP RM N° 0188-2025)?",
+      "skill_id": "skill_10_estructura_agroideas",
+      "skill_title": "10. Estructura Funcional AGROIDEAS"
     },
     {
       "id": "node_016",

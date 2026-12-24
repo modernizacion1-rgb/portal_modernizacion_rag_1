@@ -1,14 +1,14 @@
 {
   "metadata": {
     "title": "Enrutador Progresivo de Skills Normativas SAMGP 2026",
-    "version": "2026.10",
+    "version": "2026.11",
     "last_updated": "2026-12-24",
     "total_modules": 11,
     "pdfs_on_disk": 95,
     "unique_pdfs": 94,
     "deduplicated_pdfs": 1,
     "scanned_metadata_pdfs": 11,
-    "total_nodes": 2300
+    "total_nodes": 2308
   },
   "categories": [
     {
@@ -207,7 +207,7 @@
         "indicadores de proceso"
       ],
       "sources_count": 17,
-      "total_nodes": 168,
+      "total_nodes": 169,
       "decision_rules_preview": [
         "La NT N° 002-2025-PCM/SGP deroga la NT N° 001-2018-PCM/SGP (RSGP N° 006-2018) y otorga hasta 180 días hábiles de adecuación.",
         "El ciclo oficial de Gestión por Procesos consta de 4 fases: (1) Identificación, (2) Implementación, (3) Evaluación y (4) Mejora de productos y procesos."
@@ -238,10 +238,10 @@
         "ntc"
       ],
       "sources_count": 4,
-      "total_nodes": 42,
+      "total_nodes": 44,
       "decision_rules_preview": [
-        "La Norma Técnica GCS exige estandarizar protocolos de atención en canales presenciales, telefónicos y virtuales.",
-        "Medir periódicamente la satisfacción ciudadana y gestionar reclamos como insumo directo de mejora continua."
+        "La NT N° 001-2022-PCM-SGP (RSGP N° 011-2022-PCM/SGP) regula la evaluación y mejora de bienes y servicios públicos en 2 fases de 4 pasos cada una: (1) Evaluación y (2) Mejora (págs. 8 y 13).",
+        "Gobernanza GCS (págs. 5–6): Titular (recursos), Máxima Autoridad Administrativa (prioriza y designa Equipo Evaluador independiente), Modernización/UPP (asistencia técnica y conformidad), Responsable de Mejoras (unidad prestadora) y SGP-SSCS (seguimiento y conformidad)."
       ]
     },
     {
@@ -271,10 +271,10 @@
         "elaboracion web"
       ],
       "sources_count": 5,
-      "total_nodes": 82,
+      "total_nodes": 84,
       "decision_rules_preview": [
-        "La RSGP N° 001-2025-PCM/SGP regula la captura y transferencia del conocimiento explícito y tácito institucional.",
-        "Estructurar las intervenciones en 4 fases: Identificación, Captura y Creación, Organización y Almacenamiento, Transferencia y Difusión."
+        "La NT N° 001-2025-PCM/SGP (RSGP N° 001-2025-PCM/SGP) estructura la implementación en 6 fases oficiales: Acciones preparatorias, Producción, Calificación, Almacenamiento, Difusión y Medición (págs. 13–17).",
+        "Antes de iniciar Producción deben culminarse las Acciones Preparatorias: Autodiagnóstico (Anexo 1), Plan de Gestión del Conocimiento (Anexo 2), Comunidades de Práctica (Anexo 4), Documento Normativo Institucional (Anexo 5), plataformas, buzón y protocolos de reconocimiento."
       ]
     },
     {
@@ -304,10 +304,10 @@
         "design thinking"
       ],
       "sources_count": 15,
-      "total_nodes": 231,
+      "total_nodes": 233,
       "decision_rules_preview": [
-        "La RSGP N° 007-2025-PCM/SGP ordena el ciclo de innovación pública: empatía/definición, ideación/co-creación, prototipado/pilotaje y escalamiento.",
-        "Emplear el Toolkit de Innovación y los Anexos referenciales 1–10 para diseñar y validar proyectos en entornos seguros antes de institucionalizarlos."
+        "La NT N° 003-2025-PCM-SGP (RSGP N° 007-2025-PCM/SGP) organiza la implementación en 3 etapas: (1) Presentación y evaluación de iniciativas, (2) Ejecución ágil de proyectos y (3) Evaluación de resultados y de la gestión (págs. 19–30).",
+        "Tipos de iniciativa y productos finales: las iniciativas pueden ser 'solución potencial o adaptable' o 'por definir' (pág. 20); los productos finales son 'Prototipo de solución conceptualizada' o 'Solución funcional / PMV' (pág. 24)."
       ]
     },
     {
@@ -522,7 +522,7 @@
         "funciones generales agroideas"
       ],
       "sources_count": 4,
-      "total_nodes": 54,
+      "total_nodes": 55,
       "decision_rules_preview": [
         "AGROIDEAS se creó con el DL N° 1077 y tiene vigencia permanente (Tercera DCF de la Ley N° 31071); desde la Ley N° 31922 toda referencia a 'pagos' se entiende como 'incentivos'.",
         "Por DS N° 098-2021-PCM es un Programa dependiente del MIDAGRI (supervisado por DVDAFIR) y Unidad Ejecutora del Pliego 013; se rige por su MOP y no por un ROF."

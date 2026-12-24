@@ -144,4 +144,20 @@ Cada una de las **10 Macro-Skills** (`skill_00` a `skill_09`) replica lo mejor d
 
 ---
 
+## 7. Enriquecimiento Estratificado Flexible `5W+2H` (`v2026.11` — Ola 1)
+
+Para responder con rigor práctico a consultas de implementación sin alterar la evidencia literal de los documentos oficiales, se adoptó una **estrategia modular por olas**:
+
+- **Principio de inmutabilidad:** Los **`2,259` nodos extraídos** directamente de los PDFs permanecen intactos como sustento jurídico con sus enlaces exactos `#page=N`.
+- **Modelo `5W+2H` flexible y sin alucinación:** Las dimensiones (*Qué, Por qué, Quién, Dónde, Cuándo, Cómo, Cuánto/Criterios*) se aplican únicamente cuando la norma las respalda explícitamente, omitiendo costos o plazos inexistentes en la fuente.
+- **Ola 1 completada (`v2026.11` — `49` nodos curados / `2,308` nodos totales):**
+  - **M3 Gestión por Procesos (`NT N° 002-2025-PCM/SGP`):** `+1` guía operativa `5W+2H` (`node_005_c`: Anexos 1–8, revisión ≤1 año, Doble Diamante).
+  - **M4 Calidad de Servicios (`NT N° 001-2022-PCM-SGP`):** `node_006` alineado + `+2` nodos (`node_006_a` roles, `node_006_b` guía `5W+2H` de 2 fases × 4 pasos, Cuadro N° 1 ≤80%, periodicidad anual).
+  - **M5 Gestión del Conocimiento (`NT N° 001-2025-PCM/SGP`):** `node_007` alineado a **6 fases oficiales** + `+2` nodos (`node_007_a` guía `5W+2H`, 6 criterios concurrentes, ≤15 días calendario; `node_007_b` 6 Anexos, Espacios Seguros 30–45 min ≤8 servidores).
+  - **M6 Innovación Pública (`NT N° 003-2025-PCM-SGP`):** `node_008` alineado a **3 etapas** + `+2` nodos (`node_008_a` guía `5W+2H`, 15 días hábiles FIIP, rúbrica 3–12 pts, ciclos ≥3 sem./≥6 meses, reportes semestrales; `node_008_b` Facilitador Ágil/Ejecutores y Anexos 1–10).
+  - **M10 Estructura Funcional AGROIDEAS (`MOP RM N° 0188-2025-MIDAGRI`):** `+1` matriz `5W+2H` (`node_028`) de articulación entre SAMGP, 13 procesos Nivel 0 y 25 Unidades Regionales.
+- **Ola 2 planificada:** Módulos restantes (`M0` Marco General, `M1` PNMGP 2030, `M2` Reglamento SAMGP, `M7` Organización del Estado, `M8` Instructivos Operativos y `M9` Inteligencia Artificial).
+
+---
+
 *Unidad de Planeamiento y Presupuesto (UPP) - AGROIDEAS | Modernización del Estado 2026*

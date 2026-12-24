@@ -742,6 +742,7 @@
                             <div>
                                 <strong class="block font-bold">Mecanismo de Resiliencia Activado (Fallback Local)</strong>
                                 No se pudo conectar con Google Gemini en vivo. El sistema respondió automáticamente desde las Skills locales sin interrupción.
+                                ${st.fallbackReason ? `<span class="block mt-1 text-[11px] text-amber-800/90 font-medium">Motivo: ${escapeHtml(st.fallbackReason)}</span>` : ''}
                             </div>
                         </div>` : '';
 

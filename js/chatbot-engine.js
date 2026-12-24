@@ -32,7 +32,7 @@ const MAX_HISTORY_TURNS = 10;
 const MAX_QUERY_CHARS = 1000;
 const GEMINI_TIMEOUT_MS = 45000;
 // Pega aquí la URL de implementación del Proxy Seguro en Google Apps Script (termina en /exec)
-const DEFAULT_GEMINI_PROXY_URL = 'https://script.google.com/macros/s/AKfycbyjJGIxa8ViC-ImtCojhaq3guFxuFeLufVkm4tIfLYBmaQhRxfgMLlP_18s1z3KeWJ0OA/exec';
+const DEFAULT_GEMINI_PROXY_URL = 'https://script.google.com/macros/s/AKfycbw3PGIsWo_hDg4o-pQm_S_RQYXMtjO5Zc5d_t5ANFouIO5xS7LXNLxay83ahQjWHWxVlQ/exec';
 
 const FOLLOWUP_CONNECTORS_REGEX = /^(y\s+|pero\s+|ademas\s+|tambien\s+|cual(?:es)?\s+es\s+el\s+plazo|cual(?:es)?\s+son\s+(?:los\s+)?(?:requisitos|plazos|anexos|pasos)|que\s+(?:anexos|plazos|requisitos|norma)|dame\s+un\s+ejemplo|mas\s+detalle|profundiza|explicalo|como\s+se\s+aplica)/i;
 

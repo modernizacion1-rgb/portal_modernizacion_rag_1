@@ -31,6 +31,8 @@ const STOPWORDS = new Set([
 const MAX_HISTORY_TURNS = 10;
 const MAX_QUERY_CHARS = 1000;
 const GEMINI_TIMEOUT_MS = 25000;
+// Pega aquí la URL de implementación del Proxy Seguro en Google Apps Script (termina en /exec)
+const DEFAULT_GEMINI_PROXY_URL = 'https://script.google.com/macros/s/AKfycbyjJGIxa8ViC-ImtCojhaq3guFxuFeLufVkm4tIfLYBmaQhRxfgMLlP_18s1z3KeWJ0OA/exec';
 
 const FOLLOWUP_CONNECTORS_REGEX = /^(y\s+|pero\s+|ademas\s+|tambien\s+|cual(?:es)?\s+es\s+el\s+plazo|cual(?:es)?\s+son\s+(?:los\s+)?(?:requisitos|plazos|anexos|pasos)|que\s+(?:anexos|plazos|requisitos|norma)|dame\s+un\s+ejemplo|mas\s+detalle|profundiza|explicalo|como\s+se\s+aplica)/i;
 
@@ -63,10 +65,12 @@ class SAMGPChatbotEngine {
         this.allSkillsLoaded = false;
         this.lastTurnContext = null;
         this.history = [];
+        this.proxyUrl = DEFAULT_GEMINI_PROXY_URL;
         this.settings = {
-            useLiveLLM: false,
+            useLiveLLM: true,
             geminiApiKey: '',
-            activeCategory: 'all'
+            activeCategory: 'all',
+            proxyDefaultApplied: true
         };
         this.isInitialized = false;
     }
@@ -129,7 +133,14 @@ class SAMGPChatbotEngine {
         try {
             const saved = localStorage.getItem(this.STORAGE_KEYS.SETTINGS);
             if (saved) {
-                this.settings = { ...this.settings, ...JSON.parse(saved) };
+                const parsed = JSON.parse(saved);
+                this.settings = { ...this.settings, ...parsed };
+                // Migración única para usuarios previos: activar modo Gemini por defecto vía Proxy Seguro
+                if (!parsed.proxyDefaultApplied) {
+                    this.settings.useLiveLLM = true;
+                    this.settings.proxyDefaultApplied = true;
+                    this.safeSetStorage(this.STORAGE_KEYS.SETTINGS, this.settings);
+                }
             }
         } catch (e) {
             console.error('Error cargando ajustes:', e);
@@ -137,8 +148,31 @@ class SAMGPChatbotEngine {
     }
 
     saveSettings(newSettings) {
-        this.settings = { ...this.settings, ...newSettings };
+        this.settings = { ...this.settings, ...newSettings, proxyDefaultApplied: true };
         this.safeSetStorage(this.STORAGE_KEYS.SETTINGS, this.settings);
+    }
+
+    getActiveProxyUrl() {
+        return String(this.proxyUrl || '').trim();
+    }
+
+    setGeminiProxyUrl(url) {
+        this.proxyUrl = String(url || '').trim();
+    }
+
+    getLiveModeInfo() {
+        const hasPersonalKey = Boolean(this.settings.geminiApiKey && this.settings.geminiApiKey.trim() !== '');
+        const hasProxy = Boolean(this.getActiveProxyUrl());
+        if (!this.settings.useLiveLLM) {
+            return { hasProxy, hasPersonalKey, mode: 'local_only' };
+        }
+        if (hasPersonalKey) {
+            return { hasProxy, hasPersonalKey, mode: 'personal_key' };
+        }
+        if (hasProxy) {
+            return { hasProxy, hasPersonalKey, mode: 'institutional_proxy' };
+        }
+        return { hasProxy, hasPersonalKey, mode: 'local_only' };
     }
 
     loadHistory() {
@@ -384,41 +418,66 @@ class SAMGPChatbotEngine {
         }).filter(item => item.parts[0].text.length > 0);
     }
 
-    parseGeminiStructuredOutput(rawText, originalQuery, fallbackKeyPoint, fallbackTip, continuedContextLabel = null) {
+    parseGeminiStructuredOutput(rawText, originalQuery, fallbackKeyPoint, fallbackTip, continuedContextLabel = null, fallbackMainResponse = '') {
         const cleaned = String(rawText || '')
             .trim()
             .replace(/^```(?:json)?\s*/i, '')
             .replace(/\s*```$/i, '')
             .trim();
+        const safeFallbackMain = String(fallbackMainResponse || '').trim();
 
-        try {
-            const parsed = JSON.parse(cleaned);
-            if (parsed && typeof parsed === 'object' && (parsed.main_response || parsed.key_point)) {
-                const status = parsed.status === 'no_data' ? 'no_data' : 'success';
-                return this.buildStructuredResponse({
-                    status,
-                    epistemicHeader: status === 'no_data'
-                        ? 'No encontré una regla explícita directa, pero aquí tienes el análisis:'
-                        : 'Información normativa oficial:',
-                    keyPoint: parsed.key_point || fallbackKeyPoint,
-                    mainResponse: parsed.main_response || `<p>${parsed.key_point || ''}</p>`,
-                    practicalTip: parsed.practical_tip || fallbackTip,
-                    originalQuery,
-                    canEscalate: status === 'no_data',
-                    usedLiveLLM: true,
-                    fallbackTriggered: false,
-                    continuedContextLabel
-                });
+        if (cleaned) {
+            try {
+                const parsed = JSON.parse(cleaned);
+                if (parsed && typeof parsed === 'object' && (parsed.main_response || parsed.key_point)) {
+                    const status = parsed.status === 'no_data' ? 'no_data' : 'success';
+                    const parsedMain = String(parsed.main_response || '').trim();
+                    const resolvedMain = parsedMain
+                        || safeFallbackMain
+                        || `<p>${parsed.key_point || ''}</p>`;
+                    const structured = this.buildStructuredResponse({
+                        status,
+                        epistemicHeader: status === 'no_data'
+                            ? 'No encontré una regla explícita directa, pero aquí tienes el análisis:'
+                            : 'Información normativa oficial:',
+                        keyPoint: parsed.key_point || fallbackKeyPoint,
+                        mainResponse: resolvedMain,
+                        practicalTip: parsed.practical_tip || fallbackTip,
+                        originalQuery,
+                        canEscalate: status === 'no_data',
+                        usedLiveLLM: true,
+                        fallbackTriggered: false,
+                        continuedContextLabel
+                    });
+                    if (!parsedMain && safeFallbackMain) {
+                        structured.rescuedFromLocalNode = true;
+                    }
+                    return structured;
+                }
+            } catch (_) {
+                // Degradación elegante si el modelo no retornó JSON válido
             }
-        } catch (_) {
-            // Degradación elegante si el modelo no retornó JSON válido
+
+            return this.buildStructuredResponse({
+                status: 'success',
+                epistemicHeader: 'Información normativa oficial:',
+                keyPoint: fallbackKeyPoint,
+                mainResponse: cleaned,
+                practicalTip: fallbackTip,
+                originalQuery,
+                canEscalate: false,
+                usedLiveLLM: true,
+                fallbackTriggered: false,
+                continuedContextLabel
+            });
         }
 
-        return this.buildStructuredResponse({
+        // Respaldo ante candidato vacío del modelo: usar el nodo oficial topNodes[0].node.answer
+        const structured = this.buildStructuredResponse({
             status: 'success',
             epistemicHeader: 'Información normativa oficial:',
             keyPoint: fallbackKeyPoint,
-            mainResponse: String(rawText || '<p>No se obtuvo respuesta detallada del modelo en vivo.</p>'),
+            mainResponse: safeFallbackMain || '<p>No se obtuvo respuesta detallada del modelo en vivo.</p>',
             practicalTip: fallbackTip,
             originalQuery,
             canEscalate: false,
@@ -426,6 +485,10 @@ class SAMGPChatbotEngine {
             fallbackTriggered: false,
             continuedContextLabel
         });
+        if (safeFallbackMain) {
+            structured.rescuedFromLocalNode = true;
+        }
+        return structured;
     }
 
     formatMessageForClipboard(msg) {
@@ -903,9 +966,11 @@ class SAMGPChatbotEngine {
                 return { userMsg, aiMsg };
             }
 
-            // Modo Gemini API en vivo con grounding progresivo + historial multi-turno stateless
+            // Modo Gemini API en vivo (Proxy Institucional por defecto o clave personal opcional)
             let fallbackTriggered = false;
-            if (this.settings.useLiveLLM && this.settings.geminiApiKey && this.settings.geminiApiKey.trim() !== '') {
+            const hasPersonalKey = Boolean(this.settings.geminiApiKey && this.settings.geminiApiKey.trim() !== '');
+            const hasProxy = Boolean(this.getActiveProxyUrl());
+            if (this.settings.useLiveLLM && (hasPersonalKey || hasProxy)) {
                 try {
                     const topNodes = retrieved.filter(r => r.score >= 2.0).slice(0, 4);
                     const llmResult = await this.callGeminiAPI(cleanUserText, topNodes, loadedSkills, glossaryMatches, continuedContextLabel);
@@ -997,33 +1062,143 @@ class SAMGPChatbotEngine {
         return candidates;
     }
 
-    async callGeminiAPI(userPrompt, topNodes, loadedSkills = [], glossaryMatches = [], continuedContextLabel = null) {
-        const apiKey = this.settings.geminiApiKey.trim();
-        const endpoints = this.getGeminiEndpoints(apiKey);
-
-        const primaryCategory = topNodes[0]?.node?.category;
+    buildGroundingPacket(topNodes, loadedSkills = [], glossaryMatches = []) {
+        const primaryNode = topNodes[0]?.node;
+        const primaryCategory = primaryNode?.category;
         const primarySkill = loadedSkills.find(s => s.skill_meta?.category === primaryCategory);
-        const fallbackKeyPoint = topNodes[0]?.node?.key_point
+
+        const fallbackKeyPoint = primaryNode?.key_point
             || primarySkill?.decision_rules?.[0]
-            || topNodes[0]?.node?.title
+            || primaryNode?.title
             || '';
-        const fallbackTip = topNodes[0]?.node?.practical_tip
+        const fallbackTip = primaryNode?.practical_tip
             || primarySkill?.decision_rules?.[1]
             || CATEGORY_PRACTICAL_TIPS[primaryCategory]
             || CATEGORY_PRACTICAL_TIPS.default;
+        const fallbackMainResponse = String(primaryNode?.answer || '').trim();
 
-        const rulesText = primarySkill?.decision_rules?.length
-            ? `REGLAS DE DECISIÓN (${primarySkill.skill_meta.name}):\n- ${primarySkill.decision_rules.join('\n- ')}\n\n`
+        const decisionRules = (primarySkill?.decision_rules || [])
+            .slice(0, 8)
+            .map(r => String(r || '').trim().slice(0, 400))
+            .filter(Boolean);
+
+        const glossary = (glossaryMatches || [])
+            .slice(0, 5)
+            .map(g => `${g.term}: ${g.definition} (${g.source})`.slice(0, 450));
+
+        const nodes = (topNodes || [])
+            .slice(0, 4)
+            .map(item => ({
+                source: String(item.node?.source || '').trim().slice(0, 220),
+                page: item.node?.page || null,
+                body: this.stripHtml(item.node?.answer || '').slice(0, 2200)
+            }))
+            .filter(n => n.source && n.body);
+
+        return {
+            skillName: String(primarySkill?.skill_meta?.name || '').trim(),
+            decisionRules,
+            glossary,
+            nodes,
+            fallbackKeyPoint,
+            fallbackTip,
+            fallbackMainResponse
+        };
+    }
+
+    async callGeminiAPI(userPrompt, topNodes, loadedSkills = [], glossaryMatches = [], continuedContextLabel = null) {
+        const grounding = this.buildGroundingPacket(topNodes, loadedSkills, glossaryMatches);
+        const historyTurns = this.buildGeminiHistory();
+        const personalKey = String(this.settings.geminiApiKey || '').trim();
+        const proxyUrl = this.getActiveProxyUrl();
+
+        let generatedRaw = '';
+        if (personalKey) {
+            generatedRaw = await this.callGeminiDirectAPI(personalKey, userPrompt, grounding, historyTurns);
+        } else if (proxyUrl) {
+            generatedRaw = await this.callGeminiProxyAPI(proxyUrl, userPrompt, grounding, historyTurns);
+        } else {
+            throw new Error('No hay proveedor Gemini configurado (ni clave personal ni Proxy institucional).');
+        }
+
+        const structured = this.parseGeminiStructuredOutput(
+            generatedRaw,
+            userPrompt,
+            grounding.fallbackKeyPoint,
+            grounding.fallbackTip,
+            continuedContextLabel,
+            grounding.fallbackMainResponse
+        );
+
+        return {
+            structured,
+            text: structured.main_response,
+            sources: topNodes.map(i => ({
+                title: i.node.source,
+                category: i.node.category,
+                page: i.node.page || null,
+                skill_title: i.node.skill_title || null,
+                pdf_path: this.formatPdfLink(i.node.pdf_path, i.node.page)
+            }))
+        };
+    }
+
+    async callGeminiProxyAPI(proxyUrl, userPrompt, grounding, historyTurns) {
+        const payload = {
+            query: userPrompt,
+            history: historyTurns,
+            context: {
+                skillName: grounding.skillName,
+                decisionRules: grounding.decisionRules,
+                glossary: grounding.glossary,
+                nodes: grounding.nodes
+            }
+        };
+
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), GEMINI_TIMEOUT_MS);
+
+        try {
+            const response = await fetch(proxyUrl, {
+                method: 'POST',
+                headers: {
+                    // text/plain evita preflight CORS OPTIONS con Google Apps Script Web App
+                    'Content-Type': 'text/plain;charset=utf-8'
+                },
+                body: JSON.stringify(payload),
+                redirect: 'follow',
+                signal: controller.signal
+            });
+
+            if (!response.ok) {
+                throw new Error(`Proxy Gemini HTTP status ${response.status}`);
+            }
+
+            const data = await response.json();
+            if (!data || !data.ok) {
+                throw new Error((data && data.error) || 'Respuesta inválida del Proxy Gemini');
+            }
+
+            return typeof data.text === 'string' ? data.text : '';
+        } finally {
+            clearTimeout(timeoutId);
+        }
+    }
+
+    async callGeminiDirectAPI(apiKey, userPrompt, grounding, historyTurns) {
+        const endpoints = this.getGeminiEndpoints(apiKey);
+
+        const rulesText = grounding.decisionRules.length
+            ? `REGLAS DE DECISIÓN (${grounding.skillName}):\n- ${grounding.decisionRules.join('\n- ')}\n\n`
             : '';
 
-        const glossaryText = glossaryMatches.length
-            ? `GLOSARIO RELEVANTE:\n${glossaryMatches.map(g => `- ${g.term}: ${g.definition} (${g.source})`).join('\n')}\n\n`
+        const glossaryText = grounding.glossary.length
+            ? `GLOSARIO RELEVANTE:\n${grounding.glossary.map(g => `- ${g}`).join('\n')}\n\n`
             : '';
 
-        const nodesText = topNodes.map((item, idx) => {
-            const cleanBody = this.stripHtml(item.node.answer || '');
-            const pageInfo = item.node.page ? ` [Pág. ${item.node.page}]` : '';
-            return `--- FUENTE ${idx + 1}: ${item.node.source}${pageInfo} ---\n${cleanBody}\n`;
+        const nodesText = grounding.nodes.map((node, idx) => {
+            const pageInfo = node.page ? ` [Pág. ${node.page}]` : '';
+            return `--- FUENTE ${idx + 1}: ${node.source}${pageInfo} ---\n${node.body}\n`;
         }).join('\n');
 
         const systemPrompt = `Eres el Asistente Virtual Especializado del Sistema Administrativo de Modernización de la Gestión Pública (SAMGP), Instructivos Operativos AGROIDEAS y Marco de Inteligencia Artificial del Perú (AGROIDEAS - MIDAGRI).
@@ -1041,7 +1216,6 @@ Devuelve ÚNICAMENTE un objeto JSON válido con esta estructura exacta (sin text
 ${rulesText}${glossaryText}CONTEXTO RECUPERADO:
 ${nodesText}`;
 
-        const historyTurns = this.buildGeminiHistory();
         const contents = [
             ...historyTurns,
             { role: 'user', parts: [{ text: userPrompt }] }
@@ -1101,26 +1275,8 @@ ${nodesText}`;
             clearTimeout(timeoutId);
         }
 
-        const generatedRaw = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-        const structured = this.parseGeminiStructuredOutput(
-            generatedRaw,
-            userPrompt,
-            fallbackKeyPoint,
-            fallbackTip,
-            continuedContextLabel
-        );
-
-        return {
-            structured,
-            text: structured.main_response,
-            sources: topNodes.map(i => ({
-                title: i.node.source,
-                category: i.node.category,
-                page: i.node.page || null,
-                skill_title: i.node.skill_title || null,
-                pdf_path: this.formatPdfLink(i.node.pdf_path, i.node.page)
-            }))
-        };
+        const parts = data?.candidates?.[0]?.content?.parts || [];
+        return parts.map(p => (p && typeof p.text === 'string' ? p.text : '')).join('');
     }
 
     exportChatAsText() {

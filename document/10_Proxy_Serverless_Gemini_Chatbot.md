@@ -8,7 +8,7 @@
 
 ## 1. Propósito y Análisis de Seguridad (OWASP Top 10:2025)
 
-El Portal de Modernización se despliega en **GitHub Pages** (100% estático). Cuando el Asistente Virtual necesita sintetizar respuestas en vivo con **Google Gemini** sobre el contexto recuperado por las **10 Skills Normativas**, **no es seguro**:
+El Portal de Modernización se despliega en **GitHub Pages** (100% estático). Cuando el Asistente Virtual necesita sintetizar respuestas en vivo con **Google Gemini** sobre el contexto recuperado por las **11 Skills Normativas (`0.` a `10.`)**, **no es seguro**:
 
 - ❌ Incrustar la clave API (`AIza...` o `AQ....`) en `js/chatbot-engine.js` ni en `chatbot.html`.
 - ❌ Leer la clave API desde un archivo público/compartido en Google Drive directamente en el navegador (exposición inmediata en DevTools/memoria JS, cifrado cliente inútil, bloqueos CORS y revocación automática por los escáneres de Google).
@@ -27,7 +27,7 @@ Siguiendo el mismo patrón **Backend-Less a costo S/. 0.00** ya validado en el f
 3. **System Prompt ejecutivo directo fijado en servidor (`ejecutivo-directo-v2026.13`):** El cliente **no envía** `systemInstruction`; el servidor construye las instrucciones innegociables (citación exacta, diferenciación EEMRI 2023 vs. 2024, salida JSON en 4 bloques y **estilo ejecutivo, directo y natural** sin etiquetas mecánicas `Qué:/Por qué:/Quién:` salvo petición expresa). `doGet()` expone `promptProfile: "ejecutivo-directo-v2026.13"` para verificar despliegues.
 4. **Rate-Limiting atómico (`CacheService` + `LockService`):** Límites por minuto (`RATE_LIMIT_PER_MIN = 25`) y por día (`RATE_LIMIT_PER_DAY = 800`), ajustables desde `ScriptProperties`.
 5. **Cascada automática multi-endpoint sin fuga de errores:** `gemini-3.5-flash-lite` → `gemini-flash-latest` → `gemini-2.5-flash` → `vertex:gemini-2.5-flash` (si la clave inicia con `AQ.`), reintentando ante `403`, `404`, `429` o `503`. Los errores HTTP no exponen claves ni trazas internas.
-6. **Resiliencia total en cliente:** Timeout ampliado a `45 s` (absorbe *cold starts* de Apps Script), respaldo de glosario para evitar `context.nodes: []`, rescate automático con `topNodes[0].node.answer` ante candidato vacío, **fallback silencioso a las 10 Skills locales** con `fallbackReason` legible (`AbortError`, `429`, `503`, `MISSING_API_KEY`).
+6. **Resiliencia total en cliente:** Timeout ampliado a `45 s` (absorbe *cold starts* de Apps Script), respaldo de glosario para evitar `context.nodes: []`, rescate automático con `topNodes[0].node.answer` ante candidato vacío, **fallback silencioso a las 11 Skills locales** con `fallbackReason` legible (`AbortError`, `429`, `503`, `MISSING_API_KEY`).
 
 ---
 
@@ -38,9 +38,9 @@ sequenceDiagram
     actor U as Usuario / Servidor Público
     participant UI as chatbot.html
     participant E as js/chatbot-engine.js
-    participant SK as 10 Skills Locales (data/skills/*.json)
+    participant SK as 11 Skills Locales (data/skills/*.json)
     participant P as Proxy Google Apps Script (doPost)
-    participant G as Cascada Gemini (3.5-flash-lite / flash-latest)
+    participant G as Cascada Gemini (3.5-flash-lite / flash-latest / 2.5-flash)
 
     U->>UI: Formula consulta (<= 1000 chars o voz)
     UI->>E: processUserQuery(userText)
@@ -62,7 +62,7 @@ sequenceDiagram
         E-->>UI: Burbuja IA íntegra (rescuedFromLocalNode: true)
     else Error de red / timeout 45s / RATE_LIMITED
         P-->>E: { ok: false, code: "RATE_LIMITED" / "UPSTREAM_ERROR" }
-        E-->>UI: Fallback automático a 10 Skills locales + banner ámbar (con motivo)
+        E-->>UI: Fallback automático a 11 Skills locales + banner ámbar (con motivo)
     end
 ```
 
@@ -84,15 +84,16 @@ sequenceDiagram
 ### ¿Por qué `Content-Type: text/plain;charset=utf-8`?
 Google Apps Script Web Apps **no responde a solicitudes `OPTIONS` (*CORS preflight*)**. Al enviar el JSON con cabecera `text/plain;charset=utf-8` y `redirect: 'follow'`, el navegador ejecuta un `POST` directo (*simple request*) sin bloqueo CORS, y Apps Script lee el JSON normalmente desde `e.postData.contents`.
 
-### Contrato `GET` (Health Check)
+### Contrato `GET` (Health Check — v6 en producción)
 ```json
 {
   "ok": true,
   "service": "AGROIDEAS SAMGP - Proxy Gemini Seguro",
+  "promptProfile": "ejecutivo-directo-v2026.13",
   "status": "activo",
   "keyConfigured": true,
-  "models": ["gemini-3.5-flash-lite", "gemini-flash-latest"],
-  "timestamp": "24/12/2026 10:30:00"
+  "models": ["gemini-3.5-flash-lite", "gemini-flash-latest", "gemini-2.5-flash"],
+  "timestamp": "24/12/2026 17:02:57"
 }
 ```
 

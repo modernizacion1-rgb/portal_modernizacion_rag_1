@@ -32,7 +32,7 @@ Debido a su diseño modular estático, el portal puede publicarse de forma inmed
 
 ### A. Hosting Tradicional o Servidores Institucionales (Apache / Nginx / IIS)
 - **Apache / cPanel / Plesk:** Copia el contenido completo de la carpeta raíz (las 16 páginas `.html`, carpetas `/css`, `/js`, `/data`, `/images` y, si deseas habilitar los enlaces locales `pdf_path` del Asistente IA, la carpeta `MARCO NORMATIVO SAMGP 2026/`) directamente en el directorio público (`public_html` o `www`).
-- **Microsoft IIS (Windows Server On-Premise):** Crea un nuevo sitio web en el Administrador de IIS apuntando al directorio físico del proyecto. Asegúrate de verificar en los Tipos MIME (*MIME Types*) que la extensión `.json` esté configurada como `application/json` para permitir la lectura correcta de los 36 archivos JSON ubicados en `/data`.
+- **Microsoft IIS (Windows Server On-Premise):** Crea un nuevo sitio web en el Administrador de IIS apuntando al directorio físico del proyecto. Asegúrate de verificar en los Tipos MIME (*MIME Types*) que la extensión `.json` esté configurada como `application/json` para permitir la lectura correcta de los **53 archivos JSON** (`41` en `/data/` + `12` en `/data/skills/`).
 - **Nginx:** Define el `root` del server block apuntando a la carpeta del proyecto e incluye el manejo de índices (`index index.html;`).
 
 ### B. Plataformas Cloud Modernas (GitHub Pages / Vercel / Netlify / Azure Static Web Apps)
@@ -68,30 +68,28 @@ Para cambiar el texto de un eje de gestión, agregar un paso en una fase, o reem
 La página del repositorio cuenta con **4 Pestañas / Ejes Documentales**:
 1. `normatividad` (Normatividad y Directivas) → Acordeón 1.1 con enlaces estáticos (gob.pe + plantilla Word en Google Docs) y Acordeón 1.2 (`#tablaDirectivas`), único DataTable activo en producción, gestionado por `js/directivas-table.js` sobre `data/normativas_agroideas.json` (ver sección G).
 2. `conocimiento` (Gestión del Conocimiento) → 5 sub-acordeones con registros ETMC (filas HTML enlazadas a los visores) y la cuadrícula de 6 micro-cursos.
-3. `innovacion` (Innovación Pública) → 2 acordeones (3.1 Portafolio FIIP y 3.2 Informes de Evaluación FIIP) actualmente renderizados como **HTML estático** dentro de `repositorio.html`.
-4. `publicaciones` (Publicaciones y Procesos) → 3 acordeones (4.1 Arquitectura de Procesos, 4.2 MAPRO/BPMN y 4.3 Biblioteca de Modernización) actualmente renderizados como **HTML estático** dentro de `repositorio.html`.
+3. `innovacion` (Innovación Pública) → 2 acordeones **dinámicos** alimentados desde JSON y Google Drive: **3.1** Portafolio FIIP (`data/portafolio_innovacion.json` + `js/portafolio-innovacion.js`, `13` iniciativas `IN0001`–`IN0013` + Anexo 5 Google Sheets) y **3.2** Informes de Evaluación FIIP (`data/evaluaciones_innovacion.json` + `js/evaluaciones-innovacion.js`, `3` documentos oficiales).
+4. `publicaciones` (Publicaciones y Procesos) → 3 acordeones **dinámicos** alimentados desde JSON y Google Drive: **4.1** Arquitectura de Procesos (`data/arquitectura_procesos.json` + `js/arquitectura-procesos.js`, Mapa Nivel 0 + `RDE-000050-2026-DE`), **4.2** Fichas de Procesos y Procedimientos — FPP (`data/fichas_procesos_procedimientos.json` + `js/documentos-operativos.js`, `12` macroprocesos / `346` registros / `321` F. Proceso / `222` F. Procedimiento) y **4.3** Mediateca de Modernización (`data/mediateca_modernizacion.json` + `js/mediateca-modernizacion.js`, `57` archivos / `34` unidades).
 
-> [!WARNING]
-> **Desconexión actual entre `data/content.json` y el DOM de `repositorio.html` / `doc_gestion.html`:**
-> Aunque `js/content-loader.js` implementa `loadRepository()` (para `"repository"."innovacion_tablas"` sobre `[data-innov-table]` y `"repository"."publicaciones_upp"` sobre `#repoTable`, invocando `window.initRepoTable()`) y `loadDocuments()` (para `"documents"`), actualmente **ni `[data-innov-table]` ni `<table id="repoTable">` existen en `repositorio.html`**, y `doc_gestion.html` no carga `content-loader.js`.
-> - **Si necesitas actualizar hoy las pestañas 3 o 4** (o `doc_gestion.html`), edita el markup HTML correspondiente o reconecta primero el selector `<table id="repoTable">` / `[data-innov-table="..."]` en `repositorio.html` para volver a alimentarlos desde `data/content.json` (esquema de `publicaciones_upp`: `title`, `desc`, `category`, `status`, `url`).
-> - El subárbol `"repository"."directivas"` dentro de `data/content.json` es un **dato heredado no consumido**; la tabla de normatividad se alimenta exclusivamente de `data/normativas_agroideas.json`.
+> [!NOTE]
+> **Nota sobre `data/content.json`:** `js/content-loader.js` sigue siendo el origen activo para los **4 ejes de gestión (`gestion_*.html`)**. Los subárboles `repository.innovacion_tablas`, `repository.publicaciones_upp`, `repository.directivas` y `documents` de `content.json` quedan como legado no consumido tras la migración de las pestañas 1, 3 y 4 a sus propios JSON especializados.
 
-### D. Actualización de la Base de Conocimiento del Asistente IA (`data/chatbot_knowledge.json`)
-El Chatbot SAMGP (`chatbot.html`) no requiere reprogramar código de inteligencia artificial cuando cambia una norma o lineamiento GxP:
-1. Abre el archivo **`data/chatbot_knowledge.json`**.
-2. Agrega o actualiza los nodos de conocimiento (`knowledge_nodes`, actualmente **24 nodos**), organizados en las **9 categorías normativas temáticas** (`marco_modernizacion`, `politica_2030`, `reglamento_samgp`, `gestion_procesos`, `gestion_calidad`, `gestion_conocimiento`, `innovacion_publica`, `organizacion_estado`, `instructivos_agroideas`), cada nodo con `id`, `category`, `title`, `source`, `pdf_path` (ruta dentro de `MARCO NORMATIVO SAMGP 2026/`), `keywords[]`, `question_patterns[]`, `answer` (HTML) y `quick_prompt`.
-3. El motor local (`js/chatbot-engine.js`) leerá las nuevas definiciones inmediatamente para responder las consultas en la interfaz.
-4. **Conector Gemini (opcional):** Para habilitar generación en tiempo real, el usuario puede ingresar una API Key de Google Gemini desde el panel de configuración del chatbot (modelo `gemini-flash-latest`), almacenada en `LocalStorage` bajo la clave `samgp_chatbot_settings`.
-
-> [!WARNING]
-> **Control de versión de la caché del chatbot y pendientes menores:** El motor (`js/chatbot-engine.js`, línea 41) valida la caché local contra `metadata.version === "2026.7"`, mientras el JSON declara `"version": "2026.6"`. Por ello, la caché `samgp_knowledge_base` se invalida y regenera en cada carga. Si actualizas el corpus, **incrementa simultáneamente** la versión en ambos lados (JSON y constante del engine) para que la caché local funcione correctamente. Ten en cuenta además que `chatbot.html` muestra el texto fijo `"8 Módulos"` en `#modules-count` y el modal (aunque existen 9 módulos) y que en `chatbot_knowledge.json` persiste una ruta con doble extensión (`Fortalecimiento_FA.pdf.pdf`) pendiente de depuración.
+### D. Actualización del Corpus y Skills del Asistente IA (`v2026.13` + Proxy v6)
+El Chatbot SAMGP (`chatbot.html`) utiliza **11 Macro-Skills Progresivas (`0.` a `10.`)** compiladas desde `MARCO NORMATIVO SAMGP 2026/` (`95` PDFs en disco / `94` únicos SHA-256 → `2,315` nodos: `56` curados + `2,259` extraídos literales):
+1. Agrega, reemplaza o retira PDFs en `MARCO NORMATIVO SAMGP 2026/`.
+2. Ejecuta el compilador local (en `tools/`, excluido de Git por `.gitignore`):
+   ```powershell
+   uv run --with pymupdf python tools/build_samgp_skills.py
+   ```
+   Esto regenera `data/skills/index_router.json` (`20.1 KB`), las `11` Skills `data/skills/skill_00..10_*.json` (`6.04 MB`) y `data/chatbot_knowledge.json` (`56` nodos curados con `question_patterns` `5W+2H`).
+3. **Sincronización de versión de caché:** Al publicar cambios del corpus, incrementa simultáneamente `VERSION` en `tools/build_samgp_skills.py` y `CURRENT_VERSION` / `ROUTER_CACHE_KEY` en `js/chatbot-engine.js` (actualmente **`2026.13`**).
+4. **Proxy Serverless Seguro v6 (Google Apps Script):** La clave `GEMINI_API_KEY` reside únicamente en `PropertiesService` del servidor Apps Script (`tools/google_apps_script_gemini_proxy.gs`), nunca en Git ni en el navegador. El perfil activo es `ejecutivo-directo-v2026.13` con cascada `gemini-3.5-flash-lite` → `gemini-flash-latest` → `gemini-2.5-flash` (véase [`10_Proxy_Serverless_Gemini_Chatbot.md`](./10_Proxy_Serverless_Gemini_Chatbot.md)).
 
 ### E. Actualización de los Micro-Cursos (`data/cursos.json`)
 El Aula Virtual (`microcurso.html`) es una plantilla SPA única; **no se crean páginas HTML por curso**:
 1. Abre el archivo **`data/cursos.json`**.
 2. Localiza el módulo a modificar dentro del arreglo `"modulos"` (**6 módulos**: `modulo1` Inducción en Modernización, `modulo2` Gestión por Procesos, `modulo3` Gestión del Conocimiento, `modulo4` Innovación, `modulo5` Herramientas de IA, `modulo6` Calidad de los Servicios), cada uno con su arreglo `"subtemas"` (**3 subtemas por módulo: 18 en total**, con IDs `M1.x`, `A.x`, `B.x`, `C.x`, `E.x`, `D.x` según el eje).
-3. Actualiza los campos `titulo`, `descripcion`, `video_url`, `pdf_url` o el arreglo `preguntas` (actualmente **27 preguntas** en total, 1 a 2 por subtema, con 3 `opciones` y `respuestaCorrecta`). *Estado actual:* los 18 `video_url` y `pdf_url` contienen valores de demostración (`youtube.com/embed/dQw4w9WgXcQ` y `"#"`); para reproducir videos reales, además de actualizar `video_url`, debe descomentarse `<iframe id="courseVideo">` en `microcurso.html` y conectarlo en `js/microcurso.js`.
+3. Actualiza los campos `titulo`, `descripcion`, `video_url`, `pdf_url` o el arreglo `preguntas` (actualmente **27 preguntas** en total, 1 a 2 por subtema, con 3 `opciones` y `respuestaCorrecta`). *Estado actual:* los **18 videos `.mp4`** ya apuntan a enlaces reales en Google Drive y se reproducen embebidos en `microcurso.html`.
 4. Al guardar, `js/microcurso.js` y `js/microcurso-modal.js` reflejarán los cambios automáticamente en el modal del repositorio y en el Aula Virtual.
 5. **Ficha pedagógica asociada (FAR-MC):** Cada subtema dispone de una ficha `data/far-mc-{modulo}-{sub}.json` (18 archivos) que se abre con el botón **"Ficha"** del modal (`ficha_microcurso.html?id=...`) y desde `#btnDescargarFicha` en el aula. La correspondencia módulo/subtema → archivo se calcula en la función `resolverFarMcId()`, **replicada en ambos archivos** (`js/microcurso-modal.js` y `js/microcurso.js`). Si agregas un subtema nuevo, crea su ficha FAR-MC validándola contra **`data/far-mc-v2.json`** (JSON Schema draft-07; nota: las fichas existentes declaran `"$schema": "./schemas/far-mc-v2.json"`, carpeta que no existe en disco) y actualiza `resolverFarMcId()` en ambos scripts si el nuevo ID no sigue el patrón automático.
 
@@ -138,6 +136,10 @@ La tabla de directivas y normas institucionales de la Pestaña *1. Normatividad*
 
 > [!WARNING]
 > **No uses campos heredados y revisa calidad de datos:** Los campos `numero`, `nombre`, `anio`, `fecha_aprobacion`, `categoria` y `enlace_drive` **no existen** en el esquema actual del archivo. El loader no los reconoce y la fila quedaría vacía o generaría errores de visualización. Asimismo, en una próxima curación del catálogo conviene depurar dos inconsistencias detectadas en los 43 registros actuales: un registro duplicado de la RDE N.° 018-2021-MIDAGRI-PCC (#26 con fecha errónea de 2020) y la RDE N.° D000163-2025 (#30 con fecha y descripción copiadas de una directiva de 2020).
+
+### H. Gestión de `.gitignore` y Despliegue de Scripts Google Apps Script
+- **Exclusiones obligatorias (`.gitignore`):** `.agents/` (skills de desarrollo), `tools/` (compilador Python y fuentes `.gs` locales), `.Test_Chatbot/` (material de análisis comparativo), `node_modules/`, `.env` y temporales de sistema operativo **no se suben a GitHub**.
+- **Actualización de Web Apps en Apps Script (`contacto.gs` y `gemini_proxy.gs`):** Al editar cualquiera de los dos scripts en la nube, usa siempre **Implementar → Gestionar implementaciones → Editar (lápiz) → Versión: `Versión nueva` → Implementar** para conservar exactamente la misma URL `/exec` consumida por `js/contacto-form.js` y `js/chatbot-engine.js`.
 
 ---
 

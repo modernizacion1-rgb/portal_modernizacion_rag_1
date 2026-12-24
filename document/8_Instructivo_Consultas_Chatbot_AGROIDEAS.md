@@ -1,6 +1,6 @@
 # Instructivo Teórico-Práctico: Cómo Formular Consultas al Asistente Virtual SAMGP (AGROIDEAS)
 
-> **Versión del motor documentada:** `2026.9` (10 Skills Normativas Progresivas, 90 PDFs únicos, 2,246 nodos)  
+> **Versión del motor documentada:** `2026.13` (11 Skills Normativas Progresivas, 94 PDFs únicos, 2,315 nodos, 334 `question_patterns` `5W+2H`, Proxy v6)  
 > **Elaborado por:** Unidad de Planeamiento y Presupuesto (UPP) — AGROIDEAS / MIDAGRI  
 > **Documentos complementarios:** [`6_Arquitectura_Componentes_Chatbot.md`](./6_Arquitectura_Componentes_Chatbot.md) y [`7_Resena_Skills_en_el_Proyecto.md`](./7_Resena_Skills_en_el_Proyecto.md).
 
@@ -9,7 +9,7 @@
 ## 1. Objetivo, Finalidad y Alcance Institucional
 
 ### Objetivo
-Establecer pautas teóricas y prácticas para que el personal de **AGROIDEAS** formule consultas claras, precisas y verificables al **Asistente Virtual SAMGP al 2030** (`chatbot.html`), maximizando la exactitud de las respuestas y aprovechando la arquitectura real de **Skills Progresivas (`v2026.9`)**.
+Establecer pautas teóricas y prácticas para que el personal de **AGROIDEAS** formule consultas claras, precisas y verificables al **Asistente Virtual SAMGP al 2030** (`chatbot.html`), maximizando la exactitud de las respuestas y aprovechando la arquitectura real de **Skills Progresivas (`v2026.13`)**.
 
 ### Finalidad
 - Reducir búsquedas fallidas, respuestas genéricas o mensajes fuera de alcance (*Out-of-Scope*).
@@ -23,9 +23,9 @@ Establecer pautas teóricas y prácticas para que el personal de **AGROIDEAS** f
 
 ---
 
-## 2. El "¿QUÉ preguntar?": Mapa de los 10 Módulos Habilitados y Límites *Out-of-Scope*
+## 2. El "¿QUÉ preguntar?": Mapa de los 11 Módulos Habilitados y Límites *Out-of-Scope*
 
-El Asistente Virtual responde **estrictamente** con base en los **10 módulos normativos** indexados en `MARCO NORMATIVO SAMGP 2026/`. Cualquier pregunta ajena a este dominio activa el control de alcance (*Guardrail Out-of-Scope*).
+El Asistente Virtual responde **estrictamente** con base en los **11 módulos normativos (`0.` a `10.`)** indexados en `MARCO NORMATIVO SAMGP 2026/`. Cualquier pregunta ajena a este dominio activa el control de alcance (*Guardrail Out-of-Scope*).
 
 | Módulo | Área Normativa (filtro lateral) | Normas e Instrumentos Principales | ¿Qué tipo de preguntas SÍ responde? |
 | :---: | :--- | :--- | :--- |
@@ -39,6 +39,7 @@ El Asistente Virtual responde **estrictamente** con base en los **10 módulos no
 | **7** | `7. Organización Estado` | Ley N° 29158 (LOPE), DS N° 054-2018-PCM, Lineamientos 02-2020 (RSGP 005-2020), OV-08-08-2025 | Diferencia entre `ROF` y `MOP`, niveles organizacionales y diseño institucional. |
 | **8** | `8. Instructivos Operativos` | Asociatividad (`RDE 008-2020`), Gestión Empresarial (`RDE 114-2026`), Formas Asociativas (`RDE 015-2020`), `EEMRI 2024` / `2023`, Adopción de Tecnología (`RDE 260-2023`) | Elegibilidad, perfil y cofinanciamiento del gerente (80%/65%/50% hasta 12 UIT/año por 3 años), requisitos de OAM (70% mujeres), gastos elegibles y escala oficial PNT (Tabla 3: <125 / 125–286 / >286 UIT) y anexos. |
 | **9** | `9. Inteligencia Artificial` | Ley N° 31814, DS N° 115-2025-PCM, ENIA 2026-2030 (`RM 152-2026-PCM`), ISO/IEC 42001, Marco SIPA y Guías IA (Documentos, Web, Gemini, NotebookLM, Antigravity) | Principios y Autoridad Nacional (SGTD), roles institucionales (CGTD y oficiales), clasificación de riesgos (Uso indebido, Riesgo alto, Riesgo aceptable), ejes ENIA, SGIA, prompting y fases SIPA. |
+| **10** | `10. Estructura AGROIDEAS` | DL N° 1077 (Ley N° 31071, Ley N° 31922), DS N° 011-2024-MIDAGRI, RM N° 0188-2025-MIDAGRI y MOP vigente | Naturaleza y vigencia permanente de AGROIDEAS, 5 incentivos, rol de la UPP como Unidad de Modernización, estructura interna, 13 procesos y 25 Unidades Regionales. |
 
 > [!WARNING]
 > **Consultas *Out-of-Scope* (Fuera de alcance):** El asistente **no** responderá temas cotidianos o ajenos al corpus (recetas, trámites personales externos, código genérico sin relación con las guías IA, noticias, deportes ni directivas administrativas internas que solo residan en `repositorio.html` como enlaces externos a `gob.pe`).
@@ -68,7 +69,7 @@ flowchart LR
 
 ---
 
-## 4. Sintaxis y Reglas de Oro del Motor (`v2026.9`)
+## 4. Sintaxis y Reglas de Oro del Motor (`v2026.13`)
 
 El motor de búsqueda local aplica normalización sin tildes (`NFD`), **enrutamiento por Skills**, **citación normativa acotada** y **stemming en español**. Seguir estas 6 reglas maximiza la precisión:
 
@@ -77,7 +78,7 @@ El motor de búsqueda local aplica normalización sin tildes (`NFD`), **enrutami
 3. **Usa las siglas oficiales reconocidas por el motor:** El tokenizador conserva acrónimos clave de 2 o más letras para mejorar el enrutamiento:
    - **Normas y rectoría:** `NT`, `DS`, `RM`, `RDE`, `RSGP`, `SGP`, `SGTD`, `CGTD`, `OA`, `UA`, `OP`.
    - **Instrumentos y materias:** `IA`, `SAMGP`, `PNMGP`, `GxP`, `GCS`, `ROF`, `MOP`, `OAM`, `PNT`, `EEMRI`, `UIT`, `ENIA`, `SGIA`, `CNIDIA`, `SIPA`.
-4. **Indica `Artículo N` o `Anexo N` cuando necesites el texto literal puntual:** En preguntas generales el motor prioriza los **34 nodos ejecutivos curados** (`× 1.35`). Cuando escribes explícitamente `Artículo 23` o `Anexo 4`, el motor prioriza el **fragmento extraído literal** (`+5.0`) y enlaza directamente a la página donde aparece.
+4. **Indica `Artículo N` o `Anexo N` cuando necesites el texto literal puntual:** En preguntas generales el motor prioriza los **56 nodos ejecutivos curados** (`× 1.35`). Cuando escribes explícitamente `Artículo 23` o `Anexo 4`, el motor prioriza el **fragmento extraído literal** (`+5.0`) y enlaza directamente a la página donde aparece.
 5. **Control de cohortes en EEMRI (`2024` vs. `2023`):**
    - Si consultas por **`EEMRI`** sin mencionar año, el sistema **prioriza automáticamente la convocatoria `EEMRI 2024`** (`RDE 007`, `008` y `013-2024`).
    - Para consultar la cohorte histórica `2023`, incluye explícitamente **`2023`** o el número de resolución (**`RDE 095-2023`**, **`RDE 202-2023`**, **`RDE 224-2023`**).
@@ -117,13 +118,13 @@ El motor de búsqueda local aplica normalización sin tildes (`NFD`), **enrutami
 | *"Dime la diferencia entre ROF y MOP, también los 4 objetivos del 2030 y los riesgos de IA"* | Mezcla **3 módulos distintos** en un solo mensaje; en Modo Local solo devuelve el nodo con mayor puntaje global. | Dividir en 3 preguntas cortas (una por cada tema). |
 | *"¿Qué dice la RDE de mujeres del año pasado?"* | Usa referencias temporales vagas (*"el año pasado"*) en vez del año o número de resolución; dificulta el aislamiento de cohorte. | *"¿Qué establece la RDE 095-2023 de EEMRI 2023?"* |
 | *"¿Qué normas prohíben usar mal una herramienta moderna?"* | Lenguaje demasiado coloquial sin conceptos del dominio (`IA`, `uso indebido`, `riesgo`, `DS 115-2025`). | *"¿Qué usos de IA están prohibidos o considerados de uso indebido según el DS N° 115-2025-PCM?"* |
-| *"¿Cómo hago para renovar mi pasaporte o cocinar ceviche?"* | Fuera del dominio SAMGP 2026 (*Out-of-Scope*). | Reformular dentro de los 10 módulos institucionales habilitados. |
+| *"¿Cómo hago para renovar mi pasaporte o cocinar ceviche?"* | Fuera del dominio SAMGP 2026 (*Out-of-Scope*). | Reformular dentro de los **11 módulos institucionales (`0.` a `10.`)** habilitados. |
 
 ---
 
 ## 7. Banco de Ejemplos Prácticos por Perfil en AGROIDEAS
 
-Todas las consultas siguientes están alineadas al corpus verificado **`v2026.9`** y listas para copiar o adaptar.
+Todas las consultas siguientes están alineadas al corpus verificado **`v2026.13`** y listas para copiar o adaptar.
 
 ### A. Unidades Regionales y Evaluadores de Campo *(Filtro sugerido: `8. Instructivos Operativos`)*
 1. **Asociatividad:** *"¿Cuáles son los anexos y formatos obligatorios para postular a Asociatividad?"*
@@ -168,7 +169,7 @@ A partir de la versión **`v2026.13`**, las **11/11 Skills Normativas** reconoce
 | Tipo de consulta | Cómo detectarlo en tu pregunta | Estilo de respuesta esperado | Ejemplo listo para usar |
 | :--- | :--- | :--- | :--- |
 | **Conceptual / puntual** | *"¿Qué es...?"*, *"¿Cuál es la finalidad...?"*, *"¿Cuáles son los tipos...?"* | **Ejecutivo directo**, conciso y con cita exacta `#page=N`. | *"¿Cuál es la finalidad de la Ley N° 27658?"* |
-| **Operativa / implementación (`5W+2H`)** | *"¿Cómo implementar/ejecutar...?"*, *"¿Quién aprueba/lidera...?"*, *"¿Qué anexos, plazos o criterios...?"* | **Guía práctica flexible `5W+2H`** (*Qué, Por qué, Quién, Dónde, Cuándo, Cómo, Cuánto/Criterios*), solo con datos respaldados por la norma. | *"¿Cómo presentar, evaluar y ejecutar un proyecto de Innovación Pública (NT N° 003-2025)?"* |
+| **Operativa / implementación (`5W+2H`)** | *"¿Cómo implementar/ejecutar...?"*, *"¿Quién aprueba/lidera...?"*, *"¿Qué anexos, plazos o criterios...?"* | **Prosa ejecutiva directa** con párrafos y viñetas temáticas naturales (*solo usa etiquetas `Qué:/Por qué:/Quién:` si el usuario pide formato `5W+2H` explícito*). | *"¿Cómo presentar, evaluar y ejecutar un proyecto de Innovación Pública (NT N° 003-2025)?"* |
 
 **Ejemplos operativos `5W+2H` habilitados en Ola 1:**
 - **M3 Procesos:** *"¿Cómo implementar y actualizar la Gestión por Procesos (NT N° 002-2025)?"*

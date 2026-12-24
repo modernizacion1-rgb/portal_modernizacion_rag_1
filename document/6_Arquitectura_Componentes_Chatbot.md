@@ -60,7 +60,7 @@ Sus 7 funciones principales son:
 4. **Catalogación de PDFs escaneados (`11` archivos):** Si un PDF es imagen sin capa de texto (`< 120` caracteres alfanuméricos), crea un nodo catalográfico con metadatos y enlace directo al PDF oficial para que no quede invisible. En el Módulo 10, los 2 PDFs escaneados del MOP vigente (`DG-RM-0188-2025-midagri.pdf` y `DG-MOP-AGROIDEAS.pdf`) se complementan además con **7 nodos ejecutivos curados** (`node_021`–`node_027`).
 5. **Aislamiento de cohorte (`EEMRI 2023` vs `EEMRI 2024`):** Etiqueta los documentos de `EMRI 2023` con `cohort: "2023"` y `is_historical_cohort: true` (con aviso ámbar en el cuerpo HTML) para que no se mezclen con la convocatoria más reciente (`EMRI 2024`).
 6. **Segmentación jurídico-técnica sin truncamiento:** Divide por títulos, capítulos, artículos, fases y anexos. Para documentos de `60+` páginas aplica coalescencia inteligente (`target: 2,800` / `max: 3,600` caracteres) y serialización JSON compacta para mantener archivos livianos (`< 2 MB`) sin recortar páginas intermedias.
-7. **Validación de integridad y fusión de nodos curados:** Integra los **41 nodos ejecutivos curados** (alta síntesis normativa), genera los **11 archivos Skill**, el **enrutador maestro** y valida en disco que las **95/95 rutas PDF** existan realmente.
+7. **Validación de integridad y fusión de nodos curados:** Integra los **56 nodos ejecutivos curados** (alta síntesis normativa con `334` `question_patterns` `5W+2H`), genera los **11 archivos Skill**, el **enrutador maestro** y valida en disco que las **95/95 rutas PDF** existan realmente.
 
 ---
 
@@ -91,7 +91,7 @@ Implementado en la clase **`SAMGPChatbotEngine`** y expuesto globalmente como **
 
 #### B. Etapa 1 — Enrutamiento Progresivo (`routeCandidateSkills` + `ensureSkillsLoaded`)
 1. Si el usuario filtró un módulo en el panel izquierdo (`activeCategory !== 'all'`), descarga **únicamente esa Skill**.
-2. Si está en **`Todos los Temas` (`all`)**, puntúa los 10 descriptores de `index_router.json` (códigos de norma, palabras clave de enrutamiento, título y resumen) y descarga bajo demanda (*lazy-fetch*) solo el **Top-3 de Skills candidatas**.
+2. Si está en **`Todos los Temas` (`all`)**, puntúa los **11 descriptores** de `index_router.json` (códigos de norma, palabras clave de enrutamiento, título y resumen) y descarga bajo demanda (*lazy-fetch*) solo el **Top-3 de Skills candidatas**.
 3. **Fallback de exhaustividad:** Si tras evaluar las candidatas el mejor puntaje es `< 3.5`, descarga las Skills restantes para garantizar cobertura total sobre términos poco frecuentes.
 
 #### C. Etapa 2 — Scoring Semántico con Stemming (`retrieveRelevantNodes` y `retrieveGlossaryMatches`)
@@ -107,7 +107,7 @@ La puntuación de cada nodo combina 6 señales diseñadas para evitar falsos pos
 | **6. Tipo de nodo y cohorte** | Curado `× 1.35` (general) / Artículo `+5.0` (específico) / `EEMRI 2023`: `× 1.4` si piden `2023`, `× 0.45` por defecto | Entrega síntesis ejecutivas para preguntas generales, artículos exactos cuando se pide `Artículo N` / `Anexo N`, y aísla convocatorias históricas. |
 
 - **Glosario complementario (`retrieveGlossaryMatches`):** Si ningún nodo supera el umbral pero una definición exacta del glosario puntúa `>= 8.0`, responde directamente con la definición oficial.
-- **Guardrail *Out-of-Scope*:** Si ningún nodo alcanza `score >= 2.5` (ni glosario `>= 8.0`), responde delimitando los **10 módulos SAMGP 2026** y evita inventar información.
+- **Guardrail *Out-of-Scope*:** Si ningún nodo alcanza `score >= 2.5` (ni glosario `>= 8.0`), responde delimitando los **11 módulos SAMGP 2026 (`0.` a `10.`)** y evita inventar información.
 
 #### D. Generación Dual y Resiliencia (`processUserQuery` y `callGeminiAPI`)
 - **Modo Gemini vía Proxy Institucional Seguro (por defecto cuando `DEFAULT_GEMINI_PROXY_URL` está configurada):** Ejecuta `buildGroundingPacket()` con solo las **`decision_rules`**, el **glosario relevante** y el **Top-4 de nodos** (`<= 2,600` chars c/u) más la ventana deslizante de hasta `10` turnos, enviándolos vía `POST text/plain;charset=utf-8` (evita preflight CORS) al **Proxy en Google Apps Script + `PropertiesService`** ([`10_Proxy_Serverless_Gemini_Chatbot.md`](./10_Proxy_Serverless_Gemini_Chatbot.md)). El servidor oculta `GEMINI_API_KEY`, fija `systemInstruction` con **estilo ejecutivo directo y natural** (`ejecutivo-directo-v2026.13`, `maxOutputTokens: 1500`; sin etiquetas tipo formulario salvo que el usuario lo pida) y aplica la cascada `gemini-3.5-flash-lite` → `gemini-flash-latest` → `gemini-2.5-flash` (o Vertex `AQ.` si aplica). Si el modelo devuelve un candidato vacío, `parseGeminiStructuredOutput()` rescata automáticamente `topNodes[0].node.answer` (`rescuedFromLocalNode: true`).
@@ -121,7 +121,7 @@ La puntuación de cada nodo combina 6 señales diseñadas para evitar falsos pos
 | Archivo | Responsabilidad en la experiencia del usuario |
 | :--- | :--- |
 | **`js/components.js`** | Inyecta el `<header>` y `<footer>` institucionales comunes del portal, incluyendo el botón global hacia `chatbot.html`. |
-| **`chatbot.html`** | Renderiza el panel lateral con los **10 módulos normativos** (`#category-filter-list`), los **9 chips de preguntas sugeridas** (`#quick-prompts-container`), la caja de entrada con autoajuste, el **dictado por voz** (`Web Speech API`, `es-PE`), las burbujas con tarjetas de sustento legal y botón **`Ver PDF (Pág. N)`** (`ruta.pdf#page=N`), el **modal de ajustes IA** (`useLiveLLM` + API Key local) y el **modal de exportación a `.TXT`** (`exportChatAsText()`). |
+| **`chatbot.html`** | Renderiza el panel lateral con los **11 módulos normativos (`0.` a `10.`)** (`#category-filter-list`), los chips de preguntas sugeridas (`#quick-prompts-container`), la caja de entrada con autoajuste, el **dictado por voz** (`Web Speech API`, `es-PE`), las burbujas sanitizadas con **DOMPurify**, tarjetas de sustento legal y botón **`Ver PDF (Pág. N)`** (`ruta.pdf#page=N`), el **modal buscable de Consultas Frecuentes**, el **modal de ajustes IA** (`useLiveLLM` + Proxy v6 / API Key local) y el **modal de exportación a `.TXT`** (`exportChatAsText()`). |
 | **`css/chatbot.css`** | Define la apariencia visual: burbujas diferenciadas (usuario / asistente), barras de scroll estilizadas, animación de espera (`typing-dots`), chips interactivos, tarjetas `citation-badge` y modales *glassmorphism*, mapeando variables a la paleta institucional *"Impulsa Agroideas"*. |
 
 ---
@@ -133,25 +133,25 @@ La puntuación de cada nodo combina 6 señales diseñadas para evitar falsos pos
 ```mermaid
 flowchart TD
     subgraph OFFLINE["Fase 1: Compilacion Local (Solo Desarrollo - ignorado en .gitignore)"]
-        PDFS["MARCO NORMATIVO SAMGP 2026 (91 PDFs / 90 unicos)"] --> BUILD["tools/build_samgp_skills.py (Python + PyMuPDF)"]
-        BUILD --> VAL["Validacion SHA-256 + Integridad de 91 Rutas PDF"]
+        PDFS["MARCO NORMATIVO SAMGP 2026 (95 PDFs / 94 unicos)"] --> BUILD["tools/build_samgp_skills.py (Python + PyMuPDF)"]
+        BUILD --> VAL["Validacion SHA-256 + Integridad de 95 Rutas PDF"]
     end
 
     subgraph DATA["Fase 2: Capa de Datos en Produccion (data/)"]
-        VAL --> ROUTER["data/skills/index_router.json (16.1 KB)"]
-        VAL --> KB["data/chatbot_knowledge.json (34 nodos curados)"]
-        VAL --> SKILLS["data/skills/skill_00..09_*.json (2,246 nodos)"]
+        VAL --> ROUTER["data/skills/index_router.json (20.1 KB)"]
+        VAL --> KB["data/chatbot_knowledge.json (56 nodos curados)"]
+        VAL --> SKILLS["data/skills/skill_00..10_*.json (2,315 nodos)"]
     end
 
     subgraph BROWSER["Fase 3: Ejecucion en Navegador (Backend-Less)"]
         COMP["js/components.js (Header y Footer)"] --> UI["chatbot.html + css/chatbot.css"]
         UI <--> ENGINE["js/chatbot-engine.js (SAMGPChatbotEngine)"]
-        ENGINE <--> LS["LocalStorage (Version 2026.9 + Historial)"]
+        ENGINE <--> LS["LocalStorage (Version 2026.13 + Historial)"]
         ROUTER --> ENGINE
         KB --> ENGINE
         SKILLS -. "Lazy-fetch bajo demanda" .-> ENGINE
-        ENGINE -. "POST text/plain (sin API Key)" .-> PROXY["Proxy Apps Script (PropertiesService)"]
-        PROXY -. "Cascada 3.5-flash-lite / flash-latest" .-> GEMINI["Google Gemini API"]
+        ENGINE -. "POST text/plain (sin API Key)" .-> PROXY["Proxy Apps Script v6 (PropertiesService)"]
+        PROXY -. "Cascada 3.5-flash-lite / flash-latest / 2.5-flash" .-> GEMINI["Google Gemini API"]
         UI --> PDFVIEW["Visor PDF del Navegador (ruta.pdf#page=N)"]
         PDFVIEW -. "Abre archivo fisico" .-> PDFS
     end
@@ -166,22 +166,22 @@ sequenceDiagram
     participant E as SAMGPChatbotEngine
     participant R as index_router.json
     participant S as skill_XX_*.json
-    participant P as Proxy Apps Script (PropertiesService)
+    participant P as Proxy Apps Script v6 (PropertiesService)
     participant G as Gemini API (Cascada)
 
     U->>UI: Escribe, dicta o pulsa un chip de consulta
     UI->>E: processUserQuery(userText)
-    E->>R: Etapa 1 - Puntua los 10 modulos candidatos
+    E->>R: Etapa 1 - Puntua los 11 modulos candidatos
     R-->>E: Retorna Top-3 skills (o filtro activo)
     E->>S: ensureSkillsLoaded (lazy-fetch si no esta en cache RAM)
     S-->>E: decision_rules + glossary + knowledge_nodes
     E->>E: Etapa 2 - Scoring (quick_prompt, citacion acotada, stemming, cohorte)
     alt Score < 2.5 y sin glosario fuerte
-        E-->>UI: Respuesta Guardrail Out-of-Scope (10 modulos) + derivacion UPP
-    else Modo Gemini activo con Proxy Institucional
+        E-->>UI: Respuesta Guardrail Out-of-Scope (11 modulos) + derivacion UPP
+    else Modo Gemini activo con Proxy Institucional v6
         E->>P: POST text/plain contexto compacto (Reglas + Glosario + Top-4 nodos)
-        P->>G: Cascada gemini-3.5-flash-lite -> flash-latest
-        G-->>P: JSON estructurado 4 bloques (o candidato vacio)
+        P->>G: Cascada gemini-3.5-flash-lite -> flash-latest -> 2.5-flash
+        G-->>P: JSON estructurado 4 bloques (ejecutivo directo) o candidato vacio
         P-->>E: Respuesta (si vacio -> rescata topNodes[0].node.answer; si fallo -> fallback local)
         E-->>UI: Burbuja IA (DOMPurify) + tarjetas de sustento (#page=N)
     else Modo Local offline
@@ -213,7 +213,7 @@ Cuando el usuario pulsa el chip **`"¿Cómo se clasifican los procesos según la
 
 Cuando se agregue, reemplace o elimine un PDF dentro de `MARCO NORMATIVO SAMGP 2026/`:
 
-1. **Recompilar las 10 Skills y validar rutas PDF:**
+1. **Recompilar las 11 Skills y validar rutas PDF:**
    ```powershell
    uv run --with pymupdf python tools/build_samgp_skills.py
    ```

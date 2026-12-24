@@ -1,7 +1,7 @@
 # Arquitectura Estructural del Portal Web AGROIDEAS
 
 ## Resumen Ejecutivo
-El Portal Web de Gestión y Modernización de AGROIDEAS es una plataforma estática modular de alto rendimiento basada en el paradigma de **Micro-Componentes Dinámicos Desacoplados**. Integra **16 páginas HTML** que separan de manera estricta la capa de presentación estructural (HTML5 semántico + Tailwind CSS), la estandarización global y comportamiento interactivo (`js/components.js`, `content-loader.js`, `chatbot-engine.js`, controladores de visores ETMC y FAR-MC) y los datos dinámicos organizados en **36 archivos JSON** dentro del directorio `/data`.
+El Portal Web de Gestión y Modernización de AGROIDEAS es una plataforma estática modular de alto rendimiento basada en el paradigma de **Micro-Componentes Dinámicos Desacoplados**. Integra **16 páginas HTML** que separan de manera estricta la capa de presentación estructural (HTML5 semántico + Tailwind CSS), la estandarización global y comportamiento interactivo (`js/components.js`, `content-loader.js`, `chatbot-engine.js`, controladores del Repositorio `3.1`–`4.3`, `contacto-form.js` y visores ETMC/FAR-MC) y los datos dinámicos organizados en **53 archivos JSON** (`41` en `/data/` + `12` en `/data/skills/`).
 
 ---
 
@@ -35,11 +35,17 @@ La estructura real del proyecto en el sistema de archivos obedece a la siguiente
 │   ├── repositorio.css      # Estilos especializados para pestañas, filtros, acordeones y tablas DataTables.
 │   └── chatbot.css          # Estilos del Asistente IA (burbujas, sidebar). Incluye estilos de un FAB global (#global-chatbot-fab) actualmente reservado/no instanciado.
 │
-├── js/                      # 13 scripts JavaScript (11 de runtime + 2 utilidades Node.js de mantenimiento).
+├── js/                      # 19 scripts JavaScript (17 de runtime + 2 utilidades Node.js de mantenimiento).
 │   ├── components.js        # Core de inyección de componentes globales (Header, Footer, Nav móvil en 15 de 16 páginas).
-│   ├── content-loader.js    # Motor de carga asíncrona de contenidos de ejes y videos HD; incluye lógica de repositorio/documentos con selectores actualmente desconectados en HTML.
-│   ├── chatbot-engine.js    # Clase SAMGPChatbotEngine: RAG local con scoring por keywords/tokens (102 stopwords) + conector Google Gemini (gemini-flash-latest).
-│   ├── microcurso.js        # Lógica del Aula Virtual SPA (lee parámetros URL y renderiza el subtema con quiz y barra de progreso).
+│   ├── content-loader.js    # Motor de carga asíncrona de contenidos de ejes y videos HD.
+│   ├── chatbot-engine.js    # Clase SAMGPChatbotEngine (v2026.13): 11 Skills progresivas + stemming + Proxy Serverless Gemini v6.
+│   ├── contacto-form.js     # Controlador del formulario de contacto (Google Apps Script + prellenado desde escalamiento del chatbot).
+│   ├── portafolio-innovacion.js    # Controlador de la subsección 3.1 Portafolio Institucional FIIP (13 iniciativas + Anexo 5).
+│   ├── evaluaciones-innovacion.js  # Controlador de la subsección 3.2 Informes de Evaluación FIIP (3 documentos oficiales).
+│   ├── arquitectura-procesos.js    # Controlador de la subsección 4.1 Arquitectura de Procesos (Mapa Nivel 0 + RDE-000050-2026-DE).
+│   ├── documentos-operativos.js    # Controlador de la subsección 4.2 Fichas de Procesos y Procedimientos (12 macroprocesos, DataTables).
+│   ├── mediateca-modernizacion.js  # Controlador de la subsección 4.3 Mediateca de Modernización (57 archivos / 34 unidades).
+│   ├── microcurso.js        # Lógica del Aula Virtual SPA (lee parámetros URL, videos Drive, quiz y barra de progreso).
 │   ├── microcurso-modal.js  # Carga de datos y apertura del modal "Índice de Módulo" en el repositorio (soporta deep-link ?openModal=).
 │   ├── directivas-table.js  # Procesamiento DataTables con orden cronológico descendente de las 43 normativas institucionales (#tablaDirectivas).
 │   ├── detalle_buena_practica.js # Controlador dinámico para visor de Fichas de Buena Práctica (FBP).
@@ -50,10 +56,16 @@ La estructura real del proyecto en el sistema de archivos obedece a la siguiente
 │   ├── update_html.js       # Utilidad Node.js (requiere fs) para inyectar la config. de Tailwind y migrar colores (mantenimiento one-shot).
 │   └── fix_red.js           # Utilidad Node.js de corrección de colores específica para gestion_calidad.html (mantenimiento one-shot).
 │
-├── data/                    # 36 archivos JSON (4 corporativos + 13 instrumentos ETMC + 18 fichas FAR-MC + 1 esquema JSON Schema FAR-MC V2.0).
-│   ├── content.json         # Base de contenidos estructurados: sections (4 ejes, activo), documents (3 entradas, no consumido por doc_gestion.html) y repository (innovacion_tablas y publicaciones_upp con selectores huérfanos en repositorio.html; directivas heredado/en desuso).
-│   ├── chatbot_knowledge.json # Corpus normativo SAMGP: metadata (versión 2026.6), 10 categorías (1 "Todos" + 9 temáticas) y 24 knowledge_nodes.
-│   ├── cursos.json          # Currícula de Micro-Cursos: 6 módulos con 3 subtemas cada uno (18 subtemas, 27 preguntas de 3 opciones; video_url y pdf_url en estado placeholder).
+├── data/                    # 53 archivos JSON (41 en raíz + 12 en data/skills/).
+│   ├── content.json         # Base de contenidos estructurados: sections (4 ejes, activo), documents (no consumido por doc_gestion.html) y repository (heredado).
+│   ├── chatbot_knowledge.json # Corpus ejecutivo de arranque rápido (v2026.13): 12 categorías (all + 0..10) y 56 nodos curados con question_patterns 5W+2H.
+│   ├── skills/              # 12 JSON de Revelación Progresiva: index_router.json (20.1 KB) + skill_00..10_*.json (11 Macro-Skills, 2,315 nodos, 6.04 MB).
+│   ├── portafolio_innovacion.json  # Subsección 3.1: 13 Fichas FIIP (IN0001–IN0013) + enlace Anexo 5 Google Sheets.
+│   ├── evaluaciones_innovacion.json # Subsección 3.2: 3 documentos oficiales (Informes 000011, 000012 y Memorándum Múltiple 000006).
+│   ├── arquitectura_procesos.json  # Subsección 4.1: Mapa de Procesos Nivel 0 y RDE-000050-2026-DE.
+│   ├── fichas_procesos_procedimientos.json # Subsección 4.2: 12 macroprocesos, 346 registros de procesos, 321 F. Proceso y 222 F. Procedimiento.
+│   ├── mediateca_modernizacion.json # Subsección 4.3: 57 archivos / 34 unidades (4 videos, 6 infografías, 4 presentaciones GP, 20 videopódcasts).
+│   ├── cursos.json          # Currícula de Micro-Cursos: 6 módulos × 3 subtemas (18 videos .mp4 reales en Google Drive, 27 preguntas).
 │   ├── normativas_agroideas.json # Catálogo oficial de 43 directivas/resoluciones con campos: titulo, resolucion_aprobatoria, fecha, descripcion, enlace (gob.pe).
 │   ├── simulacion-registro-fla-1-1.json # Muestra FLA: Lección aprendida San Martín (Anexo 01).
 │   ├── simulacion-registro-fla-1-2.json # Muestra FLA: Lección aprendida USE (Anexo 01).
@@ -73,8 +85,9 @@ La estructura real del proyecto en el sistema de archivos obedece a la siguiente
 │   └── far-mc-6-d3.json     # … (far-mc-1-m1..m3, far-mc-2-a1..a3, far-mc-3-b1..b3, far-mc-4-c1..c3, far-mc-5-e1..e3, far-mc-6-d1..d3).
 │
 ├── images/                  # Activos gráficos corporativos (Logo_AGROIDEAS.jpg).
-├── document/                # Documentación técnica corporativa en Markdown (6 documentos: Índice, Arquitectura, UI, Despliegue, Datos, Integración).
-├── MARCO NORMATIVO SAMGP 2026/ # Repositorio normativo fuente en 9 subcarpetas (0 a 8, con 5 subniveles en 8. Instructivos/), referenciado por el campo pdf_path de los knowledge_nodes del chatbot.
+├── document/                # Documentación técnica corporativa en Markdown (12 documentos numerados 0_ a 11_).
+├── MARCO NORMATIVO SAMGP 2026/ # Repositorio normativo fuente en 11 subcarpetas (0 a 10), referenciado por pdf_path de las 11 Skills (95 PDFs en disco / 94 únicos SHA-256).
+├── .gitignore               # Exclusiones de desarrollo/entorno (.agents/, tools/, .Test_Chatbot/, node_modules/, .env, temporales).
 │
 ├── README.md                # Resumen ejecutivo y guía rápida del repositorio.
 ├── index.html               # Página Principal / Home del portal (con video institucional en Google Drive).
@@ -82,12 +95,12 @@ La estructura real del proyecto en el sistema de archivos obedece a la siguiente
 ├── gestion_conocimiento.html # Eje 2: Gestión del Conocimiento (y video explicativo en Google Drive).
 ├── gestion_calidad.html     # Eje 3: Gestión de la Calidad y Mejora Regulatoria (y video explicativo en Google Drive).
 ├── gestion_innovacion.html  # Eje 4: Innovación Pública y Co-creación (y video explicativo en Google Drive).
-├── repositorio.html         # Repositorio Institucional (4 pestañas, DataTables en #tablaDirectivas, 5 sub-acordeones de conocimiento).
-├── chatbot.html             # Interfaz del Asistente IA (Chatbot SAMGP con reconocimiento de voz y conector Gemini).
-├── microcurso.html          # Aula Virtual SPA de Micro-Cursos (plantilla dinámica única; no usa components.js, modern-styles.css ni AOS).
-├── doc_gestion.html         # Hub estático de Documentos de Gestión (4 tarjetas temáticas por eje con 14 enlaces placeholder href="#"; no carga content-loader.js).
+├── repositorio.html         # Repositorio Institucional (4 pestañas dinámicas, DataTables, 5 sub-acordeones de conocimiento, FIIP, FPP y Mediateca).
+├── chatbot.html             # Interfaz del Asistente IA (11 módulos, DOMPurify, voz es-PE, Proxy Serverless Gemini v6).
+├── microcurso.html          # Aula Virtual SPA de Micro-Cursos (plantilla dinámica única con 18 videos Drive reales; no usa components.js, modern-styles.css ni AOS).
+├── doc_gestion.html         # Hub estático de Documentos de Gestión (4 tarjetas temáticas por eje con enlaces placeholder href="#"; no carga content-loader.js).
 ├── estructura_organica.html # Vista informativa estática de Estructura Orgánica (4 secciones con navegación lateral fija y enlace "MOP Virtual" en placeholder).
-├── contacto.html            # Directorio institucional, enlace a Mesa de Partes Virtual (gob.pe) y formulario HTML estático (action="#").
+├── contacto.html            # Directorio institucional, Mesa de Partes Virtual (gob.pe) y formulario conectado a Google Apps Script + Sheets + Gmail.
 ├── ficha_buena_practica.html # Visor dinámico desacoplado: Ficha de Buena Práctica (FO-FBP-2026 v02 - Anexo 02).
 ├── ficha_leccion_aprendida.html # Visor dinámico desacoplado: Ficha de Lección Aprendida (FO-FLA-2026 v02 - Anexo 01).
 ├── guia_tecnica_saber_hacer.html # Visor dinámico desacoplado: Guía Técnica del Saber Hacer (FO-GTSH-2026 v02 - Anexo 03).
@@ -111,21 +124,21 @@ Las 4 páginas de ejes de modernización siguen una plantilla estructural idént
 Diseñado modularmente en **4 Pestañas / Ejes Documentales**:
 - **Pestaña 1 (`data-target="normatividad"`):** 1. Normatividad y Directivas, con 2 acordeones: **1.1** Lineamientos para la formulación de Directivas (enlaces externos a gob.pe y plantilla Word en Google Docs) y **1.2** Buscador y Listado Oficial de Directivas (`#tablaDirectivas`), único DataTable activo en producción, alimentado por `directivas-table.js` a partir de `data/normativas_agroideas.json` (**43 registros** con campos `titulo`, `resolucion_aprobatoria`, `fecha` en texto español, `descripcion` y `enlace` hacia portales oficiales gob.pe), con ordenamiento cronológico descendente por fecha de aprobación y exportación.
 - **Pestaña 2 (`data-target="conocimiento"`):** 2. Gestión del Conocimiento, con **5 sub-acordeones**: **2.1** Fichas de Lecciones Aprendidas (FLA), **2.2** Fichas de Buenas Prácticas (FBP), **2.3** Guías Técnicas "Saber Hacer" (GT-SH), **2.4** Actas de Entrega (Offboarding / TCO) y **2.5** Micro-Cursos (cuadrícula de **6 módulos** con miniaturas desde Unsplash y modal "Índice de Módulo").
-- **Pestaña 3 (`data-target="innovacion"`):** 3. Innovación Pública, con 2 acordeones estáticos en HTML: **3.1** Portafolio Institucional de Innovación Pública (FIIP, 2 tarjetas placeholder `href="#"`) y **3.2** Informes de Evaluación FIIP (tabla HTML simple). *Nota técnica:* `content-loader.js` contempla `renderInnovTable()` sobre `[data-innov-table]`, pero esos atributos no están presentes en el DOM actual de `repositorio.html`.
-- **Pestaña 4 (`data-target="publicaciones"`):** 4. Publicaciones y Procesos, con 3 acordeones estáticos en HTML: **4.1** Arquitectura de Procesos (tarjetas `href="#"`), **4.2** Documentos Operativos MAPRO/BPMN y **4.3** Biblioteca de Modernización (tablas HTML simples). *Nota técnica:* el script inline `window.initRepoTable()` y `content-loader.js` buscan `<table id="repoTable">`, selector actualmente ausente en el HTML de esta pestaña.
+- **Pestaña 3 (`data-target="innovacion"`):** 3. Innovación Pública, con 2 acordeones **dinámicos** alimentados por JSON y Google Drive: **3.1** Portafolio Institucional de Innovación Pública (`js/portafolio-innovacion.js` + `data/portafolio_innovacion.json`, **13 fichas FIIP `IN0001`–`IN0013`** + Anexo 5 en Google Sheets) y **3.2** Informes de Evaluación FIIP (`js/evaluaciones-innovacion.js` + `data/evaluaciones_innovacion.json`, **3 documentos oficiales**: Informes `000011`, `000012` y Memorándum Múltiple `000006`).
+- **Pestaña 4 (`data-target="publicaciones"`):** 4. Publicaciones y Procesos, con 3 acordeones **dinámicos** alimentados por JSON y Google Drive: **4.1** Arquitectura de Procesos (`js/arquitectura-procesos.js` + `data/arquitectura_procesos.json`, Mapa de Procesos Nivel 0 y `RDE-000050-2026-DE`, con enlace directo a 4.2), **4.2** Fichas de Procesos y Procedimientos — FPP (`js/documentos-operativos.js` + `data/fichas_procesos_procedimientos.json`, **12 macroprocesos**, **346 registros**, **321 F. Proceso** y **222 F. Procedimiento** con DataTables/filtros) y **4.3** Mediateca y Recursos Multimedia de Modernización (`js/mediateca-modernizacion.js` + `data/mediateca_modernizacion.json`, **57 archivos / 34 unidades**: 4 videos introductorios, 6 infografías, 4 presentaciones GP y 20 episodios de videopódcast).
 *(Nota de Arquitectura: La pestaña de Planeamiento y Resultados fue retirada de la vista para evitar redundancia con el Hub en `doc_gestion.html`. Asimismo, el botón global "Solicitar Registro a UPP..." opera aún como placeholder `href="#"`, y `repositorio.html` ejecuta una segunda inicialización inline de `AOS.init()` adicional a la de `components.js`).*
 
 > [!WARNING]
 > **Enlace pendiente de saneamiento:** La fila de Buenas Prácticas `BP-003` en la pestaña *Conocimiento* apunta actualmente a `?id=simulacion-registro-fbp-2-3..json` (nombre con doble punto y extensión). Aunque el controlador `detalle_buena_practica.js` resuelve variantes del nombre, el enlace debería normalizarse a `?id=simulacion-registro-fbp-2-3` y eliminarse el archivo duplicado en una refactorización menor.
 
 ### C. Asistente IA (`chatbot.html`)
-Diseñado con una interfaz conversacional de doble panel (panel lateral con filtros de las **9 categorías normativas** + "Todos los Temas" y chat principal con reconocimiento de voz del navegador), vinculado directamente a `js/chatbot-engine.js` para procesar consultas mediante **RAG local con scoring por keywords/tokens** (normalización NFD, **102 stopwords**, scoring ponderado sobre `question_patterns`, `keywords`, `title` y `answer` de cada `knowledge_node`), sin latencia de servidor, y con un **conector opcional a Google Gemini** (modelo `gemini-flash-latest`, grounding con los 3 nodos de mayor puntuación) para generación en tiempo real.
+Diseñado con una interfaz conversacional de doble panel alineada a la paleta **"Impulsa Agroideas"** (panel lateral con filtros de los **11 módulos normativos `0.` a `10.`** + `"Todos los Temas"`, badge `#modules-count` en `"11 Módulos"`, y chat principal con **DOMPurify**, dictado por voz `es-PE`, copia estructurada por burbuja y modal buscable de Consultas Frecuentes), vinculado directamente a `js/chatbot-engine.js` (`v2026.13`). Procesa consultas mediante **11 Macro-Skills Progresivas** (`data/skills/index_router.json` de `20.1 KB` + carga *lazy-fetch* de `skill_00..10_*.json`, `2,315` nodos, `334` `question_patterns` `5W+2H`) y se conecta por defecto al **Proxy Serverless Seguro v6 en Google Apps Script** (`ejecutivo-directo-v2026.13`, cascada `gemini-3.5-flash-lite` → `gemini-flash-latest` → `gemini-2.5-flash`) con fallback automático local.
 
 > [!NOTE]
-> **Deuda técnica menor en `chatbot.html`:** Es la única página del portal que conserva la configuración legacy de Tailwind (`pcm-red`/`agro-blue`), lo que impide resolver modificadores como `from-primary/40` o `hover:bg-primary` (las clases base `bg-primary`/`text-primary` siguen funcionando parcialmente gracias a utilidades manuales de `css/modern-styles.css`). Además, el badge `#modules-count` y el modal de ajustes muestran el texto fijo `"8 Módulos"`, pese a existir **9 módulos temáticos** (`0.` a `8.`) en el sidebar y en `chatbot_knowledge.json`. Su hoja `css/chatbot.css` incluye también los estilos de un widget flotante global (`#global-chatbot-fab`), actualmente **no instanciado** por ningún script (código reservado para una futura versión).
+> **Widget flotante reservado:** `chatbot.html` ya completó su migración a la paleta institucional y sanitización DOMPurify. Su hoja `css/chatbot.css` conserva los estilos de un widget flotante global (`#global-chatbot-fab`), actualmente **no instanciado** por ningún script (reservado para una futura versión).
 
 ### D. Aula Virtual de Micro-Cursos (`microcurso.html`)
-Plantilla **SPA (Single Page Application)** única. Mediante parámetros de URL (`?modulo=modulo1&subtema=M1.1`), `js/microcurso.js` lee `data/cursos.json` y renderiza dinámicamente el título, el contenedor de video (actualmente un placeholder visual con el `<iframe>` real comentado en la plantilla y `video_url`/`pdf_url` de demostración en el JSON), el botón hacia el visor FAR-MC y el cuestionario interactivo del subtema seleccionado, incluyendo una **barra de progreso** (`#progressBar`) que avanza al marcar respuestas y habilita `#btnFinalizar` (actualmente mide completitud de respuestas sin evaluar aún `respuestaCorrecta` ni ejecutar un manejador de cierre al pulsar `#btnFinalizar`). El acceso se origina desde el **Modal "Índice de Módulo"** (`js/microcurso-modal.js`) en la pestaña *2. Gestión del Conocimiento* del repositorio, que ofrece por cada subtema dos botones: **"Ficha"** (abre el visor FAR-MC `ficha_microcurso.html?id=...`) y **"Aula"** (abre la SPA `microcurso.html?modulo=...&subtema=...`).
+Plantilla **SPA (Single Page Application)** única. Mediante parámetros de URL (`?modulo=modulo1&subtema=M1.1`), `js/microcurso.js` lee `data/cursos.json` y renderiza dinámicamente el título, el **reproductor embebido de los 18 videos `.mp4` reales alojados en Google Drive** (3 subtemas por cada uno de los 6 módulos), el botón hacia el visor FAR-MC y el cuestionario interactivo del subtema seleccionado, incluyendo una **barra de progreso** (`#progressBar`) que avanza al marcar respuestas y habilita `#btnFinalizar` (actualmente mide completitud de respuestas sin evaluar aún `respuestaCorrecta` ni ejecutar un manejador de cierre al pulsar `#btnFinalizar`). El acceso se origina desde el **Modal "Índice de Módulo"** (`js/microcurso-modal.js`) en la pestaña *2. Gestión del Conocimiento* del repositorio, que ofrece por cada subtema dos botones: **"Ficha"** (abre el visor FAR-MC `ficha_microcurso.html?id=...`) y **"Aula"** (abre la SPA `microcurso.html?modulo=...&subtema=...`).
 
 > [!NOTE]
 > **Aislamiento de recursos en `microcurso.html`:** Además de no cargar `js/components.js` ni AOS, `microcurso.html` tampoco enlaza `css/modern-styles.css`, por lo que las fuentes Google Fonts (`Inter`/`Montserrat`) no se importan en esta vista.

@@ -1,13 +1,13 @@
 # Arquitectura de Datos e Interacción Dinámica
 
 ## 1. El Paradigma de Datos Desacoplados (Backend-Less)
-El portal opera bajo un enfoque modular de **datos declarativos desacoplados**. Toda la información variable y el contenido técnico susceptible a actualizaciones periódicas (textos descriptivos de los ejes de gestión, videos explicativos en Drive, catálogo de **43 directivas** legales, corpus normativo del chatbot, currícula de **6 micro-cursos con 18 subtemas**, casos de instrumentos ETMC y las **18 fichas pedagógicas FAR-MC**) se almacena independientemente de las plantillas HTML dentro del directorio `/data` a través de un ecosistema de **36 archivos JSON**.
+El portal opera bajo un enfoque modular de **datos declarativos desacoplados**. Toda la información variable y el contenido técnico susceptible a actualizaciones periódicas (ejes de gestión, videos en Drive, catálogo de **43 directivas**, **11 Macro-Skills Progresivas `v2026.13`**, **5 módulos dinámicos del Repositorio `3.1`–`4.3`**, currícula de **6 micro-cursos con 18 videos Drive**, casos ETMC y **18 fichas pedagógicas FAR-MC**) se almacena independientemente de las plantillas HTML dentro de un ecosistema de **53 archivos JSON** (`41` en `/data/` + `12` en `/data/skills/`).
 
 ---
 
 ## 2. Estructura de las Bases de Datos JSON (`/data`)
 
-El sistema organiza sus **36 fuentes de datos** en 4 grupos especializados:
+El sistema organiza sus **53 fuentes de datos** en 5 grupos especializados:
 
 ### A. Datos Generales y Catálogo Institucional
 1. **`data/content.json` (Contenidos Generales y Repositorio):**
@@ -20,19 +20,26 @@ El sistema organiza sus **36 fuentes de datos** en 4 grupos especializados:
 2. **`data/normativas_agroideas.json` (Catálogo Oficial de Directivas y Normas):**
    - **Arreglo plano de 43 registros** con los campos reales: `titulo`, `resolucion_aprobatoria`, `enlace` (URL oficial gob.pe), `fecha` (texto en español convertido internamente a ISO) y `descripcion`. Consumido por `js/directivas-table.js` para alimentar la Pestaña *1. Normatividad* (`#tablaDirectivas`) con ordenamiento cronológico descendente. *(Nota de calidad de datos: contiene 1 registro duplicado de RDE 018-2021 con fecha errónea de 2020 y 1 registro de RDE D000163-2025 con fecha/descripción de 2020 pendientes de depuración).*
 
-### B. Motor Conversacional IA
-3. **`data/chatbot_knowledge.json` (Corpus Normativo del Asistente IA):**
-   - **`metadata`:** Versión oficial (`2026.6`), fecha de actualización y total de módulos normativos (9).
-   - **`categories`:** Lista de **10 entradas** (la primera es el fáctico `"all"` —"Todos los Temas"— más las 9 categorías temáticas: `marco_modernizacion`, `politica_2030`, `reglamento_samgp`, `gestion_procesos`, `gestion_calidad`, `gestion_conocimiento`, `innovacion_publica`, `organizacion_estado`, `instructivos_agroideas`).
-   - **`knowledge_nodes`:** **24 nodos** de conocimiento con `id`, `category`, `title`, `source`, `pdf_path` (ruta al PDF en `MARCO NORMATIVO SAMGP 2026/`), `keywords[]`, `question_patterns[]`, `answer` (HTML) y `quick_prompt`.
+### B. Motor Conversacional IA (`v2026.13` — 13 archivos)
+3. **`data/chatbot_knowledge.json` (Corpus Ejecutivo de Arranque Rápido):**
+   - **`metadata`:** Versión oficial **`2026.13`**, fecha de actualización y total de módulos normativos (`11`).
+   - **`categories`:** **12 entradas** (`"all"` —"Todos los Temas"— más `11` módulos temáticos `0.` a `10.`).
+   - **`knowledge_nodes`:** **`56` nodos ejecutivos curados** en prosa natural directa, enriquecidos con **`334` `question_patterns` (`5W+2H`)** para enrutamiento de alta precisión.
+4. **`data/skills/` (12 JSON de Revelación Progresiva):**
+   - `index_router.json` (`20.1 KB`): índice maestro ligero de Etapa 1.
+   - `skill_00_*.json` … `skill_10_*.json` (`6.04 MB` en disco): **11 Macro-Skills** con **`2,315` nodos** (`56` curados + `2,259` extraídos literales de **`94` PDFs únicos**), `decision_rules`, `glossary` y `normative_sources`.
 
-> [!WARNING]
-> **Control de caché:** El engine (`js/chatbot-engine.js`) exige `metadata.version === "2026.7"` para reutilizar la caché `samgp_knowledge_base`, pero el JSON declara `"version": "2026.6"`; por tanto, la caché se regenera en cada carga. Sincroniza ambas versiones si deseas aprovechar la caché local.
+### B2. Subsecciones Dinámicas de Innovación Pública y Procesos (5 archivos)
+- **`data/portafolio_innovacion.json` (`3.1`):** `13` Fichas FIIP (`IN0001`–`IN0013`) + enlace al Anexo 5 en Google Sheets (controlador `js/portafolio-innovacion.js`).
+- **`data/evaluaciones_innovacion.json` (`3.2`):** `3` documentos oficiales (Informes `000011`, `000012` y Memorándum Múltiple `000006`; controlador `js/evaluaciones-innovacion.js`).
+- **`data/arquitectura_procesos.json` (`4.1`):** Mapa de Procesos Nivel 0 y `RDE-000050-2026-DE` (controlador `js/arquitectura-procesos.js`).
+- **`data/fichas_procesos_procedimientos.json` (`4.2`):** `12` macroprocesos (`E.01–E.03`, `M.01–M.03`, `S.01–S.06`), `346` registros de procesos, `321` F. Proceso y `222` F. Procedimiento (controlador `js/documentos-operativos.js`).
+- **`data/mediateca_modernizacion.json` (`4.3`):** `57` archivos / `34` unidades (`4` videos introductorios, `6` infografías, `4` presentaciones GP y `20` episodios de videopódcast; controlador `js/mediateca-modernizacion.js`).
 
 ### C. Aula Virtual de Micro-Cursos y Fichas Pedagógicas FAR-MC (19 archivos)
 4. **`data/cursos.json` (Currícula de Micro-Cursos):**
    - **`modulos`:** Arreglo de **6 módulos temáticos** (`modulo1` Inducción en Modernización [EJE TRANSVERSAL / SAMGP], `modulo2` Gestión por Procesos [EJE A], `modulo3` Gestión del Conocimiento [EJE B], `modulo4` Innovación [EJE C], `modulo5` Herramientas de IA [EJE TECNOLOGÍA E IA], `modulo6` Calidad de los Servicios [EJE D]) con `id`, `titulo`, `eje`, `descripcion` y `subtemas`.
-   - **`subtemas`:** **3 subtemas por módulo (18 en total)** con IDs heterogéneos (`M1.1–M1.3`, `A.1–A.3`, `B.1–B.3`, `C.1–C.3`, `E.1–E.3`, `D.1–D.3`). Cada subtema contiene `id`, `titulo`, `descripcion`, `video_url` (actualmente placeholder de demostración), `pdf_url` (actualmente `"#"`) y `preguntas`.
+   - **`subtemas`:** **3 subtemas por módulo (18 en total)** con IDs heterogéneos (`M1.1–M1.3`, `A.1–A.3`, `B.1–B.3`, `C.1–C.3`, `E.1–E.3`, `D.1–D.3`). Cada subtema contiene `id`, `titulo`, `descripcion`, `video_url` (18 enlaces reales `.mp4` en Google Drive), `pdf_url` y `preguntas`.
    - **`preguntas`:** **27 preguntas** en total (1 a 2 por subtema), cada una con `pregunta`, `opciones` (3) y `respuestaCorrecta` (índice base 0).
 5. **Fichas FAR-MC (18 archivos):** `data/far-mc-{m}-{s}.json` (far-mc-1-m1..m3, far-mc-2-a1..a3, far-mc-3-b1..b3, far-mc-4-c1..c3, far-mc-5-e1..e3, far-mc-6-d1..d3), una por subtema. Cada ficha es un objeto único con 6 secciones raíz: `NavegacionYTrazabilidad`, `MetadatosFicha`, `SintesisEjecutiva`, `NucleoSaberYMarcoNormativo`, `ToqueDelExpertoYAlertasCampo` y `CierreOperativoYAutoevaluacion` (sin propiedad `Link`). *Notas de consistencia:* las 18 fichas declaran `"$schema": "./schemas/far-mc-v2.json"` (carpeta virtual inexistente; el esquema real está en `data/far-mc-v2.json`) y usan etiquetas `EJE A..EJE F` en `EjeTematico`.
 6. **`data/far-mc-v2.json` (Esquema Oficial FAR-MC V2.0):** JSON Schema draft-07 (`additionalProperties: false`) que define la estructura, tipos y campos obligatorios de las fichas pedagógicas. **Archivo de especificación**, no referenciado en runtime por ningún script (usarlo para validar fichas nuevas).
@@ -69,7 +76,7 @@ sequenceDiagram
     participant C as components.js (Global UI)
     participant L as content-loader.js / directivas-table.js
     participant D as detalle_*.js (5 Visores)
-    participant J as data/*.json (36 Fuentes de Datos)
+    participant J as data/*.json (53 Fuentes de Datos)
 
     Note over B: El usuario abre una página (ej. repositorio.html o ficha_*.html)
     B->>C: Ejecuta inyección de componentes globales (15 de 16 páginas)
@@ -97,7 +104,7 @@ sequenceDiagram
 2. **Inyección en Secciones (Activo en `gestion_*.html`):** Rellena `#definition p`, `#purpose p`, las grillas `#phases .grid` y `#roles .grid` (nota: inyecta clases heredadas `text-blue-600` y `text-blue-400`), y el bloque `#multimedia` con `video_url` y `video_title`, reinicializando Lucide Icons.
 3. **Vinculación de Videos:** Si detecta `"video_url"` distinto de `"#"`, actualiza `#multimedia a` con `target="_blank"` hacia Google Drive.
 4. **Métodos con Selectores Actualmente Huérfanos:**
-   - En `repositorio.html` (`body[data-page-id="repositorio"]`), `loadRepository()` intenta poblar `[data-innov-table]` vía `renderInnovTable()` y `#repoTable tbody` vía `publicaciones_upp` (llamando luego a `window.initRepoTable()`), pero **ambos selectores están ausentes del HTML actual** (las pestañas 3 y 4 muestran contenido estático), por lo que dichas operaciones terminan sin efecto.
+   - En `repositorio.html` (`body[data-page-id="repositorio"]`), las pestañas 3 y 4 ahora se alimentan dinámicamente desde sus propios controladores y archivos JSON (`portafolio_innovacion.json`, `evaluaciones_innovacion.json`, `arquitectura_procesos.json`, `fichas_procesos_procedimientos.json` y `mediateca_modernizacion.json`), por lo que los métodos heredados `renderInnovTable()` y `publicaciones_upp` de `content-loader.js` quedan sin selectores activos.
    - `loadDocuments(containerId)` está implementado para `content.json > documents`, pero `doc_gestion.html` no importa `content-loader.js`.
    - El subárbol `repository.directivas` de `content.json` fue deshabilitado explícitamente en el loader (reemplazado por `directivas-table.js`).
 
@@ -139,30 +146,30 @@ El Asistente IA (clase `SAMGPChatbotEngine`, instancia global `window.SAMGPChatb
 
 1. **Etapa 1 — Enrutador Ligero (`data/skills/index_router.json` + `data/chatbot_knowledge.json`):** Al iniciar, el navegador carga únicamente el índice maestro de enrutamiento (**11 módulos/skills**) y los **56 nodos ejecutivos curados** (redactados en prosa ejecutiva natural y enriquecidos con `question_patterns` `5W+2H`).
 2. **Etapa 2 — Carga Bajo Demanda (*Lazy-Fetch* de `data/skills/skill_00..10_*.json`):** Ante cada consulta, el motor puntúa el enrutador, descarga y cachea en memoria únicamente las Skills relevantes (**94 PDFs únicos indexados / 1 duplicado SHA-256 omitido / 2,315 nodos progresivos sin truncamiento de páginas + reglas de decisión + glosario**) y realiza scoring semántico con stemming en español (separando tokens de citación normativa con tope `+6.0` de la intención semántica, priorizando `quick_prompt` y `question_patterns`, normalización Unicode NFD, acrónimos clave `ia`, `nt`, `ds`, `rm`, `op`, `oa`, `ua`, aislamiento de cohorte **EEMRI 2023 vs. EEMRI 2024** y guardrail out-of-scope con score `< 2.5`).
-3. **Contrato Estructurado en 4 Bloques y Calibración Epistémica (`aiMsg.structured`):** Inspirado en los patrones conversacionales de RofBot IA (SGP-PCM), cada respuesta se entrega como `{ status: 'success' | 'no_data' | 'error', epistemicHeader, key_point, main_response, practical_tip, canEscalate, originalQuery, usedLiveLLM, fallbackTriggered, continuedContextLabel }`, manteniendo `aiMsg.text` para retrocompatibilidad con historiales previos en `LocalStorage`. En modo local, `key_point` y `practical_tip` se ensamblan dinámicamente desde `decision_rules`, `glossary` y `CATEGORY_PRACTICAL_TIPS` (sin alterar los 2,246 nodos JSON). En modo Gemini en vivo (`useLiveLLM: true` por defecto con migración única `proxyDefaultApplied`), el motor enruta preferentemente hacia el **Proxy Institucional Seguro en Google Apps Script + `PropertiesService`** (`DEFAULT_GEMINI_PROXY_URL`, `POST text/plain;charset=utf-8` sin preflight CORS ni exposición de clave API; detalle completo y código en [`10_Proxy_Serverless_Gemini_Chatbot.md`](./10_Proxy_Serverless_Gemini_Chatbot.md)), o de forma opcional hacia el endpoint directo si el usuario ingresa una clave personal. Ambos canales usan cascada **`gemini-3.5-flash-lite` → `gemini-flash-latest`** (y `aiplatform.googleapis.com` si la clave `AQ.` pertenece a Vertex AI Express), temperatura `0.2`, máx. `1,200` tokens, `AbortController` `25 s`, **ventana deslizante multi-turno *stateless*** (`MAX_HISTORY_TURNS = 10`), `responseMimeType: 'application/json'`, **rescate automático `topNodes[0].node.answer`** si el modelo devuelve candidato vacío (`rescuedFromLocalNode: true`) y sanitización **DOMPurify** en `chatbot.html`. En modo local, `lastTurnContext` permite resolver repreguntas cortas o anafóricas manteniendo el tema/norma previa.
+3. **Contrato Estructurado en 4 Bloques y Calibración Epistémica (`aiMsg.structured`):** Inspirado en los patrones conversacionales de RofBot IA (SGP-PCM), cada respuesta se entrega como `{ status: 'success' | 'no_data' | 'error', epistemicHeader, key_point, main_response, practical_tip, canEscalate, originalQuery, usedLiveLLM, fallbackTriggered, continuedContextLabel }`, manteniendo `aiMsg.text` para retrocompatibilidad con historiales previos en `LocalStorage`. En modo local, `key_point` y `practical_tip` se ensamblan dinámicamente desde `decision_rules`, `glossary` y `CATEGORY_PRACTICAL_TIPS` (sin alterar los `2,259` nodos extraídos). En modo Gemini en vivo (`useLiveLLM: true` por defecto con migración única `proxyDefaultApplied`), el motor enruta preferentemente hacia el **Proxy Institucional Seguro v6 en Google Apps Script + `PropertiesService`** (`DEFAULT_GEMINI_PROXY_URL`, `POST text/plain;charset=utf-8` sin preflight CORS ni exposición de clave API, perfil **`ejecutivo-directo-v2026.13`**; detalle completo y código en [`10_Proxy_Serverless_Gemini_Chatbot.md`](./10_Proxy_Serverless_Gemini_Chatbot.md)), o de forma opcional hacia el endpoint directo si el usuario ingresa una clave personal. Ambos canales usan cascada **`gemini-3.5-flash-lite` → `gemini-flash-latest` → `gemini-2.5-flash`** (y `aiplatform.googleapis.com` si la clave `AQ.` pertenece a Vertex AI Express), temperatura `0.2`, `MAX_NODE_BODY_CHARS: 2600`, `maxOutputTokens: 1500`, `AbortController` `45 s`, **ventana deslizante multi-turno *stateless*** (`MAX_HISTORY_TURNS = 10`), `responseMimeType: 'application/json'`, **rescate automático `topNodes[0].node.answer`** si el modelo devuelve candidato vacío (`rescuedFromLocalNode: true`) y sanitización **DOMPurify** en `chatbot.html`. En modo local, `lastTurnContext` permite resolver repreguntas cortas o anafóricas manteniendo el tema/norma previa.
 4. **Escalamiento Humano e Integración con `js/contacto-form.js`:** Cuando `status === 'no_data'` (ausencia de regla explícita o referencia parcial `extracted` con score `< 6.0`), la burbuja habilita un disclaimer legal (DS N° 115-2025-PCM) y el enlace **"Derivar consulta a la UPP"** (`contacto.html?origen=chatbot&asunto=consulta&consulta=...` en nueva pestaña). En `contacto.html`, `contactoPrefillFromUrl()` prellena `#asunto` y `#mensaje`, muestra un banner informativo y limpia la URL con `history.replaceState`.
 
 ```mermaid
 graph TD
     A[Entrada del Usuario <= 1000 chars / Voz] --> B[Contexto Continuo lastTurnContext + Enrutador index_router.json]
-    B --> C[Lazy-Fetch de Skills Candidatas skill_00..09_*.json]
+    B --> C[Lazy-Fetch de Skills Candidatas skill_00..10_*.json]
     C --> D[Scoring NFD + Acrónimos + Cohorte EEMRI + Glosario]
     D --> E{¿Score >= 2.5 o Glosario >= 8.0?}
     E -- "Sí" --> F[Ensamblado 4 Bloques: success / no_data parcial + PDF #page=N]
-    E -- "No (Out of Scope)" --> G[no_data: Guardrail 10 Módulos + Escalamiento UPP]
+    E -- "No (Out of Scope)" --> G[no_data: Guardrail 11 Módulos + Escalamiento UPP]
     F --> H[Sanitización DOMPurify + Auto-truncado >1150 chars + Botón Copiar]
     G --> H
     H --> I[Persistencia en LocalStorage (samgp_chat_history)]
-    F -. "Conector Gemini por defecto (useLiveLLM)" .-> J[Proxy Apps Script PropertiesService -> gemini-3.5-flash-lite / flash-latest]
+    F -. "Conector Gemini por defecto (useLiveLLM)" .-> J[Proxy Apps Script v6 -> gemini-3.5-flash-lite / flash-latest / 2.5-flash]
     J -. "Candidato vacío -> rescata topNodes[0].node.answer" .-> H
     J --> H
-    J -. "Fallo / Timeout 25s (banner ámbar)" .-> F
+    J -. "Fallo / Timeout 45s (banner ámbar)" .-> F
 ```
 
 - **Indexación/Caché Local:** `samgp_knowledge_base` (corpus ejecutivo ligero `v2026.13`, 56 nodos curados), `samgp_skills_router_v2026_13` (enrutador maestro), `samgp_chat_history` y `samgp_chatbot_settings` (`useLiveLLM`, `geminiApiKey`, `activeCategory`, `proxyDefaultApplied`). Las 11 Skills completas se cachean en memoria (`Map`) bajo demanda.
 - **Compilador Local (Solo Desarrollo, excluido en `.gitignore`):** `tools/build_samgp_skills.py` procesa los **95 PDFs en disco** de `MARCO NORMATIVO SAMGP 2026/` (**94 únicos por SHA-256**, 1 duplicado `LEY N°27658.pdf`, 11 escaneados), incluyendo el **Módulo 9: Inteligencia Artificial** y el **Módulo 10: Estructura Funcional AGROIDEAS** (DL N° 1077, DS N° 011-2024-MIDAGRI, RM N° 0188-2025-MIDAGRI y MOP vigente con 7 nodos curados).
-- **Guardrail Fuera de Alcance y Derivación:** Delimita formalmente el ámbito a los **10 módulos SAMGP 2026** y ofrece derivación prellenada al formulario institucional (`contacto.html`).
-- **Consultas Frecuentes y Copia Formateada:** `getCuratedFaqs()` alimenta el modal buscable `#faq-modal` con preguntas curadas de las 10 Skills (acción *"Consultar en chat"*); `formatMessageForClipboard(msg)` genera texto plano estructurado por burbuja (`🎯 PUNTO CLAVE`, desarrollo, `💡 CONSEJO PRÁCTICO` y fuentes con página).
+- **Guardrail Fuera de Alcance y Derivación:** Delimita formalmente el ámbito a los **11 módulos SAMGP 2026 (`0.` a `10.`)** y ofrece derivación prellenada al formulario institucional (`contacto.html`).
+- **Consultas Frecuentes y Copia Formateada:** `getCuratedFaqs()` alimenta el modal buscable `#faq-modal` con preguntas curadas de las **11 Skills** (acción *"Consultar en chat"*); `formatMessageForClipboard(msg)` genera texto plano estructurado por burbuja (`🎯 PUNTO CLAVE`, desarrollo, `💡 CONSEJO PRÁCTICO` y fuentes con página).
 - **Reconocimiento de Voz y Exportación:** Dictado implementado en `chatbot.html` (`#btn-voice`, `SpeechRecognition`); `exportChatAsText()` genera un informe `.TXT` con encabezado UPP incluyendo Punto Clave, Consejo Práctico y citas `#page=N`.
 
 ---

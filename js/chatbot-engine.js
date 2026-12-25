@@ -551,6 +551,15 @@ class SAMGPChatbotEngine {
     }
 
     getCuratedFaqs() {
+        const orderMap = new Map();
+        for (const s of (this.routerIndex?.skills_directory || [])) {
+            orderMap.set(s.category, {
+                order: typeof s.order === 'number' ? s.order : 99,
+                name: s.name || s.category,
+                short_name: s.short_name || s.name || s.category
+            });
+        }
+
         const byId = new Map();
         const collect = (nodes = []) => {
             for (const n of nodes) {
@@ -564,18 +573,53 @@ class SAMGPChatbotEngine {
             collect(skill?.knowledge_nodes || []);
         }
 
-        return Array.from(byId.values()).map(n => ({
-            id: n.id,
-            category: n.category || '',
-            skill_title: n.skill_title || n.category || 'SAMGP 2026',
-            question: n.quick_prompt,
-            title: n.title || n.quick_prompt,
-            summary: this.stripHtml(n.answer || '').slice(0, 220),
-            answer: n.answer || '',
-            source: n.source || '',
-            pdf_path: this.formatPdfLink(n.pdf_path, n.page),
-            page: n.page || null
-        }));
+        const faqs = Array.from(byId.values()).map(n => {
+            const info = orderMap.get(n.category);
+            return {
+                id: n.id,
+                category: n.category || '',
+                module_order: info ? info.order : 99,
+                skill_title: info?.name || n.skill_title || n.category || 'SAMGP 2026',
+                skill_short_title: info?.short_name || n.skill_title || n.category || 'SAMGP 2026',
+                question: n.quick_prompt,
+                title: n.title || n.quick_prompt,
+                summary: this.stripHtml(n.answer || '').slice(0, 220),
+                answer: n.answer || '',
+                source: n.source || '',
+                pdf_path: this.formatPdfLink(n.pdf_path, n.page),
+                page: n.page || null
+            };
+        });
+
+        faqs.sort((a, b) => (a.module_order - b.module_order) || String(a.id).localeCompare(String(b.id)));
+        return faqs;
+    }
+
+    getFaqCategories() {
+        const dir = this.routerIndex?.skills_directory || [];
+        if (dir.length > 0) {
+            return [...dir]
+                .sort((a, b) => (typeof a.order === 'number' ? a.order : 99) - (typeof b.order === 'number' ? b.order : 99))
+                .map(s => ({
+                    category: s.category,
+                    order: typeof s.order === 'number' ? s.order : 99,
+                    name: s.name || s.category,
+                    short_name: s.short_name || s.name || s.category
+                }));
+        }
+
+        const seen = new Map();
+        for (const item of this.getCuratedFaqs()) {
+            if (!seen.has(item.category)) {
+                seen.set(item.category, {
+                    category: item.category,
+                    order: item.module_order,
+                    name: item.skill_title,
+                    short_name: item.skill_short_title
+                });
+            }
+        }
+        return Array.from(seen.values()).sort((a, b) => a.order - b.order);
     }
 
     normalizeText(text) {

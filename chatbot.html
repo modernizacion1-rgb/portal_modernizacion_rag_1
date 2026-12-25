@@ -499,12 +499,12 @@
     </div>
 
     <!-- ==========================================================================
-         MODAL DE CONSULTAS FRECUENTES (BUSCABLE DESDE LAS 10 SKILLS)
+         MODAL DE CONSULTAS FRECUENTES (BUSCABLE Y FILTRABLE DESDE LAS 11 SKILLS)
          ========================================================================== -->
     <div id="faq-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-overlay"
         role="dialog" aria-modal="true" aria-labelledby="faq-modal-title">
         <div
-            class="bg-white rounded-3xl max-w-4xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+            class="bg-white rounded-3xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
             <div class="p-6 border-b border-slate-100 flex justify-between items-center gap-4 shrink-0 bg-slate-50">
                 <div class="flex items-center gap-3">
                     <div class="p-2.5 bg-emerald-50 text-primary rounded-2xl border border-emerald-200">
@@ -531,7 +531,16 @@
                     <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
                     <input type="text" id="faq-search-input"
                         placeholder="Buscar por norma, concepto o palabra clave (Ej. ROF, Ley 31814, valor público, procesos)..."
-                        class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-secondary/50 focus:border-primary">
+                        class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-10 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-secondary/50 focus:border-primary">
+                    <button type="button" id="btn-clear-faq-search"
+                        class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition-colors"
+                        aria-label="Limpiar búsqueda">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <div id="faq-category-filters" role="tablist" aria-label="Filtrar consultas por módulo normativo"
+                    class="mt-3 flex items-center gap-2 overflow-x-auto pb-1 custom-scrollbar">
+                    <!-- Chips de filtro por módulo inyectados dinámicamente -->
                 </div>
             </div>
 
@@ -550,6 +559,8 @@
             const MAX_QUERY_CHARS = 1000;
             let isProcessing = false;
             let cachedFaqs = [];
+            let cachedFaqCategories = [];
+            let activeFaqCategory = 'all';
 
             // Inicializar íconos
             lucide.createIcons();
@@ -570,6 +581,8 @@
             const exportModal = document.getElementById('export-modal');
             const faqModal = document.getElementById('faq-modal');
             const faqSearchInput = document.getElementById('faq-search-input');
+            const btnClearFaqSearch = document.getElementById('btn-clear-faq-search');
+            const faqCategoryFilters = document.getElementById('faq-category-filters');
             const faqGrid = document.getElementById('faq-grid');
             const faqCountBadge = document.getElementById('faq-count-badge');
 
@@ -1128,39 +1141,139 @@
                 URL.revokeObjectURL(url);
             });
 
-            // 8. Modal Buscable de Consultas Frecuentes (desde las 10 Skills)
+            // 8. Modal Buscable y Filtrable de Consultas Frecuentes (desde las 11 Skills)
+            function matchesFaqSearch(item, normTerm) {
+                if (!normTerm) return true;
+                const haystack = window.SAMGPChatbot.normalizeText(
+                    `${item.question} ${item.title} ${item.summary} ${item.source} ${item.skill_title} ${item.skill_short_title || ''}`
+                );
+                return haystack.includes(normTerm);
+            }
+
+            function renderFaqFilterChips(normTerm) {
+                if (!faqCategoryFilters) return;
+                const textMatches = cachedFaqs.filter(item => matchesFaqSearch(item, normTerm));
+                const countsByCat = new Map();
+                for (const item of textMatches) {
+                    countsByCat.set(item.category, (countsByCat.get(item.category) || 0) + 1);
+                }
+
+                const chips = [
+                    { category: 'all', label: 'Todos', count: textMatches.length },
+                    ...cachedFaqCategories.map(cat => ({
+                        category: cat.category,
+                        label: cat.short_name || cat.name,
+                        count: countsByCat.get(cat.category) || 0
+                    }))
+                ];
+
+                faqCategoryFilters.innerHTML = '';
+                chips.forEach(ch => {
+                    const isActive = activeFaqCategory === ch.category;
+                    const isEmpty = ch.count === 0 && !isActive && ch.category !== 'all';
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.setAttribute('role', 'tab');
+                    btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+                    btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                    btn.className = `faq-filter-chip${isActive ? ' is-active' : ''}${isEmpty ? ' is-empty' : ''}`;
+                    btn.innerHTML = `<span>${escapeHtml(ch.label)}</span><span class="faq-chip-count">${ch.count}</span>`;
+                    btn.addEventListener('click', () => {
+                        activeFaqCategory = ch.category;
+                        renderFaqGrid(faqSearchInput.value);
+                        faqGrid.scrollTop = 0;
+                    });
+                    faqCategoryFilters.appendChild(btn);
+                });
+            }
+
             function renderFaqGrid(term = '') {
-                const normTerm = window.SAMGPChatbot.normalizeText(term);
+                const rawTerm = String(term || '');
+                const normTerm = window.SAMGPChatbot.normalizeText(rawTerm);
+                if (btnClearFaqSearch) {
+                    btnClearFaqSearch.classList.toggle('hidden', rawTerm.length === 0);
+                }
+
+                renderFaqFilterChips(normTerm);
+
                 const filtered = cachedFaqs.filter(item => {
-                    if (!normTerm) return true;
-                    const haystack = window.SAMGPChatbot.normalizeText(
-                        `${item.question} ${item.title} ${item.summary} ${item.source} ${item.skill_title}`
-                    );
-                    return haystack.includes(normTerm);
+                    if (activeFaqCategory !== 'all' && item.category !== activeFaqCategory) return false;
+                    return matchesFaqSearch(item, normTerm);
                 });
 
-                faqCountBadge.textContent = `${filtered.length} ${filtered.length === 1 ? 'consulta' : 'consultas'}`;
+                const isFiltered = activeFaqCategory !== 'all' || normTerm.length > 0;
+                faqCountBadge.textContent = isFiltered
+                    ? `${filtered.length} de ${cachedFaqs.length}`
+                    : `${filtered.length} ${filtered.length === 1 ? 'consulta' : 'consultas'}`;
 
                 if (filtered.length === 0) {
                     faqGrid.innerHTML = `
                         <div class="col-span-full text-center py-12 text-slate-500">
                             <i data-lucide="search-x" class="w-10 h-10 mx-auto mb-2 text-slate-300"></i>
                             <p class="text-sm font-bold text-slate-700">No se encontraron preguntas frecuentes coincidentes</p>
-                            <p class="text-xs mt-1">Prueba con otro término o escribe tu consulta directamente en el chat.</p>
+                            <p class="text-xs mt-1">Prueba con otro término, selecciona otro módulo o restablece los filtros.</p>
+                            <button type="button" id="btn-reset-faq-filters"
+                                class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary hover:bg-secondary text-white text-xs font-bold transition-all shadow-sm">
+                                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                                <span>Mostrar todas las consultas</span>
+                            </button>
                         </div>`;
+                    const resetBtn = faqGrid.querySelector('#btn-reset-faq-filters');
+                    if (resetBtn) {
+                        resetBtn.addEventListener('click', () => {
+                            activeFaqCategory = 'all';
+                            faqSearchInput.value = '';
+                            renderFaqGrid('');
+                            faqGrid.scrollTop = 0;
+                        });
+                    }
                     lucide.createIcons({ root: faqGrid });
                     return;
                 }
 
+                const groupCounts = new Map();
+                if (activeFaqCategory === 'all') {
+                    for (const item of filtered) {
+                        groupCounts.set(item.category, (groupCounts.get(item.category) || 0) + 1);
+                    }
+                }
+
                 faqGrid.innerHTML = '';
+                let lastCategory = null;
                 filtered.forEach(item => {
+                    if (activeFaqCategory === 'all' && item.category !== lastCategory) {
+                        lastCategory = item.category;
+                        const gCount = groupCounts.get(item.category) || 0;
+                        const header = document.createElement('div');
+                        header.className = 'faq-group-header';
+                        header.innerHTML = `
+                            <div class="flex items-center gap-2 min-w-0">
+                                <h4 class="text-xs sm:text-sm font-black text-slate-800 truncate">${escapeHtml(item.skill_title)}</h4>
+                                <span class="text-[11px] font-bold text-primary bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full shrink-0">
+                                    ${gCount} ${gCount === 1 ? 'consulta' : 'consultas'}
+                                </span>
+                            </div>
+                            <button type="button" class="btn-faq-only-module text-[11px] font-bold text-primary hover:text-secondary whitespace-nowrap shrink-0 transition-colors">
+                                Solo este módulo
+                            </button>`;
+                        const onlyBtn = header.querySelector('.btn-faq-only-module');
+                        onlyBtn.addEventListener('click', () => {
+                            activeFaqCategory = item.category;
+                            renderFaqGrid(faqSearchInput.value);
+                            faqGrid.scrollTop = 0;
+                            const activeChip = faqCategoryFilters?.querySelector('.faq-filter-chip.is-active');
+                            if (activeChip) activeChip.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+                        });
+                        faqGrid.appendChild(header);
+                    }
+
                     const card = document.createElement('div');
                     card.className = 'faq-card';
                     card.innerHTML = `
                         <div>
-                            <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-primary bg-emerald-100/80 px-2 py-0.5 rounded-full mb-2">
+                            <button type="button" class="faq-card-tag" title="Filtrar por este módulo">
                                 ${escapeHtml(item.skill_title)}
-                            </span>
+                            </button>
                             <h4 class="text-sm font-bold text-slate-900 leading-snug mb-1.5">${escapeHtml(item.question)}</h4>
                             <p class="text-xs text-slate-500 leading-relaxed mb-3">${escapeHtml(item.summary)}...</p>
                             <div class="faq-detail hidden mt-2 mb-3 p-3 rounded-xl bg-white border border-emerald-200 text-xs text-slate-700 prose prose-sm max-w-none">
@@ -1178,6 +1291,17 @@
                                 <span>Consultar en chat</span>
                             </button>
                         </div>`;
+
+                    const tagBtn = card.querySelector('.faq-card-tag');
+                    if (tagBtn) {
+                        tagBtn.addEventListener('click', () => {
+                            activeFaqCategory = item.category;
+                            renderFaqGrid(faqSearchInput.value);
+                            faqGrid.scrollTop = 0;
+                            const activeChip = faqCategoryFilters?.querySelector('.faq-filter-chip.is-active');
+                            if (activeChip) activeChip.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+                        });
+                    }
 
                     const detailBtn = card.querySelector('.btn-faq-detail');
                     const detailBox = card.querySelector('.faq-detail');
@@ -1204,10 +1328,27 @@
             if (btnOpenFaqs) {
                 btnOpenFaqs.addEventListener('click', () => {
                     cachedFaqs = window.SAMGPChatbot.getCuratedFaqs();
+                    cachedFaqCategories = window.SAMGPChatbot.getFaqCategories();
+                    const sidebarCat = window.SAMGPChatbot.settings?.activeCategory || 'all';
+                    const validSidebarCat = cachedFaqCategories.some(c => c.category === sidebarCat);
+                    activeFaqCategory = validSidebarCat ? sidebarCat : 'all';
                     faqSearchInput.value = '';
                     renderFaqGrid('');
+                    faqGrid.scrollTop = 0;
                     faqModal.classList.remove('hidden');
-                    setTimeout(() => faqSearchInput.focus(), 50);
+                    setTimeout(() => {
+                        const activeChip = faqCategoryFilters?.querySelector('.faq-filter-chip.is-active');
+                        if (activeChip) activeChip.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+                        faqSearchInput.focus();
+                    }, 50);
+                });
+            }
+
+            if (btnClearFaqSearch) {
+                btnClearFaqSearch.addEventListener('click', () => {
+                    faqSearchInput.value = '';
+                    renderFaqGrid('');
+                    faqSearchInput.focus();
                 });
             }
 

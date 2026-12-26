@@ -51,6 +51,71 @@ const CATEGORY_PRACTICAL_TIPS = {
     default: 'Consulta siempre el documento PDF oficial enlazado en la fuente para confirmar el texto literal, anexos y página exacta antes de emitir opinión formal.'
 };
 
+const SUGGESTED_PROMPT_GROUPS = [
+    { id: 'marco', label: 'Marco SAMGP', categories: ['marco_modernizacion', 'politica_2030', 'reglamento_samgp'] },
+    { id: 'ejes', label: 'Ejes Técnicos', categories: ['gestion_procesos', 'gestion_calidad', 'gestion_conocimiento', 'innovacion_publica', 'organizacion_estado'] },
+    { id: 'agroideas', label: 'AGROIDEAS e Instructivos', categories: ['instructivos_agroideas', 'estructura_agroideas'] },
+    { id: 'ia', label: 'Inteligencia Artificial', categories: ['inteligencia_artificial'] }
+];
+
+const SUGGESTED_PROMPTS_BY_MODULE = {
+    marco_modernizacion: [
+        { label: 'Valor Público (Ley 27658)', query: '¿Qué es el Valor Público según la Ley N° 27658?', featured: true },
+        { label: 'Ámbito del DS 030-2002-PCM', query: '¿Quiénes deben aplicar la Ley N° 27658 y su reglamento DS N° 030-2002-PCM?', featured: false },
+        { label: 'Articulación con sistemas', query: '¿Con qué sistemas administrativos se articula la modernización de la gestión pública?', featured: false }
+    ],
+    politica_2030: [
+        { label: 'Propósito de la PNMGP 2030', query: '¿Para qué sirve la Política Nacional de Modernización de la Gestión Pública al 2030?', featured: true },
+        { label: 'Enfoques transversales PNMGP', query: '¿Por qué la PNMGP al 2030 aplica enfoques transversales en las entidades públicas?', featured: false },
+        { label: 'Seguimiento de la PNMGP 2030', query: '¿Quién supervisa el cumplimiento y seguimiento de la PNMGP al 2030?', featured: false }
+    ],
+    reglamento_samgp: [
+        { label: 'Rectoría y ámbito del SAMGP', query: '¿Quién ejerce la rectoría del SAMGP y a qué entidades aplica el DS N° 123-2018-PCM?', featured: true },
+        { label: 'Ámbitos del Reglamento SAMGP', query: '¿Cuáles son los medios o ámbitos del Sistema Administrativo de Modernización de la Gestión Pública?', featured: false },
+        { label: 'Adecuación al SAMGP', query: '¿Cuándo y cómo debe una entidad pública adecuar su gestión al Reglamento del SAMGP?', featured: false }
+    ],
+    gestion_procesos: [
+        { label: 'Mapa de Procesos y plazo', query: '¿Quién aprueba el Mapa de Procesos y qué plazo de adecuación otorga la NT N° 002-2025-PCM/SGP?', featured: true },
+        { label: 'Misionales vs. soporte (TIC)', query: '¿Qué procesos obedecen a normas sustantivas y cuáles a sistemas administrativos o funcionales?', featured: false },
+        { label: 'Rol del Dueño del Proceso', query: '¿Quién asume el rol de Dueño del Proceso y qué actividades realiza en la gestión por procesos?', featured: false }
+    ],
+    gestion_calidad: [
+        { label: 'Fases de Calidad (NT 001-2022)', query: '¿Qué fases contempla la evaluación y mejora de la calidad de servicios según la NT N° 001-2022-PCM/SGP?', featured: true },
+        { label: 'Medición de satisfacción', query: '¿Cómo se mide la satisfacción de las personas usuarias en la Gestión de la Calidad de Servicios?', featured: false },
+        { label: 'Responsables de la calidad', query: '¿Quiénes lideran la mejora de la calidad de bienes y servicios en una entidad pública?', featured: false }
+    ],
+    gestion_conocimiento: [
+        { label: 'Finalidad de las 6 fases GC', query: '¿Para qué sirven las 6 fases de la Gestión del Conocimiento en la NT N° 001-2025-PCM/SGP?', featured: true },
+        { label: 'Conocimiento tácito y explícito', query: '¿Cómo se captura y transfiere el conocimiento tácito y explícito en una entidad pública?', featured: false },
+        { label: 'Anexos y autodiagnóstico GC', query: '¿Qué anexos incluye la NT N° 001-2025-PCM/SGP para el autodiagnóstico de Gestión del Conocimiento?', featured: false }
+    ],
+    innovacion_publica: [
+        { label: 'Plazo y puntaje de FIIP', query: '¿Cuál es el plazo y puntaje mínimo para evaluar una Ficha de Iniciativa de Innovación Pública (FIIP)?', featured: true },
+        { label: 'Etapas de innovación pública', query: '¿Cuáles son las etapas oficiales de un proyecto de innovación pública según la NT N° 003-2025-PCM/SGP?', featured: false },
+        { label: 'Equipos ágiles y anexos', query: '¿Quiénes conforman los equipos ágiles y qué anexos exige la NT N° 003-2025-PCM/SGP?', featured: false }
+    ],
+    organizacion_estado: [
+        { label: 'Cuándo usar ROF o MOP', query: '¿En qué casos una entidad aprueba un ROF y en qué casos un Manual de Operaciones (MOP)?', featured: true },
+        { label: 'Niveles organizacionales', query: '¿Cómo se determinan los niveles organizacionales según el DS N° 054-2018-PCM y la OTV 2025?', featured: false },
+        { label: 'Opinión y aprobación ROF/MOP', query: '¿Quién emite opinión técnica y aprueba un proyecto de ROF o MOP según los lineamientos de organización?', featured: false }
+    ],
+    instructivos_agroideas: [
+        { label: 'Tramos UIT del PNT (Tabla 3)', query: '¿Cuáles son los tramos en UIT y porcentajes de cofinanciamiento de la Tabla 3 del PNT (RDE N° 260-2023)?', featured: true },
+        { label: 'Gerente: años, % y tope UIT', query: '¿Por cuántos años, porcentajes y tope en UIT cofinancia AGROIDEAS al gerente en Gestión Empresarial?', featured: true },
+        { label: 'Requisitos OAM y tope EEMRI', query: '¿Qué porcentaje mínimo de mujeres requiere una OAM y cuánto cofinancia EEMRI?', featured: false }
+    ],
+    inteligencia_artificial: [
+        { label: 'Requisitos legales uso IA', query: '¿Qué requerimientos legales y éticos debo cumplir al usar herramientas de IA en la Gestión Pública?', featured: true },
+        { label: 'Usos prohibidos y riesgos IA', query: '¿Qué sistemas de IA están prohibidos y cuántos niveles de riesgo define el DS N° 115-2025-PCM?', featured: true },
+        { label: 'Plazos IA por entidad (DCF)', query: '¿Qué plazo tienen ministerios, GORE y municipalidades para implementar el Reglamento de IA?', featured: true }
+    ],
+    estructura_agroideas: [
+        { label: 'Modernización y 13 procesos MOP', query: '¿Qué unidad implementa la modernización en AGROIDEAS y cuáles son los 13 procesos del MOP vigente?', featured: true },
+        { label: 'Base legal y vigencia permanente', query: '¿Qué leyes establecen la vigencia permanente y los incentivos de AGROIDEAS?', featured: true },
+        { label: 'Unidades de Línea y 25 UR', query: '¿Cómo operan las Unidades de Línea y las 25 Unidades Regionales según el MOP de AGROIDEAS?', featured: false }
+    ]
+};
+
 class SAMGPChatbotEngine {
     constructor() {
         this.CURRENT_VERSION = '2026.13';
@@ -620,6 +685,34 @@ class SAMGPChatbotEngine {
             }
         }
         return Array.from(seen.values()).sort((a, b) => a.order - b.order);
+    }
+
+    getSuggestedPromptGroups() {
+        return SUGGESTED_PROMPT_GROUPS.map(g => ({ ...g, categories: [...g.categories] }));
+    }
+
+    getSuggestedPrompts({ category = 'all', groupId = 'marco' } = {}) {
+        if (category && category !== 'all' && Array.isArray(SUGGESTED_PROMPTS_BY_MODULE[category])) {
+            return SUGGESTED_PROMPTS_BY_MODULE[category].map(p => ({ ...p, category }));
+        }
+        const group = SUGGESTED_PROMPT_GROUPS.find(g => g.id === groupId) || SUGGESTED_PROMPT_GROUPS[0];
+        const items = [];
+        for (const cat of group.categories) {
+            for (const p of (SUGGESTED_PROMPTS_BY_MODULE[cat] || [])) {
+                if (p.featured) items.push({ ...p, category: cat });
+            }
+        }
+        return items;
+    }
+
+    getAllSuggestedPrompts() {
+        const all = [];
+        for (const [category, list] of Object.entries(SUGGESTED_PROMPTS_BY_MODULE)) {
+            for (const p of list) {
+                all.push({ ...p, category });
+            }
+        }
+        return all;
     }
 
     normalizeText(text) {
